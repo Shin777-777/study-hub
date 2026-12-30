@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#1B4989" />
+  <title>금융권 토론면접 브리핑</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --primary: #1B4989;
+      --primary-hover: #153B70;
+      --primary-soft: #EBF2FC;
+      --accent: #2563EB;
+      --pro: #0B7A5C;
+      --pro-bg: #ECF8F4;
+      --pro-border: #BFE8DA;
+      --con: #B43227;
+      --con-bg: #FDF0EE;
+      --con-border: #F5C7C2;
+      --cat-macro-text: #1B4989;
+      --cat-macro-bg: #EBF2FC;
+      --cat-risk-text: #9A4A0A;
+      --cat-risk-bg: #FEF3E6;
+      --cat-policy-text: #4B359E;
+      --cat-policy-bg: #F1EDFC;
+      --warn: #D97706;
+      --danger: #DC2626;
+      --success: #0B7A5C;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --nav-h: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    button, textarea, select, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 12px) + 20px);
+    }
+
+    /* Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 12px 0 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .back-btn:active {
+      background: var(--border);
+    }
+
+    .header-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .view-container {
+      padding: 14px 16px 8px;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress Banner */
+    .progress-card {
+      background: linear-gradient(135deg, #1B4989 0%, #245BA8 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .progress-stat {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-meta {
+      margin-top: 9px;
+      font-size: 12px;
+      opacity: 0.88;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Filter Chips */
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Topic Card */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 15px 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .topic-card.is-done {
+      border-color: #BFE8DA;
+      background: #FCFEFD;
+    }
+
+    .topic-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: -0.01em;
+    }
+
+    .badge.macro { color: var(--cat-macro-text); background: var(--cat-macro-bg); }
+    .badge.risk { color: var(--cat-risk-text); background: var(--cat-risk-bg); }
+    .badge.policy { color: var(--cat-policy-text); background: var(--cat-policy-bg); }
+
+    .badge-new {
+      font-size: 11px;
+      font-weight: 800;
+      color: #B43227;
+      background: #FDF0EE;
+      padding: 4px 7px;
+      border-radius: 7px;
+    }
+
+    .badge-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .topic-open-btn {
+      width: 100%;
+      text-align: left;
+      display: block;
+      padding: 2px 0 6px;
+      min-height: 44px;
+    }
+
+    .topic-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.38;
+    }
+
+    .topic-preview {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .topic-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-action {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+    }
+
+    .icon-action.active-done {
+      color: var(--pro);
+      background: var(--pro-bg);
+      border-color: var(--pro-border);
+    }
+
+    .icon-action.active-bm {
+      color: #B45309;
+      background: #FEF3C7;
+      border-color: #FDE68A;
+    }
+
+    .enter-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      min-height: 44px;
+      padding: 0 6px;
+    }
+
+    /* Detail View Sections */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .summary-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Pro vs Con */
+    .debate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .debate-box {
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      border: 1px solid;
+    }
+
+    .debate-box.pro {
+      background: var(--pro-bg);
+      border-color: var(--pro-border);
+    }
+
+    .debate-box.con {
+      background: var(--con-bg);
+      border-color: var(--con-border);
+    }
+
+    .debate-label {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .debate-box.pro .debate-label { color: var(--pro); }
+    .debate-box.con .debate-label { color: var(--con); }
+
+    .debate-points {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Speech Script & Timer */
+    .script-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.72;
+      word-break: keep-all;
+      margin-bottom: 12px;
+    }
+
+    .char-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .timer-widget {
+      background: #F8FAFE;
+      border: 1px solid #D7E3F7;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .timer-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-svg-box {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .timer-svg-box svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .timer-num.warn { color: var(--warn); }
+    .timer-num.danger { color: var(--danger); }
+
+    .timer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .timer-status {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .timer-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      min-width: 54px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:active {
+      background: var(--surface-soft);
+    }
+
+    /* Follow-up Questions */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .qa-toggle {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .qa-q-text {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .qa-q-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: #B43227;
+      background: #FDF0EE;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    .qa-chevron {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+      margin-top: 2px;
+    }
+
+    .qa-item.open .qa-chevron {
+      transform: rotate(180deg);
+    }
+
+    .qa-answer {
+      display: none;
+      padding: 11px 13px 13px;
+      border-top: 1px dashed var(--border);
+      background: var(--surface-soft);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .qa-item.open .qa-answer {
+      display: block;
+    }
+
+    /* Concept Tags */
+    .concept-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .concept-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .concept-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .concept-def {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Detail Bottom Action Bar */
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Speech Tab */
+    .picker-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .topic-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .memo-area {
+      width: 100%;
+      min-height: 148px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 12px 13px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      resize: vertical;
+      color: var(--text);
+    }
+
+    .memo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .range-badge {
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .range-badge.good { color: var(--pro); background: var(--pro-bg); }
+    .range-badge.short { color: #9A4A0A; background: #FEF3E6; }
+    .range-badge.long { color: var(--con); background: var(--con-bg); }
+
+    .memo-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Guide Tab */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-body h4 {
+      margin: 0 0 3px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .step-time {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 5px;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .pitfall-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pitfall-item {
+      background: var(--con-bg);
+      border: 1px solid var(--con-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .pitfall-item strong {
+      color: var(--con);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-height: 46px;
+    }
+
+    .check-btn.done {
+      background: var(--pro-bg);
+      border-color: var(--pro-border);
+      color: var(--pro);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .check-btn.done .check-box {
+      background: var(--pro);
+      border-color: var(--pro);
+      color: #FFFFFF;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 12px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 8px) + 14px);
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .source-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar" id="topBar"></header>
+    <main class="view-container" id="mainView"></main>
+
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+      <button type="button" class="nav-btn active" data-tab="briefing" id="nav-briefing">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>주제 브리핑</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="speech" id="nav-speech">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span>1분 스피치</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="guide" id="nav-guide">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>면접 구조</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'fin_debate_state_v1';
+
+      var TOPICS = [
+        {
+          id: 'bok-2027',
+          category: '통화·거시',
+          catClass: 'macro',
+          isNew: true,
+          dateLabel: '2026-12-27 발표',
+          title: '한국은행 2027년 통화신용정책 운영방향',
+          summary: [
+            '한국은행은 2026년 11월 기준금리를 연 3.00%에서 3.25%로 인상한 뒤, 12월 27일 공개한 2027년 운영방향에서 5월 이후 처음으로 ‘추가 인상’ 문구를 제외하고 물가·성장·금융안정·대내외 리스크의 종합 고려를 명시했습니다.',
+            '11월 전망상 2027년 경제성장률 4.1%, 소비자물가 상승률 2.4%(목표치 2.0% 상회)로 물가 압력이 남아 있어, 조기 인하 기대와 추가 긴축 여지가 공존합니다.',
+            '자영업자 대출 잔액 1,097조 원(취약 자영업자 연체율 12.54%) 등 취약부문 상환부담이 누적되면서 물가안정과 금융안정 간 상충관계가 핵심 쟁점입니다.'
+          ],
+          proLabel: '찬성 · 신중·유연한 긴축 기조 유지',
+          pro: [
+            '소비자물가 전망치(2.4%)가 목표(2.0%)를 웃돌고 누적 비용 압력이 남아 있어 기대인플레이션 안정을 위해 선제적 완화 신호를 경계해야 합니다.',
+            '수도권 집값 상승 기대와 외환 쏠림 등 금융불균형 재확대를 막으려면 기준금리의 하방을 섣불리 열어두지 않는 것이 바람직합니다.',
+            '‘추가 인상’ 문구 삭제는 데이터 의존적(data-dependent) 커뮤니케이션으로의 전환이지 정책 피벗 선언이 아니므로 시장 기대를 정교하게 관리할 수 있습니다.'
+          ],
+          conLabel: '반대 · 조기 완화·취약부문 배려 필요',
+          con: [
+            '취약 자영업자 연체율이 12.54%로 비취약층(0.76%)의 16배를 넘고 비은행권 부실 위험이 커 추가 긴축은 실물경기 경착륙을 촉발할 수 있습니다.',
+            '통화정책 파급시차를 고려하면 2026년 세 차례(2.50%→3.25%) 인상 효과가 내년에 집중 반영되므로 과잉 긴축(over-tightening) 위험을 줄여야 합니다.',
+            '대기업 중심 성장과 중소·내수 부진의 양극화가 뚜렷한 상황에서 거시건전성 정책으로 부동산·가계부채를 잡고 금리 부담은 점진적으로 완화해야 합니다.'
+          ],
+          script: '저는 한국은행이 2027년 통화신용정책에서 ‘추가 인상’ 문구를 뺀 것은 긴축 종료가 아니라 물가와 금융안정 사이의 정교한 균형 잡기라고 봅니다. 현재 2027년 물가 전망치가 2.4%로 목표를 웃돌고 수도권 집값 상승 기대와 외환 변동성도 여전하기 때문에 조기 인하 기대를 경계할 필요가 있습니다. 다만 취약 자영업자 연체율이 12.5%를 넘는 만큼, 일률적 추가 긴축보다는 지표를 확인하며 결정하는 유연한 기조를 유지하고 취약부문은 선별적 채무조정과 거시건전성 규제로 병행 대응하는 것이 가장 타당합니다.',
+          questions: [
+            {
+              q: '물가 전망이 2.4%인데도 금통위가 ‘추가 인상’ 문구를 뺀 이유는 무엇이라고 보나요?',
+              a: '핵심 포인트: ① 2026년 하반기 세 차례(0.75%p) 인상 효과의 파급시차 점검 ② 취약차주·비은행권 연체율 상승 등 금융안정 부담 ③ 시장에 경직된 포워드 가이던스를 주기보다 데이터 의존적 유연성을 확보하려는 커뮤니케이션 전략입니다.'
+            },
+            {
+              q: '물가안정과 금융안정이 충돌할 때 중앙은행은 무엇을 우선해야 하나요?',
+              a: '핵심 포인트: 중기적 물가안정은 중앙은행의 법정 최우선 책무이므로 기준금리는 물가 경로에 맞추되, 부동산·가계부채 등 부문별 금융불균형은 DSR·LTV 같은 거시건전성 수단으로 분리 대응하는 ‘폴리시 믹스(정책 조합)’를 강조하세요.'
+            },
+            {
+              q: '외국환 시장 변동성(환율)이 커지면 한은의 금리 결정 제약은 어떻게 달라지나요?',
+              a: '핵심 포인트: 내외금리차 확대에 따른 자본유출 및 수입물가 상승 압력이 커집니다. 단, 환율 방어만을 위해 금리를 결정하기보다 경상수지·외화유동성 점검과 함께 물가에 미치는 전이 경로를 중심으로 판단한다는 점을 짚으세요.'
+            }
+          ],
+          concepts: [
+            { term: '테일러 준칙 (Taylor Rule)', def: '인플레이션 갭과 GDP 갭을 조합해 적정 명목기준금리를 산출하는 통화정책 준칙.' },
+            { term: '물가안정 vs 금융안정', def: '물가를 잡기 위한 금리 인상이 취약차주 부실·자산가격 급락을 유발할 수 있는 정책 상충관계.' },
+            { term: '포워드 가이던스', def: '중앙은행이 향후 통화정책 방향을 사전 소통해 시장의 장기금리와 기대를 유도하는 수단.' }
+          ]
+        },
+        {
+          id: 'stress-dsr',
+          category: '건전성·리스크',
+          catClass: 'risk',
+          isNew: false,
+          dateLabel: '가계부채 · 2026.12',
+          title: '가계부채 관리와 스트레스 DSR 강화',
+          summary: [
+            '2026년 3분기 말 가계신용은 2,030.5조 원(+3.3%)으로 집단대출을 중심으로 증가세가 재확대되며 10~11월 두 달간 12.2조 원 늘었습니다.',
+            '2025년 7월 시행된 스트레스 DSR 3단계는 기본 스트레스 금리 1.5%를 전 금융권에 반영하되, 수도권·규제지역 주담대는 하한 3.0%, 1주택자 수도권 전세대출 이자상환분도 DSR에 포함합니다.',
+            '비수도권(지방) 주담대에 대한 2단계 유예는 2027년 6월 30일까지 재연장되면서, 부채 총량 관리와 실수요자·지역경기 보호 간 균형이 쟁점입니다.'
+          ],
+          proLabel: '찬성 · DSR 예외 축소 및 엄격한 강화',
+          pro: [
+            '소득 대비 원리금 상환능력을 기준으로 한도를 산정해 향후 금리 재조정 시 연체 전이와 소비 위축을 예방하는 가장 직접적인 거시건전성 수단입니다.',
+            '전세대출·정책모기지 등 예외가 넓으면 규제의 풍선효과가 발생하므로, 단계적 포괄 범위 확대를 통해 가계부채의 구조적 디레버리징을 유도해야 합니다.',
+            '변동금리보다 혼합형·주기형·고정금리에 낮은 적용비율을 부여해 금융시스템 전반의 금리리스크를 낮추는 유인 구조가 작동합니다.'
+          ],
+          conLabel: '반대 · 실수요·지방시장 고려한 탄력 운영',
+          con: [
+            '현금 자산이 부족한 청년·신혼부부 등 무주택 실수요자의 주거 사다리가 약화되고 자산 격차가 고착화될 우려가 있습니다.',
+            '비수도권은 미분양과 부동산 침체가 지속되는 만큼 수도권과 동일한 강도로 규제를 적용하면 지역 건설·내수 경기가 더 위축됩니다.',
+            '은행권 문턱이 높아질 경우 비은행권·고금리 신용대출로 수요가 이동해 취약차주의 이자 부담이 오히려 커질 수 있습니다.'
+          ],
+          script: '저는 스트레스 DSR 강화가 가계부채의 질적 개선을 위해 반드시 필요하지만, 지역과 실수요 여건을 반영한 차등 운영이 병행돼야 한다고 생각합니다. 현재 가계신용이 2,030조 원을 넘고 집단대출을 중심으로 증가세가 다시 커진 만큼, 미래 금리 상승 위험을 미리 반영해 상환능력 내 대출을 유도하는 원칙은 흔들리지 않아야 합니다. 다만 비수도권 주택시장 유예 연장처럼 지역별 경기 온도 차를 고려하고, 무주택 청년층의 생애최초 수요에는 고정금리 인센티브를 정교하게 설계하는 것이 현실적 해법입니다.',
+          questions: [
+            {
+              q: '스트레스 DSR에서 지방 주담대 유예를 2027년 상반기까지 연장한 것은 원칙 훼손 아닌가요?',
+              a: '핵심 포인트: 거시건전성 정책은 일률적 처방보다 부문별 리스크에 비례해야 합니다. 수도권은 집값 상승 기대·가계대출 집중이 크지만 비수도권은 PF·미분양 부진 위험이 커, 한시적 차등 적용 후 출구 전략(단계적 정상화 기준)을 미리 제시하면 원칙을 지킬 수 있습니다.'
+            },
+            {
+              q: '전세대출을 DSR에 전면 포함하면 서민 주거비가 급등하지 않을까요?',
+              a: '핵심 포인트: 무주택 서민의 급격한 충격을 피하기 위해 1주택자·수도권 고액 전세 등 갭투자 유인이 큰 구간부터 우선 적용하고, 보증비율 하향과 월세·전세 전환 지원책을 병행하는 단계적 접근을 제시하세요.'
+            },
+            {
+              q: '가계부채의 절대 규모는 늘었는데 GDP 대비 비율이 내려간 현상을 어떻게 해석하나요?',
+              a: '핵심 포인트: 분모(명목 GDP·소득)가 분자(부채)보다 빠르게 증가해 거시적 건전성은 개선된 측면이 있습니다. 그러나 취약차주·비은행권 연체율처럼 분포의 꼬리 위험(tail risk)이 여전히 높으므로 평균 지표만 보고 규제를 풀 수 없다는 논리가 핵심입니다.'
+            }
+          ],
+          concepts: [
+            { term: 'DSR / 스트레스 DSR', def: '연소득 대비 모든 대출의 연간 원리금 상환액 비율에 미래 금리 상승분(가산금리)을 반영해 한도를 산정하는 규제.' },
+            { term: '풍선효과', def: '특정 업권·상품에 규제를 강화할 때 자금 수요가 규제가 느슨한 비은행권이나 다른 대출로 이동하는 현상.' },
+            { term: '경기대응 완충자본(CCyB)', def: '신용 팽창기에 자본을 더 쌓아두고 침체기에 완화해 금융시스템의 경기순응성을 완화하는 제도.' }
+          ]
+        },
+        {
+          id: 'nim-cut',
+          category: '통화·거시',
+          catClass: 'macro',
+          isNew: false,
+          dateLabel: '은행권 수익·건전성',
+          title: '금리 인하 국면에서의 은행권 순이자마진(NIM)·건전성 대응',
+          summary: [
+            '금리 인하 국면에서는 변동금리 비중이 높은 대출금리가 예금금리보다 빠르게 내려가 은행권 순이자마진(NIM) 축소 압력이 커집니다.',
+            '은행권 연체율(0.41%)은 상대적으로 낮지만 기업대출 전체 연체율은 2.61%로 장기평균(1.65%)을 웃돌며, 대기업(이자보상배율 18.3배)과 중소기업(-0.1배) 양극화가 심화됐습니다.',
+            '이자이익 의존도가 높은 수익 구조를 비이자이익·자산관리·IB 중심으로 다변화하면서 대손충당금 적립과 자본비율 관리를 병행하는 전략이 요구됩니다.'
+          ],
+          proLabel: '찬성 · 비이자·WM 확장으로 수익구조 전환',
+          pro: [
+            '저금리·인하 국면에서 예대금리차에 기댄 영업은 지속 가능성이 낮으므로 자산관리(WM), 퇴직연금, 신탁, 외환·IB 수수료 기반을 키워야 합니다.',
+            '금리 하락으로 차주의 이자부담이 낮아지는 시기에 기업 밸류업 및 신성장 분야 금융을 확대하면 장기 우량 고객 기반을 확보할 수 있습니다.',
+            '디지털·AI 활용으로 영업점·심사 비용(CIR)을 낮추면 마진 축소 압력을 구조적으로 상쇄할 수 있습니다.'
+          ],
+          conLabel: '반대 · 과도한 위험자산 확대 경계·건전성 최우선',
+          con: [
+            '마진 하락을 만회하려 중저신용·고위험 기업대출이나 해외 대체투자를 급격히 늘리면 경기 둔화 시 대규모 대손비용으로 이어집니다.',
+            '수수료 이익 확대를 위한 고난도 상품 판매 경쟁은 불완전판매와 평판리스크, 소비자보호 분쟁을 초래할 수 있습니다.',
+            'CET1(보통주자본비율) 관리와 충분한 대손충당금 적립, 핵심 저원가성 예금(Core Deposit) 확보가 수익성 추구보다 선행돼야 합니다.'
+          ],
+          script: '금리 인하 국면에서 은행권은 단기 마진 방어에 매달리기보다 수익원 다변화와 건전성 관리의 균형을 맞춰야 합니다. 대출금리가 예금금리보다 먼저 반응해 순이자마진이 축소되면 이자이익 의존도가 높은 국내 은행의 수익성이 흔들릴 수밖에 없습니다. 하지만 수익을 메우려 고위험 자산을 급격히 키우면 중소기업 연체 상승 국면에서 대규모 대손부담이 커집니다. 따라서 자산관리와 퇴직연금 등 안정적 비이자이익을 꾸준히 늘리면서, 핵심예금 확대와 선제적 충당금 적립으로 손실흡수력을 지키는 전략이 가장 바람직합니다.',
+          questions: [
+            {
+              q: '금리 인하 시 왜 보통 예금보다 대출금리가 먼저 떨어져 NIM이 줄어드나요?',
+              a: '핵심 포인트: 국내 은행 대출은 변동금리 비중과 단기 준거금리(COFIX·금융채) 연동성이 높은 반면, 정기예금은 만기(6개월~1년)까지 기존 고금리가 고정되는 ‘재조정 시차(repricing gap)’가 발생하기 때문입니다.'
+            },
+            {
+              q: '대기업 이자보상배율은 18.3배인데 중소기업은 -0.1배입니다. 은행의 여신 전략은?',
+              a: '핵심 포인트: 담보 위주의 일괄 여신에서 벗어나 현금흐름·기술력 기반의 정교한 신용평가를 강화하고, 일시적 유동성 위기 기업에는 채무조정·컨설팅을, 한계기업에는 선제적 구조조정과 충당금 적립을 적용하는 이원화 전략을 제시하세요.'
+            },
+            {
+              q: '은행이 이자이익 축소 시 ‘이자장사’ 비판을 피하면서 수익성을 높이는 방법은?',
+              a: '핵심 포인트: 단순 수수료 인상이 아니라 고객의 실질 수익과 연계된 퇴직연금·WM·글로벌 무역금융·ESG/전환금융 자문 등 부가가치형 비이자 수익을 확대하고, 디지털화로 판관비를 낮추는 구조적 접근이 핵심입니다.'
+            }
+          ],
+          concepts: [
+            { term: '순이자마진 (NIM)', def: '금융기관의 이자수익에서 이자비용을 뺀 순이자이익을 총수익자산으로 나눈 핵심 수익성 지표.' },
+            { term: '이자보상배율', def: '영업이익을 이자비용으로 나눈 값으로, 1 미만이면 영업이익으로 이자조차 갚기 어려운 상태.' },
+            { term: '보통주자본비율 (CET1)', def: '위험가중자산(RWA) 대비 손실흡수력이 가장 높은 보통주자본의 비율로 은행 건전성·주주환원의 핵심 기준.' }
+          ]
+        },
+        {
+          id: 'pf-restructuring',
+          category: '건전성·리스크',
+          catClass: 'risk',
+          isNew: false,
+          dateLabel: '2026.06 PF 연체율 4.6%',
+          title: '부동산 PF 부실 정리 및 시장안정 vs 모럴해저드',
+          summary: [
+            '부동산 PF 익스포저는 2023년 말 231.1조 원에서 2026년 6월 말 168.8조 원으로 27% 줄었지만, PF 대출 연체율은 3.6%에서 4.6%로 오히려 상승했습니다.',
+            '특히 증권사 PF 연체율이 29.7%에 달하고 비수도권 연체율(4%대)이 수도권(2.3%)보다 높으며, 채무보증 규모도 29.3조 원(2010년 이후 최대)을 기록했습니다.',
+            '정상 사업장 유동성 공급을 통한 질서 있는 연착륙과, 부실 사업장 경·공매 정리를 통한 도덕적 해이 차단 사이의 균형이 핵심 쟁점입니다.'
+          ],
+          proLabel: '찬성 · 적극적 정책지원·시장안정 우선',
+          pro: [
+            'PF 부실이 건설사·시행사 도산과 제2금융권 뱅크런·신용경색으로 전이되면 시스템 리스크의 사회적 비용이 구제 비용을 훨씬 초과합니다.',
+            '일시적 자금경색을 겪는 사업성 양호 사업장까지 무너뜨리면 향후 주택공급 절벽과 전월세 불안이라는 실물 부작용이 발생합니다.',
+            '캠코·주택금융공사 등의 선별적 보증·인수는 민간 자본의 재진입을 유도해 급매물 쏠림과 가격 폭락을 막는 마중물 역할을 합니다.'
+          ],
+          conLabel: '반대 · 엄격한 손실분담·모럴해저드 차단',
+          con: [
+            '고수익·저자기자본 구조로 위험을 키운 시행사·시공사·대주단을 공적 자금으로 떠받치면 다음 호황기에도 과잉 레버리지가 재발합니다.',
+            '만기연장·재구조화로 부실을 이연하면 좀비 사업장이 자원을 묶어 두고 정상 사업장으로 자금이 흐르는 시장의 자정 기능을 저해합니다.',
+            '사업성 평가 기준을 엄격히 적용해 옥석을 가리고, 대주주 감자·대손상각 등 철저한 자기책임 원칙을 먼저 세워야 납세자 수용성이 확보됩니다.'
+          ],
+          script: '부동산 PF 부실 정리는 시장안정을 명분으로 구조를 미루는 것도, 충격 관리를 포기하는 것도 모두 위험합니다. 전체 익스포저는 줄었지만 연체율이 4.6%로 오르고 비수도권과 증권사 부실이 두드러진 만큼, 이제는 ‘질서 있는 옥석 가리기’가 핵심입니다. 사업성이 충분하지만 일시적 유동성이 막힌 정상 사업장에는 선별적으로 자금을 공급하되, 회생이 어려운 부실 사업장은 경·공매와 대주주 손실분담으로 과감히 정리해야 도덕적 해이를 막고 향후 주택공급의 연속성도 안정적으로 지킬 수 있습니다.',
+          questions: [
+            {
+              q: '‘대마불사’ 비판을 피하면서 공적 자금이나 정책금융을 투입하는 원칙은 무엇인가요?',
+              a: '핵심 포인트: ‘시스템은 지키되 부실 주체는 책임진다’는 원칙입니다. 선순위·후순위별 명확한 손실분담, 경영진·대주주 책임 추궁, 시장가격(할인율) 기반 매입, 그리고 명확한 회수·출구 계획을 조건으로 달아야 합니다.'
+            },
+            {
+              q: '국내 PF가 유독 금융위기에 취약한 구조적 원인과 근본 개선책은?',
+              a: '핵심 포인트: 시행사의 낮은 자기자본비율(통상 3~5% 수준), 시공사 책임준공·채무보증 의존, 단기 브릿지론 차환 구조가 원인입니다. 자기자본비율 상향과 리츠·에쿼티 투자 활성화로 위험을 분산하는 구조 개편이 필요합니다.'
+            },
+            {
+              q: '비수도권·제2금융권(증권·저축은행 등) PF 연체율이 높은데 예보·금감원의 역할은?',
+              a: '핵심 포인트: 금감원은 엄격한 사업성 평가·충당금 적립 지도와 증권사 채무보증 유동성 점검을, 예보는 부실 확대 시 신속한 정리체계 및 예금자보호 신뢰 유지를 통해 금융시장 전이 경로를 차단해야 합니다.'
+            }
+          ],
+          concepts: [
+            { term: '도덕적 해이 (Moral Hazard)', def: '손실을 공적 부문이 떠안을 것이라는 기대 때문에 민간이 과도한 위험을 추구하는 비대칭 정보 문제.' },
+            { term: '브릿지론 vs 본 PF', def: '토지 매입·인허가 단계의 고금리 단기대출(브릿지론)과 착공·분양 시점의 장기 건설대출(본 PF).' },
+            { term: '시스템 리스크', def: '개별 금융회사나 사업장의 부실이 상호연계성을 통해 금융시스템 전반의 기능 마비로 확산되는 위험.' }
+          ]
+        },
+        {
+          id: 'network-ai',
+          category: '디지털·정책',
+          catClass: 'policy',
+          isNew: false,
+          dateLabel: '망분리 · 2026.11 혁신방안',
+          title: '금융권 망분리 완화·AI 도입과 금융보안 균형',
+          summary: [
+            '2024년 망분리 개선 로드맵 이후 2026년 4월 SaaS 망분리 예외 시행, 생성형 AI 단순 모델 변경 절차 간소화가 추진되며 활용 문턱이 크게 낮아졌습니다.',
+            '보안 목적 AI 망분리 한시 완화가 49개사에서 75개사로 확대됐고, 11월에는 대체통제를 전제로 한 상시 제도화 및 망분리 전면해제 TF 구성이 발표됐습니다.',
+            '반면 한국은행 하반기 금융안정보고서는 AI 투자 불확실성과 AI를 악용한 해킹·사이버 위협을 새로운 시스템 리스크 요인으로 지목했습니다.'
+          ],
+          proLabel: '찬성 · 망분리 규제 혁신·자율보안 전환',
+          pro: [
+            '획일적 물리적 망분리는 글로벌 클라우드·생성형 AI 활용을 막아 국내 금융사의 디지털 경쟁력과 소비자 편익을 저해해 왔습니다.',
+            '경계 중심 방어(망분리)에서 제로 트러스트(Zero Trust)와 AI 기반 이상탐지·대체통제로 옮겨야 고도화되는 사이버 공격에 기민하게 대응할 수 있습니다.',
+            '단순 모델 변경 간소화처럼 위험 수준에 비례한 규제를 적용해야 업무 효율화와 금융혁신 속도를 높일 수 있습니다.'
+          ],
+          conLabel: '반대 · 개인신용정보 보호·신중한 단계적 완화',
+          con: [
+            '외부 LLM·클라우드 연계 구간이 넓어지면 프롬프트 인젝션이나 데이터 유출, 공급망 해킹으로 대규모 개인신용정보 사고가 발생할 수 있습니다.',
+            'AI 모델의 환각(hallucination)과 설명가능성 부족은 신용평가·상담·투자 자문에서 불공정 차별과 금융소비자 피해로 직결됩니다.',
+            '보안 인력과 투자 여력이 부족한 중소형 금융사는 자율보안 전환 과정에서 사각지대가 커질 수 있어 감독 기준과 책임 소재를 먼저 정립해야 합니다.'
+          ],
+          script: '저는 금융권 망분리 규제를 경직된 사전 금지에서 책임 기반의 자율보안으로 전환하되, 개인신용정보 구간은 엄격히 통제하는 단계적 완화가 맞다고 봅니다. 글로벌 금융환경에서 생성형 AI와 클라우드 활용을 막으면 국내 금융산업의 경쟁력이 떨어지고 소비자 편익도 크게 제약됩니다. 다만 AI를 악용한 사이버 위협과 모델 오류 위험이 커진 만큼, 외부 연동은 대체통제와 제로 트러스트 검증을 통과한 업무부터 허용하고 중소 금융사의 보안 역량 격차를 메우는 공동 대응체계를 반드시 병행해야 합니다.',
+          questions: [
+            {
+              q: '물리적 망분리를 완화하면 과거 같은 대규모 해킹 사고가 재발하지 않을까요?',
+              a: '핵심 포인트: ‘망만 끊어두면 안전하다’는 경계 보안은 내부자 위협·업데이트 공급망 공격에 취약합니다. 다중인증(MFA), 최소권한 부여, 데이터 암호화·비식별화, 실시간 로그 모니터링 같은 다층적 대체통제가 핵심 보완책입니다.'
+            },
+            {
+              q: '생성형 AI가 대출 심사나 투자 권유에서 잘못된 판단을 하면 법적 책임은 누구에게 있나요?',
+              a: '핵심 포인트: AI는 도구일 뿐 최종 책임은 서비스를 제공하는 금융회사에 귀속돼야 합니다. 내부 AI 거버넌스(모델 위험관리, 설명가능성 검증, 인간 최종 승인 절차)를 의무화하고 소비자 피해 구제 절차를 명확히 해야 합니다.'
+            },
+            {
+              q: '대형 시중은행과 중소형 금융사 간 AI·보안 역량 격차는 어떻게 줄여야 하나요?',
+              a: '핵심 포인트: 금융보안원 등 공공 인프라 중심의 공동 보안평가·위협정보 공유, 표준 오픈소스·내부망 AI 가이드라인 제공, 그리고 규모·위험도에 따른 비례적 규제(proportionality) 적용을 제시하세요.'
+            }
+          ],
+          concepts: [
+            { term: '제로 트러스트 (Zero Trust)', def: '내부망 접속이라도 무조건 신뢰하지 않고 모든 사용자·기기·데이터 요청을 지속 검증하는 보안 패러다임.' },
+            { term: '비대칭 정보 / 설명가능성', def: 'AI 판단 근거가 불투명하면 소비자와 감독당국이 위험을 검증하기 어려워지는 정보 비대칭 문제.' },
+            { term: '금융규제 샌드박스', def: '혁신금융서비스에 대해 일정 기간·조건 하에 기존 규제를 면제·유예해 안전성을 실증하는 제도.' }
+          ]
+        },
+        {
+          id: 'policy-finance-aging',
+          category: '디지털·정책',
+          catClass: 'policy',
+          isNew: false,
+          dateLabel: '구조변화 · 산은·기은·예보',
+          title: '저출산·고령화 시대 정책금융의 역할',
+          summary: [
+            '생산연령인구 감소와 고령화로 잠재성장률이 낮아지면서, 첨단전략산업 육성·중소기업 전환·고령층 금융안전망 구축이 정책금융의 핵심 과제로 부상했습니다.',
+            'KDB산업은행(대규모·장기 모험자본), IBK기업은행(중소·혁신기업 자금공급), 예금보험공사(금융안정망·부실정리) 등 기관별 역할 재정립이 요구됩니다.',
+            '민간금융 시장을 잠식하는 구축효과와 재정부담을 줄이면서, 시장 실패 영역에 집중하는 선택과 집중이 핵심 쟁점입니다.'
+          ],
+          proLabel: '찬성 · 미래성장·전환 대응을 위한 적극적 역할',
+          pro: [
+            '반도체·AI·바이오·저탄소 전환처럼 투자 회수 기간이 길고 불확실성이 큰 분야는 민간은행만으로 자금 공급이 부족한 전형적 시장 실패 영역입니다.',
+            '고령화·내수 둔화 국면에서 기술력은 있으나 담보가 부족한 중소·벤처기업을 지원하는 정책금융은 고용과 산업 생태계를 지탱합니다.',
+            '인구 감소로 지방·저축은행 등 취약 권역의 영업 기반이 약화될 때 예금보험 등 금융안정망의 선제적 리스크 관리가 필수적입니다.'
+          ],
+          conLabel: '반대 · 민간 침범(구축효과) 경계·출구전략 필요',
+          con: [
+            '정책금융이 우량 기업이나 일반 대출까지 확대되면 민간 금융회사의 영업 기반을 잠식하는 구축효과(crowding out)가 발생합니다.',
+            '관행적 만기연장과 보증 연장은 한계기업 퇴출을 늦춰 경제 전반의 자원배분 효율성과 생산성 개선을 저해합니다.',
+            '정책금융기관의 재원 한도와 정부 보증 부담이 커지는 만큼, 일정 성장 단계에 도달한 기업은 민간·자본시장으로 넘기는 졸업 기준이 명확해야 합니다.'
+          ],
+          script: '저출산·고령화로 잠재성장률이 낮아질수록 정책금융은 규모를 무작정 키우기보다 민간이 감당하기 어려운 시장 실패 영역에 집중해야 합니다. 산업은행은 첨단전략산업의 장기 모험자본을 공급하고, 기업은행은 기술 기반 중소기업의 스케일업과 구조전환을 돕는 본연의 역할에 충실해야 합니다. 반대로 우량 차주에 대한 일반 대출은 민간금융에 맡겨 구축효과를 막고, 한계기업에는 엄격한 옥석 가리기를 적용해 한정된 자본이 미래 신성장 분야로 흐르도록 설계하는 것이 지속 가능한 방향입니다.',
+          questions: [
+            {
+              q: '정책금융이 민간금융을 침범하는 ‘구축효과’를 방지하기 위한 구체적 기준은?',
+              a: '핵심 포인트: ① 추가성(민간이 공급하기 어려운 만기·리스크 영역만 지원) ② 금리·수수료의 시장 왜곡 최소화 ③ 성장 단계별 ‘민간 이관(졸업제)’ 및 정기적 성과평가·일몰제 도입을 제시하세요.'
+            },
+            {
+              q: '고령화로 예금·연금 자산이 늘어날 때 예금보험공사의 역할은 어떻게 달라져야 하나요?',
+              a: '핵심 포인트: 고령층의 노후자산 보호 신뢰를 지키기 위한 적정 예금보호한도·보험료율 체계 점검, 그리고 비은행권·디지털 금융 리스크의 조기경보 및 신속한 정리(resolution) 역량 강화가 핵심입니다.'
+            },
+            {
+              q: '재정건전성 제약 하에서 정책금융이 대규모 첨단산업 자금을 조달하는 현실적 방안은?',
+              a: '핵심 포인트: 직접 대출·정부 출연 의존도를 낮추고, 정책금융이 후순위·보증으로 위험을 먼저 떠안아 민간 연기금·글로벌 자본의 공동 투자를 끌어내는 ‘블렌디드 파이낸스(혼합금융)’와 모펀드 방식이 효과적입니다.'
+            }
+          ],
+          concepts: [
+            { term: '구축효과 (Crowding Out)', def: '정부나 정책금융의 자금 공급이 민간금융의 시장과 투자 여력을 오히려 위축시키는 현상.' },
+            { term: '시장 실패 (Market Failure)', def: '정보 비대칭, 외부효과, 장기·고위험 특성 때문에 민간 시장만으로 최적 자원배분이 이뤄지지 않는 상태.' },
+            { term: '유동성 함정 (Liquidity Trap)', def: '저금리·수요부진 국면에서 통화공급을 늘려도 소비·투자로 이어지지 않고 현금으로 퇴장되는 현상.' }
+          ]
+        }
+      ];
+
+      var GUIDE_STEPS = [
+        {
+          step: 1,
+          title: '두괄식 주장',
+          time: '0~10초',
+          desc: '찬성·반대 또는 조건부 절충 입장을 첫 문장에 명확히 밝히세요. 배경 설명으로 시작하면 핵심이 흐려집니다.'
+        },
+        {
+          step: 2,
+          title: '핵심 근거 2개',
+          time: '10~35초',
+          desc: '거시 지표(물가·연체율·GDP 대비 비율)나 경제 이론(구축효과·비대칭 정보)을 곁들여 짧고 단단한 근거 2가지를 제시하세요.'
+        },
+        {
+          step: 3,
+          title: '반론 선제 대응',
+          time: '35~50초',
+          desc: '“물론 ~라는 우려가 있습니다. 다만…” 구조로 상대 논거를 먼저 인정한 뒤 보완책이나 우선순위로 방어하세요.'
+        },
+        {
+          step: 4,
+          title: '결론 요약·정책 제언',
+          time: '50~60초',
+          desc: '주장을 한 줄로 재확인하고, 지원 기관(한은·산은·기은·금감원·예보)의 역할에 맞는 실행 과제로 마무리하세요.'
+        }
+      ];
+
+      var PITFALLS = [
+        { title: '배경 설명만 길게 하기', desc: '주장 없이 뉴스 요약으로 30초를 쓰면 평가자가 논지를 파악하기 어렵습니다.' },
+        { title: '양비론·모호한 중립', desc: '“둘 다 중요합니다”로 끝내지 말고, 무엇을 우선하며 어떤 조건에서 균형을 잡는지 분명히 하세요.' },
+        { title: '근거 없는 숫자 단정', desc: '불확실한 수치를 억지로 말하기보다 정확한 지표·추세와 메커니즘 중심으로 설명하세요.' },
+        { title: '상대 의견 감정적 반박', desc: '토론면접은 이기는 싸움이 아니라 협업·논리 검증입니다. 존중 표현으로 논점만 짚으세요.' }
+      ];
+
+      var CHECKLIST_ITEMS = [
+        '지원 기관의 최근 6개월 주요 보도자료·연설 키워드 2개 숙지',
+        '첫 문장에 입장(찬성/신중론)을 두괄식으로 말하기 연습',
+        '60초 타이머 안에 280~320자 분량으로 끊어 말하기 연습',
+        '반대 입장 논거 2개를 미리 떠올리고 “다만”으로 방어 준비',
+        '물가·금리·연체율 등 최신 거시 지표 1~2개 자연스럽게 인용'
+      ];
+
+      var CATEGORIES = ['전체', '통화·거시', '건전성·리스크', '디지털·정책', '북마크'];
+
+      function loadState() {
+        var fallback = {
+          completedIds: [],
+          bookmarkedIds: [],
+          memos: {},
+          checklistDone: []
+        };
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return {
+            completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
+            bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+            memos: (parsed.memos && typeof parsed.memos === 'object') ? parsed.memos : {},
+            checklistDone: Array.isArray(parsed.checklistDone) ? parsed.checklistDone : []
+          };
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Storage unavailable in restricted context
+        }
+      }
+
+      var state = loadState();
+      var ui = {
+        tab: 'briefing',
+        filter: '전체',
+        selectedTopicId: null,
+        speechTopicId: TOPICS[0].id,
+        showScriptInSpeechTab: true,
+        openQaMap: {}
+      };
+
+      // Timer state (single shared interval, always cleared before restart)
+      var timer = {
+        duration: 60,
+        remaining: 60,
+        running: false,
+        intervalId: null
+      };
+
+      var toastTimeout = null;
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          el.classList.remove('show');
+        }, 1800);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getTopic(id) {
+        for (var i = 0; i < TOPICS.length; i++) {
+          if (TOPICS[i].id === id) return TOPICS[i];
+        }
+        return TOPICS[0];
+      }
+
+      function clearTimerInterval() {
+        if (timer.intervalId !== null) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+      }
+
+      function setTimerDuration(sec) {
+        clearTimerInterval();
+        timer.duration = sec;
+        timer.remaining = sec;
+        timer.running = false;
+        updateTimerUI();
+      }
+
+      function toggleTimer() {
+        if (timer.running) {
+          clearTimerInterval();
+          timer.running = false;
+          updateTimerUI();
+          return;
+        }
+        if (timer.remaining <= 0) {
+          timer.remaining = timer.duration;
+        }
+        clearTimerInterval();
+        timer.running = true;
+        updateTimerUI();
+        timer.intervalId = setInterval(function () {
+          timer.remaining = Math.max(0, timer.remaining - 1);
+          if (timer.remaining === 0) {
+            clearTimerInterval();
+            timer.running = false;
+            showToast(timer.duration + '초 연습 종료! 잘하셨습니다.');
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function resetTimer() {
+        clearTimerInterval();
+        timer.remaining = timer.duration;
+        timer.running = false;
+        updateTimerUI();
+      }
+
+      function updateTimerUI() {
+        var numEl = document.getElementById('timerNum');
+        var progEl = document.getElementById('timerProg');
+        var statusEl = document.getElementById('timerStatus');
+        var subEl = document.getElementById('timerSub');
+        var startBtn = document.getElementById('timerStartBtn');
+        var p60 = document.getElementById('preset60');
+        var p30 = document.getElementById('preset30');
+
+        if (!numEl || !progEl) return;
+
+        var circ = 2 * Math.PI * 28;
+        var ratio = timer.duration > 0 ? timer.remaining / timer.duration : 0;
+        var offset = circ * (1 - ratio);
+
+        numEl.textContent = String(timer.remaining);
+        numEl.className = 'timer-num';
+        var strokeColor = '#1B4989';
+
+        if (timer.remaining === 0) {
+          numEl.classList.add('danger');
+          strokeColor = '#DC2626';
+        } else if (timer.remaining <= 5) {
+          numEl.classList.add('danger');
+          strokeColor = '#DC2626';
+        } else if (timer.remaining <= 10) {
+          numEl.classList.add('warn');
+          strokeColor = '#D97706';
+        }
+
+        progEl.setAttribute('stroke-dasharray', circ.toFixed(2));
+        progEl.setAttribute('stroke-dashoffset', offset.toFixed(2));
+        progEl.setAttribute('stroke', strokeColor);
+
+        if (statusEl && subEl) {
+          if (timer.remaining === 0) {
+            statusEl.textContent = '연습 완료';
+            subEl.textContent = '리셋 후 다시 말해보세요';
+          } else if (timer.running) {
+            statusEl.textContent = '스피치 진행 중';
+            subEl.textContent = timer.remaining <= 10 ? '마무리 결론을 정리하세요' : '또박또박 속도를 유지하세요';
+          } else if (timer.remaining < timer.duration) {
+            statusEl.textContent = '일시정지';
+            subEl.textContent = '계속하거나 리셋할 수 있어요';
+          } else {
+            statusEl.textContent = timer.duration + '초 연습 타이머';
+            subEl.textContent = '두괄식 주장부터 시작하세요';
+          }
+        }
+
+        if (startBtn) {
+          if (timer.running) {
+            startBtn.textContent = '일시정지';
+          } else if (timer.remaining === 0) {
+            startBtn.textContent = '다시 시작';
+          } else if (timer.remaining < timer.duration) {
+            startBtn.textContent = '계속하기';
+          } else {
+            startBtn.textContent = '시작';
+          }
+        }
+
+        if (p60) p60.classList.toggle('active', timer.duration === 60);
+        if (p30) p30.classList.toggle('active', timer.duration === 30);
+      }
+
+      function renderTimerWidgetHtml() {
+        var circ = (2 * Math.PI * 28).toFixed(2);
+        return (
+          '<div class="timer-widget">' +
+            '<div class="timer-top">' +
+              '<div class="timer-ring-wrap">' +
+                '<div class="timer-svg-box">' +
+                  '<svg viewBox="0 0 68 68" aria-hidden="true">' +
+                    '<circle cx="34" cy="34" r="28" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>' +
+                    '<circle id="timerProg" cx="34" cy="34" r="28" fill="none" stroke="#1B4989" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="0"></circle>' +
+                  '</svg>' +
+                  '<div class="timer-num" id="timerNum">' + timer.remaining + '</div>' +
+                '</div>' +
+                '<div class="timer-info">' +
+                  '<span class="timer-status" id="timerStatus">' + timer.duration + '초 연습 타이머</span>' +
+                  '<span class="timer-sub" id="timerSub">두괄식 주장부터 시작하세요</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="preset-group" role="group" aria-label="타이머 시간 선택">' +
+                '<button type="button" class="preset-btn' + (timer.duration === 60 ? ' active' : '') + '" id="preset60" data-sec="60">60초</button>' +
+                '<button type="button" class="preset-btn' + (timer.duration === 30 ? ' active' : '') + '" id="preset30" data-sec="30">30초</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="timer-controls">' +
+              '<button type="button" class="btn-primary" id="timerStartBtn">시작</button>' +
+              '<button type="button" class="btn-secondary" id="timerResetBtn">리셋</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function bindTimerEvents() {
+        var p60 = document.getElementById('preset60');
+        var p30 = document.getElementById('preset30');
+        var startBtn = document.getElementById('timerStartBtn');
+        var resetBtn = document.getElementById('timerResetBtn');
+
+        if (p60) p60.addEventListener('click', function () { setTimerDuration(60); });
+        if (p30) p30.addEventListener('click', function () { setTimerDuration(30); });
+        if (startBtn) startBtn.addEventListener('click', toggleTimer);
+        if (resetBtn) resetBtn.addEventListener('click', resetTimer);
+        updateTimerUI();
+      }
+
+      function toggleComplete(id) {
+        var idx = state.completedIds.indexOf(id);
+        if (idx >= 0) {
+          state.completedIds.splice(idx, 1);
+          showToast('학습 완료가 해제되었습니다.');
+        } else {
+          state.completedIds.push(id);
+          showToast('학습 완료로 체크했습니다.');
+        }
+        saveState();
+        render();
+      }
+
+      function toggleBookmark(id) {
+        var idx = state.bookmarkedIds.indexOf(id);
+        if (idx >= 0) {
+          state.bookmarkedIds.splice(idx, 1);
+          showToast('북마크에서 제거했습니다.');
+        } else {
+          state.bookmarkedIds.push(id);
+          showToast('북마크에 저장했습니다.');
+        }
+        saveState();
+        render();
+      }
+
+      function renderHeader() {
+        var topBar = document.getElementById('topBar');
+        if (ui.tab === 'briefing' && ui.selectedTopicId) {
+          var t = getTopic(ui.selectedTopicId);
+          topBar.innerHTML =
+            '<div class="top-bar-inner">' +
+              '<button type="button" class="back-btn" id="backToListBtn">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+                '목록' +
+              '</button>' +
+              '<span class="badge ' + t.catClass + '">' + escapeHtml(t.category) + '</span>' +
+            '</div>';
+          var backBtn = document.getElementById('backToListBtn');
+          if (backBtn) {
+            backBtn.addEventListener('click', function () {
+              clearTimerInterval();
+              timer.running = false;
+              timer.remaining = timer.duration;
+              ui.selectedTopicId = null;
+              render();
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            });
+          }
+          return;
+        }
+
+        var subtitleMap = {
+          briefing: '금융공기업·은행권 경제직렬 출근길 대비',
+          speech: '60초·30초 타이머와 나만의 스피치 메모',
+          guide: '4단계 답변 프레임워크와 체크리스트'
+        };
+
+        topBar.innerHTML =
+          '<div class="top-bar-inner">' +
+            '<div class="brand">' +
+              '<h1 class="brand-title">금융권 토론면접 브리핑</h1>' +
+              '<span class="brand-sub">' + subtitleMap[ui.tab] + '</span>' +
+            '</div>' +
+            '<span class="header-pill">' + state.completedIds.length + ' / ' + TOPICS.length + ' 완료</span>' +
+          '</div>';
+      }
+
+      function renderBriefingList(main) {
+        var doneCount = state.completedIds.length;
+        var pct = Math.round((doneCount / TOPICS.length) * 100);
+
+        var filtered = TOPICS.filter(function (t) {
+          if (ui.filter === '전체') return true;
+          if (ui.filter === '북마크') return state.bookmarkedIds.indexOf(t.id) >= 0;
+          return t.category === ui.filter;
+        });
+
+        var chipsHtml = CATEGORIES.map(function (cat) {
+          var label = cat === '북마크' ? '★ 북마크' : cat;
+          var activeCls = ui.filter === cat ? ' active' : '';
+          return '<button type="button" class="chip' + activeCls + '" data-filter="' + escapeHtml(cat) + '">' + escapeHtml(label) + '</button>';
+        }).join('');
+
+        var cardsHtml = '';
+        if (filtered.length === 0) {
+          cardsHtml = '<div class="empty-state">저장된 북마크 주제가 없습니다.<br/>중요한 주제 카드에서 별표를 눌러 저장해보세요.</div>';
+        } else {
+          cardsHtml = '<div class="topic-list">' + filtered.map(function (t) {
+            var isDone = state.completedIds.indexOf(t.id) >= 0;
+            var isBm = state.bookmarkedIds.indexOf(t.id) >= 0;
+            return (
+              '<article class="topic-card' + (isDone ? ' is-done' : '') + '">' +
+                '<div class="topic-card-head">' +
+                  '<div class="badge-row">' +
+                    '<span class="badge ' + t.catClass + '">' + escapeHtml(t.category) + '</span>' +
+                    (t.isNew ? '<span class="badge-new">최신</span>' : '') +
+                    '<span class="badge-date">' + escapeHtml(t.dateLabel) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" class="topic-open-btn" data-open-id="' + t.id + '">' +
+                  '<h2 class="topic-title">' + escapeHtml(t.title) + '</h2>' +
+                  '<p class="topic-preview">' + escapeHtml(t.summary[0]) + '</p>' +
+                '</button>' +
+                '<div class="topic-card-foot">' +
+                  '<div class="card-actions">' +
+                    '<button type="button" class="icon-action' + (isDone ? ' active-done' : '') + '" data-done-id="' + t.id + '" aria-label="완료 표시 토글">' +
+                      (isDone ? '✓ 완료' : '○ 완료') +
+                    '</button>' +
+                    '<button type="button" class="icon-action' + (isBm ? ' active-bm' : '') + '" data-bm-id="' + t.id + '" aria-label="북마크 토글">' +
+                      (isBm ? '★ 저장됨' : '☆ 북마크') +
+                    '</button>' +
+                  '</div>' +
+                  '<button type="button" class="enter-hint" data-open-id="' + t.id + '">' +
+                    '학습하기 ›' +
+                  '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('') + '</div>';
+        }
+
+        main.innerHTML =
+          '<section class="progress-card" aria-label="학습 진도">' +
+            '<div class="progress-top">' +
+              '<span class="progress-label">오늘의 브리핑 진도</span>' +
+              '<span class="progress-stat">' + doneCount + ' / ' + TOPICS.length + ' (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-meta">' +
+              '<span>북마크 ' + state.bookmarkedIds.length + '개</span>' +
+              '<span>산은·기은·거래소·금감원·예보</span>' +
+            '</div>' +
+          '</section>' +
+          '<div class="chips-scroll" role="tablist" aria-label="카테고리 필터">' + chipsHtml + '</div>' +
+          cardsHtml +
+          '<p class="source-note">※ 2026년 12월 말 기준 공개된 한국은행·금융위원회 발표 자료를 바탕으로 구성한 오프라인 학습용 브리핑입니다.</p>';
+
+        main.querySelectorAll('[data-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            ui.filter = btn.getAttribute('data-filter');
+            render();
+          });
+        });
+
+        main.querySelectorAll('[data-open-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            clearTimerInterval();
+            timer.running = false;
+            timer.remaining = timer.duration;
+            ui.selectedTopicId = btn.getAttribute('data-open-id');
+            ui.speechTopicId = ui.selectedTopicId;
+            render();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          });
+        });
+
+        main.querySelectorAll('[data-done-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleComplete(btn.getAttribute('data-done-id'));
+          });
+        });
+
+        main.querySelectorAll('[data-bm-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleBookmark(btn.getAttribute('data-bm-id'));
+          });
+        });
+      }
+
+      function renderBriefingDetail(main, topic) {
+        var isDone = state.completedIds.indexOf(topic.id) >= 0;
+        var isBm = state.bookmarkedIds.indexOf(topic.id) >= 0;
+        var scriptLen = topic.script.length;
+
+        var summaryHtml = topic.summary.map(function (line, i) {
+          return '<li class="summary-item"><span class="summary-num">' + (i + 1) + '</span><span>' + escapeHtml(line) + '</span></li>';
+        }).join('');
+
+        var proHtml = topic.pro.map(function (p) { return '<li>' + escapeHtml(p) + '</li>'; }).join('');
+        var conHtml = topic.con.map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('');
+
+        var qaHtml = topic.questions.map(function (item, i) {
+          var key = topic.id + '-' + i;
+          var isOpen = !!ui.openQaMap[key];
+          return (
+            '<div class="qa-item' + (isOpen ? ' open' : '') + '">' +
+              '<button type="button" class="qa-toggle" data-qa-key="' + key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+                '<span class="qa-q-text"><span class="qa-q-badge">Q' + (i + 1) + '</span><span>' + escapeHtml(item.q) + '</span></span>' +
+                '<svg class="qa-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+              '</button>' +
+              '<div class="qa-answer">' + escapeHtml(item.a) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var conceptsHtml = topic.concepts.map(function (c) {
+          return (
+            '<div class="concept-card">' +
+              '<span class="concept-tag">' + escapeHtml(c.term) + '</span>' +
+              '<p class="concept-def">' + escapeHtml(c.def) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        main.innerHTML =
+          '<section class="section-card">' +
+            '<div class="badge-row" style="margin-bottom:8px;">' +
+              '<span class="badge ' + topic.catClass + '">' + escapeHtml(topic.category) + '</span>' +
+              (topic.isNew ? '<span class="badge-new">최신</span>' : '') +
+              '<span class="badge-date">' + escapeHtml(topic.dateLabel) + '</span>' +
+            '</div>' +
+            '<h2 style="font-size:19px;font-weight:800;line-height:1.35;margin:0 0 12px;letter-spacing:-0.02em;">' + escapeHtml(topic.title) + '</h2>' +
+            '<ul class="summary-list">' + summaryHtml + '</ul>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span class="section-title-left">찬성 vs 반대(신중론) 논거 비교</span></h3>' +
+            '<div class="debate-grid">' +
+              '<div class="debate-box pro">' +
+                '<h4 class="debate-label">▲ ' + escapeHtml(topic.proLabel) + '</h4>' +
+                '<ul class="debate-points">' + proHtml + '</ul>' +
+              '</div>' +
+              '<div class="debate-box con">' +
+                '<h4 class="debate-label">▼ ' + escapeHtml(topic.conLabel) + '</h4>' +
+                '<ul class="debate-points">' + conHtml + '</ul>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title">' +
+              '<span class="section-title-left">1분 스피치 스크립트</span>' +
+              '<span class="char-pill">공백 포함 ' + scriptLen + '자</span>' +
+            '</h3>' +
+            '<div class="script-box">' + escapeHtml(topic.script) + '</div>' +
+            renderTimerWidgetHtml() +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span class="section-title-left">압박 꼬리질문 3선</span><span class="badge-date">탭하여 포인트 확인</span></h3>' +
+            '<div class="qa-list">' + qaHtml + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span class="section-title-left">관련 경제 개념·이론</span></h3>' +
+            '<div class="concept-grid">' + conceptsHtml + '</div>' +
+          '</section>' +
+
+          '<div class="detail-actions">' +
+            '<button type="button" class="' + (isDone ? 'btn-secondary' : 'btn-primary') + '" id="detailDoneBtn">' +
+              (isDone ? '✓ 학습 완료됨' : '학습 완료 체크') +
+            '</button>' +
+            '<button type="button" class="btn-secondary" id="detailBmBtn">' +
+              (isBm ? '★ 북마크 해제' : '☆ 북마크 저장') +
+            '</button>' +
+          '</div>';
+
+        bindTimerEvents();
+
+        main.querySelectorAll('[data-qa-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-qa-key');
+            ui.openQaMap[key] = !ui.openQaMap[key];
+            var parent = btn.parentElement;
+            if (parent) parent.classList.toggle('open', ui.openQaMap[key]);
+            btn.setAttribute('aria-expanded', ui.openQaMap[key] ? 'true' : 'false');
+          });
+        });
+
+        var doneBtn = document.getElementById('detailDoneBtn');
+        var bmBtn = document.getElementById('detailBmBtn');
+        if (doneBtn) doneBtn.addEventListener('click', function () { toggleComplete(topic.id); });
+        if (bmBtn) bmBtn.addEventListener('click', function () { toggleBookmark(topic.id); });
+      }
+
+      function getRangeBadge(len) {
+        if (len >= 270 && len <= 330) return { text: '1분 적정 (' + len + '자)', cls: 'good' };
+        if (len < 270) return { text: '다소 짧음 (' + len + '자)', cls: 'short' };
+        return { text: '다소 김 (' + len + '자)', cls: 'long' };
+      }
+
+      function renderSpeechTab(main) {
+        var topic = getTopic(ui.speechTopicId);
+        var memoText = state.memos[topic.id] || '';
+        var memoLen = memoText.length;
+        var badge = getRangeBadge(memoLen);
+
+        var optionsHtml = TOPICS.map(function (t, i) {
+          var sel = t.id === topic.id ? ' selected' : '';
+          return '<option value="' + t.id + '"' + sel + '>' + (i + 1) + '. ' + escapeHtml(t.title) + '</option>';
+        }).join('');
+
+        main.innerHTML =
+          '<section class="section-card">' +
+            '<label class="picker-label" for="speechTopicSelect">연습할 주제 선택</label>' +
+            '<select id="speechTopicSelect" class="topic-select">' + optionsHtml + '</select>' +
+            renderTimerWidgetHtml() +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title">' +
+              '<span class="section-title-left">참고 모범 스크립트 (' + topic.script.length + '자)</span>' +
+              '<button type="button" class="chip" id="toggleScriptBtn" style="min-height:36px;padding:0 10px;font-size:12px;">' +
+                (ui.showScriptInSpeechTab ? '숨기기' : '보기') +
+              '</button>' +
+            '</h3>' +
+            (ui.showScriptInSpeechTab
+              ? '<div class="script-box" style="margin-bottom:0;">' + escapeHtml(topic.script) + '</div>'
+              : '<p style="margin:0;font-size:13px;color:var(--text-muted);">모범 스크립트를 가린 채 타이머를 켜고 실전처럼 말해보세요.</p>') +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title">' +
+              '<span class="section-title-left">나만의 1분 스피치 메모</span>' +
+              '<span class="range-badge ' + badge.cls + '" id="memoRangeBadge">' + badge.text + '</span>' +
+            '</h3>' +
+            '<textarea id="memoTextarea" class="memo-area" placeholder="이 주제에 대한 나만의 두괄식 주장·근거·마무리를 적어보세요. (자동 저장됩니다)">' + escapeHtml(memoText) + '</textarea>' +
+            '<div class="memo-meta">' +
+              '<span>권장 분량: 공백 포함 280~320자</span>' +
+              '<span id="memoSavedHint">기기 자동 저장</span>' +
+            '</div>' +
+            '<div class="memo-toolbar">' +
+              '<button type="button" class="btn-secondary" id="loadSampleMemoBtn" style="flex:1;">모범안 불러오기</button>' +
+              '<button type="button" class="btn-secondary" id="clearMemoBtn" style="flex:1;">비우기</button>' +
+            '</div>' +
+          '</section>';
+
+        bindTimerEvents();
+
+        var selEl = document.getElementById('speechTopicSelect');
+        if (selEl) {
+          selEl.addEventListener('change', function () {
+            ui.speechTopicId = selEl.value;
+            resetTimer();
+            render();
+          });
+        }
+
+        var toggleScriptBtn = document.getElementById('toggleScriptBtn');
+        if (toggleScriptBtn) {
+          toggleScriptBtn.addEventListener('click', function () {
+            ui.showScriptInSpeechTab = !ui.showScriptInSpeechTab;
+            render();
+          });
+        }
+
+        var memoEl = document.getElementById('memoTextarea');
+        var badgeEl = document.getElementById('memoRangeBadge');
+        var hintEl = document.getElementById('memoSavedHint');
+        if (memoEl) {
+          memoEl.addEventListener('input', function () {
+            var val = memoEl.value;
+            state.memos[topic.id] = val;
+            saveState();
+            var info = getRangeBadge(val.length);
+            if (badgeEl) {
+              badgeEl.textContent = info.text;
+              badgeEl.className = 'range-badge ' + info.cls;
+            }
+            if (hintEl) hintEl.textContent = '저장됨';
+          });
+        }
+
+        var loadBtn = document.getElementById('loadSampleMemoBtn');
+        if (loadBtn) {
+          loadBtn.addEventListener('click', function () {
+            state.memos[topic.id] = topic.script;
+            saveState();
+            showToast('모범 스크립트를 메모에 불러왔습니다.');
+            render();
+          });
+        }
+
+        var clearBtn = document.getElementById('clearMemoBtn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            state.memos[topic.id] = '';
+            saveState();
+            showToast('메모를 비웠습니다.');
+            render();
+          });
+        }
+      }
+
+      function renderGuideTab(main) {
+        var stepsHtml = GUIDE_STEPS.map(function (s) {
+          return (
+            '<div class="step-card">' +
+              '<span class="step-num">' + s.step + '</span>' +
+              '<div class="step-body">' +
+                '<h4>' + escapeHtml(s.title) + '<span class="step-time">' + escapeHtml(s.time) + '</span></h4>' +
+                '<p>' + escapeHtml(s.desc) + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var pitfallsHtml = PITFALLS.map(function (p) {
+          return '<li class="pitfall-item"><strong>✕ ' + escapeHtml(p.title) + '</strong>' + escapeHtml(p.desc) + '</li>';
+        }).join('');
+
+        var checkHtml = CHECKLIST_ITEMS.map(function (item, idx) {
+          var isDone = state.checklistDone.indexOf(idx) >= 0;
+          return (
+            '<button type="button" class="check-btn' + (isDone ? ' done' : '') + '" data-check-idx="' + idx + '">' +
+              '<span class="check-box">' + (isDone ? '✓' : '') + '</span>' +
+              '<span>' + escapeHtml(item) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        main.innerHTML =
+          '<section class="section-card">' +
+            '<h2 class="section-title"><span class="section-title-left">60초 토론면접 4단계 구조</span></h2>' +
+            '<div class="step-list">' + stepsHtml + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span class="section-title-left">면접장 흔한 실수 TOP 4</span></h3>' +
+            '<ul class="pitfall-list">' + pitfallsHtml + '</ul>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title">' +
+              '<span class="section-title-left">실전 직전 셀프 체크</span>' +
+              '<span class="char-pill">' + state.checklistDone.length + ' / ' + CHECKLIST_ITEMS.length + '</span>' +
+            '</h3>' +
+            '<div class="check-list">' + checkHtml + '</div>' +
+          '</section>';
+
+        main.querySelectorAll('[data-check-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-check-idx'));
+            var pos = state.checklistDone.indexOf(idx);
+            if (pos >= 0) state.checklistDone.splice(pos, 1);
+            else state.checklistDone.push(idx);
+            saveState();
+            render();
+          });
+        });
+      }
+
+      function updateNavUI() {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          var isActive = btn.getAttribute('data-tab') === ui.tab;
+          btn.classList.toggle('active', isActive);
+        });
+      }
+
+      function render() {
+        renderHeader();
+        updateNavUI();
+        var main = document.getElementById('mainView');
+        if (!main) return;
+
+        if (ui.tab === 'briefing') {
+          if (ui.selectedTopicId) {
+            renderBriefingDetail(main, getTopic(ui.selectedTopicId));
+          } else {
+            renderBriefingList(main);
+          }
+        } else if (ui.tab === 'speech') {
+          renderSpeechTab(main);
+        } else {
+          renderGuideTab(main);
+        }
+      }
+
+      // Bind bottom nav
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextTab = btn.getAttribute('data-tab');
+          if (nextTab === ui.tab && nextTab === 'briefing' && ui.selectedTopicId) {
+            clearTimerInterval();
+            timer.running = false;
+            timer.remaining = timer.duration;
+            ui.selectedTopicId = null;
+          } else if (nextTab !== ui.tab) {
+            clearTimerInterval();
+            timer.running = false;
+            timer.remaining = timer.duration;
+            ui.tab = nextTab;
+          }
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>신용분석사 67회 · 합격 대비 풀버전</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F3F6FB;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --primary: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --success-border: #86EFAC;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --danger-border: #FCA5A5;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --nav-height: 64px;
+      --header-height: 58px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .app-shell { max-width: 520px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); position: relative; }
+    .app-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: var(--header-height);
+    }
+    .header-title-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .app-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-subtitle { font-size: 11px; color: var(--text-muted); font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-badge { flex-shrink: 0; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .app-main { flex: 1; padding: 14px 14px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom, 0px)); }
+    .tab-panel { display: none; animation: fadeSlide 0.15s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+    .hero-card { background: linear-gradient(145deg, #1D4ED8 0%, #1E3A8A 100%); color: #FFFFFF; border: none; box-shadow: 0 8px 20px rgba(29,78,216,0.22); padding: 18px 16px; }
+    .hero-eyebrow { display: inline-block; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .hero-heading { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+    .hero-desc { margin: 0 0 14px; font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.45; }
+    .hero-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 46px; padding: 0 14px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 14.5px; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.14s ease; user-select: none; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-block { width: 100%; }
+    .btn-hero { background: #FFFFFF; color: var(--primary); font-weight: 800; min-height: 48px; font-size: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.12); }
+    .btn-hero-ghost { background: rgba(255,255,255,0.16); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); min-height: 48px; font-size: 14px; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .btn-sm { min-height: 44px; padding: 0 12px; font-size: 13px; border-radius: var(--radius-sm); }
+    .section-label { font-size: 13px; font-weight: 800; color: var(--text-secondary); margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .section-hint { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .leitner-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .leitner-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 4px; text-align: center; cursor: pointer; min-height: 62px; display: flex; flex-direction: column; justify-content: center; }
+    .leitner-box.active { background: var(--primary-soft); border-color: var(--primary); }
+    .leitner-box-lv { font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+    .leitner-box.active .leitner-box-lv { color: var(--primary); }
+    .leitner-box-cnt { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .leitner-box-days { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip-row-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+    .chip-row-scroll::-webkit-scrollbar { display: none; }
+    .chip { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font-size: 12.8px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .seg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 12px; }
+    .seg-btn { min-height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface-subtle); color: var(--text-secondary); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0 2px; }
+    .seg-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stat-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 4px; text-align: center; }
+    .stat-value { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .stat-value.accent { color: var(--primary); }
+    .stat-value.danger { color: var(--danger); }
+    .stat-value.success { color: var(--success); }
+    .stat-label { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; font-weight: 600; }
+    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .progress-track { flex: 1; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.22s ease; width: 0%; }
+    .progress-text { font-size: 13px; font-weight: 800; color: var(--text-secondary); min-width: 54px; text-align: right; }
+    .exit-btn { min-height: 44px; min-width: 48px; padding: 0 8px; background: transparent; border: none; color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer; border-radius: var(--radius-sm); }
+    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .tag-domain { background: var(--primary-soft); color: var(--primary); }
+    .tag-calc { background: var(--warn-bg); color: var(--warn); }
+    .tag-concept { background: #F1F5F9; color: var(--text-secondary); }
+    .tag-wrong { background: var(--danger-bg); color: var(--danger); }
+    .tag-box { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .tag-src { background: #F8FAFC; color: var(--text-muted); border: 1px solid var(--border); }
+    .question-stem { margin: 0 0 14px; font-size: 15.8px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+    .choices-list { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn {
+      width: 100%; min-height: 52px; padding: 12px 13px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text);
+      text-align: left; display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+      font-size: 14.2px; font-weight: 500; line-height: 1.45; word-break: keep-all;
+    }
+    .choice-btn:hover:not(:disabled) { background: var(--surface-subtle); border-color: var(--primary); }
+    .choice-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; background: #F1F5F9; color: var(--text-secondary); font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532D; font-weight: 700; }
+    .choice-btn.correct .choice-num { background: var(--success); color: #FFFFFF; }
+    .choice-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7F1D1D; font-weight: 700; }
+    .choice-btn.wrong .choice-num { background: var(--danger); color: #FFFFFF; }
+    .choice-btn.dimmed { opacity: 0.6; }
+    .feedback-box { margin-top: 14px; border-radius: var(--radius-md); padding: 14px; border: 1px solid var(--border); background: var(--surface-subtle); animation: fadeSlide 0.16s ease-out; }
+    .feedback-box.is-correct { background: #F0FDF4; border-color: var(--success-border); }
+    .feedback-box.is-wrong { background: #FEF2F2; border-color: var(--danger-border); }
+    .feedback-title { font-size: 14.5px; font-weight: 800; margin: 0 0 5px; }
+    .feedback-box.is-correct .feedback-title { color: var(--success); }
+    .feedback-box.is-wrong .feedback-title { color: var(--danger); }
+    .feedback-leitner { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+    .feedback-text { margin: 0 0 10px; font-size: 13.6px; line-height: 1.55; word-break: keep-all; }
+    .formula-box { background: var(--surface); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 9px 11px; font-size: 12.8px; line-height: 1.45; word-break: keep-all; }
+    .formula-label { display: block; font-size: 11px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+    .quiz-next-wrap { margin-top: 14px; }
+    .result-hero { text-align: center; padding: 20px 14px 16px; }
+    .score-ring-wrap { width: 116px; height: 116px; margin: 0 auto 12px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .score-ring-svg { width: 116px; height: 116px; transform: rotate(-90deg); }
+    .score-ring-bg { fill: none; stroke: #E2E8F0; stroke-width: 10; }
+    .score-ring-fg { fill: none; stroke: var(--primary); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease-out; }
+    .score-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .score-pct { font-size: 25px; font-weight: 800; line-height: 1.1; }
+    .score-frac { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .result-msg { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+    .result-sub { margin: 0; font-size: 13px; color: var(--text-secondary); }
+    .domain-bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .domain-bar-item { display: flex; flex-direction: column; gap: 4px; }
+    .domain-bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+    .domain-bar-track { height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .domain-bar-fill { height: 100%; border-radius: 999px; }
+    .result-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-input { width: 100%; min-height: 46px; border-radius: var(--radius-md); border: 1.5px solid var(--border-strong); background: var(--surface); padding: 0 40px 0 38px; font-size: 14px; outline: none; }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; pointer-events: none; }
+    .search-clear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: none; background: transparent; color: var(--text-muted); font-size: 18px; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    .search-clear.show { display: flex; }
+    .meta-bar { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 0 2px 10px; }
+    .concept-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px 14px; margin-bottom: 9px; box-shadow: var(--shadow-sm); }
+    .concept-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .concept-name { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .concept-body { margin: 8px 0 0; font-size: 13.2px; line-height: 1.5; color: var(--text-secondary); word-break: keep-all; }
+    .concept-tip { margin: 7px 0 0; font-size: 12.2px; line-height: 1.45; color: var(--warn); background: #FFFBEB; border-radius: 8px; padding: 7px 10px; word-break: keep-all; }
+    .load-more-wrap { margin-top: 8px; margin-bottom: 4px; }
+    .notes-toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+    .notes-toolbar .btn { flex: 1; }
+    .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+    .note-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .note-q { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; line-height: 1.48; word-break: keep-all; }
+    .note-ans { font-size: 13.2px; font-weight: 700; color: var(--success); background: #F0FDF4; border: 1px solid var(--success-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; word-break: keep-all; }
+    .note-exp { font-size: 12.8px; line-height: 1.5; color: var(--text-secondary); margin: 0 0 8px; word-break: keep-all; }
+    .note-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .data-textarea { width: 100%; min-height: 112px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--surface-subtle); padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.4; resize: vertical; margin-bottom: 10px; }
+    .data-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .file-input-hidden { display: none; }
+    .meta-list { margin: 0; padding-left: 16px; font-size: 12.8px; color: var(--text-secondary); line-height: 1.65; }
+    .empty-state { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 28px 18px; text-align: center; }
+    .empty-icon { font-size: 30px; margin-bottom: 8px; }
+    .empty-title { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+    .empty-desc { margin: 0 0 14px; font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 520px; z-index: 30;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding-top: 4px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); min-height: var(--nav-height);
+    }
+    .nav-btn { position: relative; border: none; background: transparent; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 50px; padding: 4px 2px; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .nav-btn svg { width: 21px; height: 21px; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #FFFFFF; font-size: 10px; font-weight: 800; display: none; align-items: center; justify-content: center; line-height: 1; }
+    .nav-badge.show { display: inline-flex; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.48); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-card { width: 100%; max-width: 340px; background: var(--surface); border-radius: var(--radius-lg); padding: 20px 18px 16px; box-shadow: 0 18px 40px rgba(15,23,42,0.22); }
+    .modal-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+    .modal-desc { margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); word-break: keep-all; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toast { position: fixed; left: 50%; bottom: calc(var(--nav-height) + 14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(10px); background: #0F172A; color: #FFFFFF; font-size: 12.8px; font-weight: 600; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; z-index: 60; transition: opacity 0.18s ease, transform 0.18s ease; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .storage-notice { font-size: 11.5px; color: var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 7px 10px; margin-bottom: 10px; display: none; }
+    .storage-notice.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-title-wrap">
+        <h1 class="app-title">신용분석사 67회 · 풀버전</h1>
+        <span class="app-subtitle" id="headerSubtitle">6개 영역 130문항 · 공식·말문제 130장</span>
+      </div>
+      <span class="header-badge">오프라인</span>
+    </header>
+
+    <main class="app-main">
+      <div class="storage-notice" id="storageNotice">
+        브라우저 저장 공간이 제한되어 현재 세션 동안만 기록이 유지됩니다.
+      </div>
+
+      <!-- TAB 1: 퀴즈 -->
+      <section id="tab-quiz" class="tab-panel active" aria-label="미니 퀴즈">
+        <div id="quizSetupView">
+          <div class="card hero-card">
+            <span class="hero-eyebrow" id="heroDueBadge">Leitner 간격반복 복습</span>
+            <h2 class="hero-heading">오늘의 출퇴근 루틴</h2>
+            <p class="hero-desc">말문제·핵심공식 130문항 중 복습 기한이 도래한 문제와 미학습 문제를 우선 출제합니다.</p>
+            <div class="hero-btn-row">
+              <button type="button" class="btn btn-hero" id="btnStartLeitner">오늘의 복습 (10)</button>
+              <button type="button" class="btn btn-hero-ghost" id="btnStartToday5">빠른 5문제</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-label">
+              <span>Leitner 기억 상자 현황</span>
+              <span class="section-hint">탭하여 상자별 복습</span>
+            </div>
+            <div class="leitner-grid" id="leitnerGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-label">
+              <span>영역별 맞춤 퀴즈</span>
+              <span class="section-hint" id="matchedCountHint">선택 가능: 130문항</span>
+            </div>
+            <div class="seg-grid" role="group" aria-label="문항 수 선택">
+              <button type="button" class="seg-btn active" data-count="5">5</button>
+              <button type="button" class="seg-btn" data-count="10">10</button>
+              <button type="button" class="seg-btn" data-count="20">20</button>
+              <button type="button" class="seg-btn" data-count="30">30</button>
+              <button type="button" class="seg-btn" data-count="999">전체</button>
+            </div>
+            <div class="chip-row" id="quizDomainChips" role="group" aria-label="영역 선택"></div>
+            <button type="button" class="btn btn-primary btn-block" id="btnStartCustom">선택 조건으로 퀴즈 시작</button>
+          </div>
+
+          <div class="card">
+            <div class="section-label">
+              <span>나의 누적 학습 현황</span>
+              <span class="section-hint" id="storageLabel">기기 자동 저장</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-value accent" id="statSolved">0</div><div class="stat-label">누적 풀이</div></div>
+              <div class="stat-box"><div class="stat-value" id="statAccuracy">-</div><div class="stat-label">정답률</div></div>
+              <div class="stat-box"><div class="stat-value success" id="statStreak">0일</div><div class="stat-label">연속 학습</div></div>
+              <div class="stat-box"><div class="stat-value danger" id="statWrongCount">0</div><div class="stat-label">오답 노트</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizActiveView" class="hidden">
+          <div class="quiz-topbar">
+            <button type="button" class="exit-btn" id="btnExitQuiz">나가기</button>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="quizProgressFill"></div></div>
+            <span class="progress-text" id="quizProgressText">1 / 5</span>
+          </div>
+          <div class="card">
+            <div class="badge-row" id="quizBadges"></div>
+            <p class="question-stem" id="quizQuestionStem"></p>
+            <div class="choices-list" id="quizChoicesList"></div>
+            <div class="feedback-box hidden" id="quizFeedbackBox">
+              <div class="feedback-title" id="quizFeedbackTitle"></div>
+              <div class="feedback-leitner" id="quizFeedbackLeitner"></div>
+              <p class="feedback-text" id="quizFeedbackText"></p>
+              <div class="formula-box">
+                <span class="formula-label">핵심 공식 · 기준</span>
+                <span id="quizFeedbackFormula"></span>
+              </div>
+            </div>
+            <div class="quiz-next-wrap hidden" id="quizNextWrap">
+              <button type="button" class="btn btn-primary btn-block" id="btnNextQuestion">다음 문제</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizResultView" class="hidden">
+          <div class="card result-hero">
+            <div class="score-ring-wrap">
+              <svg class="score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="score-ring-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="score-ring-fg" id="scoreRingFg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+              </svg>
+              <div class="score-ring-center">
+                <span class="score-pct" id="resultPct">0%</span>
+                <span class="score-frac" id="resultFrac">0 / 0</span>
+              </div>
+            </div>
+            <h2 class="result-msg" id="resultMsg">수고하셨습니다!</h2>
+            <p class="result-sub" id="resultSub"></p>
+          </div>
+          <div class="card">
+            <div class="section-label"><span>영역별 정답 현황</span></div>
+            <div class="domain-bar-list" id="resultDomainBars"></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-danger-soft btn-block hidden" id="btnRetryWrongSession">틀린 문제만 다시 풀기</button>
+            <button type="button" class="btn btn-primary btn-block" id="btnBackToSetup">퀴즈 홈으로 돌아가기</button>
+            <button type="button" class="btn btn-secondary btn-block" id="btnGoWrongTab">오답 노트 확인하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 핵심 개념 (페이지네이션/더보기) -->
+      <section id="tab-concepts" class="tab-panel" aria-label="핵심 개념">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" class="search-input" id="conceptSearchInput" placeholder="공식·말문제 키워드 검색 (예: 영업권, EVA, DOL, DI)" aria-label="핵심 개념 검색" />
+          <button type="button" class="search-clear" id="conceptSearchClear" aria-label="검색어 지우기">×</button>
+        </div>
+        <div class="chip-row-scroll" id="conceptDomainChips" role="group" aria-label="개념 영역 필터"></div>
+        <div class="meta-bar">
+          <span id="conceptMatchCount">총 130장</span>
+          <span id="conceptShownCount">15장 표시 중</span>
+        </div>
+        <div id="conceptsListContainer"></div>
+        <div class="load-more-wrap hidden" id="conceptLoadMoreWrap">
+          <button type="button" class="btn btn-secondary btn-block" id="btnLoadMoreConcepts">더 보기 (+20장)</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: 오답 노트 (페이지네이션/더보기) -->
+      <section id="tab-notes" class="tab-panel" aria-label="오답 노트">
+        <div id="notesToolbarWrap" class="hidden">
+          <div class="notes-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnQuizAllWrong">오답만 다시 풀기</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetAllWrong">전체 초기화</button>
+          </div>
+          <div class="chip-row-scroll" id="notesDomainChips" role="group" aria-label="오답 영역 필터"></div>
+          <div class="meta-bar">
+            <span id="notesMatchCount">0문항</span>
+            <span id="notesShownCount"></span>
+          </div>
+        </div>
+        <div id="notesListContainer"></div>
+        <div class="load-more-wrap hidden" id="notesLoadMoreWrap">
+          <button type="button" class="btn btn-secondary btn-block" id="btnLoadMoreNotes">더 보기 (+15문항)</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: 데이터(JSON 팩) -->
+      <section id="tab-data" class="tab-panel" aria-label="데이터 관리">
+        <div class="card">
+          <div class="section-label">
+            <span>학습 데이터 백업 · 복원 (JSON)</span>
+            <span class="section-hint">Leitner · 오답 포함</span>
+          </div>
+          <p class="concept-body" style="margin-top:0; margin-bottom:10px;">
+            1년 학습 기록(누적 풀이·연속일·Leitner 상자·오답 노트·커스텀 문제팩)을 JSON으로 백업하거나 복원할 수 있습니다.
+          </p>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportJsonFile">JSON 파일 저장</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnCopyJson">JSON 복사</button>
+          </div>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnTriggerImportFile">JSON 파일 불러오기</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnImportFromText">텍스트 붙여넣기 적용</button>
+          </div>
+          <input type="file" accept=".json,application/json" id="importFileInput" class="file-input-hidden" />
+          <textarea class="data-textarea" id="jsonTextarea" placeholder="백업 JSON 또는 추가 문제팩 { questions: [...], concepts: [...] } 를 붙여넣으세요."></textarea>
+        </div>
+
+        <div class="card">
+          <div class="section-label">
+            <span>수록 영역 및 출처 요약</span>
+            <span class="section-hint" id="customPackCountLabel">추가 0문항 · 0카드</span>
+          </div>
+          <ul class="meta-list" id="domainSummaryList"></ul>
+          <ul class="meta-list" style="margin-top:8px;">
+            <li><strong>출처</strong>: tlsqnstk002.pdf(13쪽), mal00.pdf(10쪽)</li>
+            <li><strong>분리 제외</strong>: 금융용어·자본시장·주식시장·채권시장·파생시장·토론면접</li>
+          </ul>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-danger-soft btn-sm btn-block" id="btnResetEverything">전체 학습 기록 및 추가 팩 초기화</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button type="button" class="nav-btn active" data-tab="quiz" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span>퀴즈</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="concepts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>핵심 개념</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        <span>오답 노트</span>
+        <span class="nav-badge" id="navWrongBadge">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+        <span>데이터</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="confirmModalTitle">확인</h3>
+      <p class="modal-desc" id="confirmModalDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirmCancelBtn">취소</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmOkBtn">확인</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BASE_DOMAINS = ["회계학I", "회계학II", "비율분석", "BEP·레버리지", "현금흐름", "시장·산업·신용"];
+      var BASE_QUESTIONS = [{"id": "a1-01", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "재무보고 개념체계에서 주요 질적특성 중 '목적적합성'의 하부 구성요소로만 묶인 것은?", "choices": ["예측가치, 피드백가치, 적시성", "표현의 충실성, 중립성, 검증가능성", "비교가능성, 검증가능성, 적시성", "예측가치, 표현의 충실성, 중요성"], "answer": 0, "explanation": "주요 질적특성은 목적적합성(예측가치·피드백가치·적시성)과 신뢰성(표현의 충실성·중립적 서술·검증가능성)입니다. 비교가능성은 2차적 특성입니다.", "formula": "목적적합성(목·예·피·적) / 신뢰성(신·표·검·중) / 2차적(비교가능성)"}, {"id": "a1-02", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "거래나 사건의 법적 형식보다 경제적 실질에 따라 회계처리하고 보고해야 함을 뜻하는 질적특성은?", "choices": ["적시성", "피드백가치", "표현의 충실성", "비교가능성"], "answer": 2, "explanation": "표현의 충실성은 거래의 외형적 형식보다 경제적 실질을 우선시해야 하는 신뢰성의 핵심 속성입니다.", "formula": "표현의 충실성 = 형식보다 경제적 실질 우선"}, {"id": "a1-03", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "다수의 독립적인 측정자가 동일한 측정방법을 적용할 때 유사한 결론에 도달해야 함을 뜻하는 질적특성은?", "choices": ["예측가치", "검증가능성", "적시성", "중요성"], "answer": 1, "explanation": "검증가능성은 객관적인 측정 가능성을 의미하며 신뢰성의 하부 속성입니다.", "formula": "검증가능성 = 독립적 측정자 간 유사한 결과 도출"}, {"id": "a1-04", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "자산과 부채를 역사적원가와 공정가치 중 무엇으로 측정할지 결정할 때 가장 크게 상충하는 질적특성은?", "choices": ["비교가능성과 적시성", "목적적합성과 신뢰성", "검증가능성과 중립성", "피드백가치와 예측가치"], "answer": 1, "explanation": "공정가치는 목적적합성이 높으나 신뢰성이 낮아질 수 있고, 역사적원가는 신뢰성이 높으나 목적적합성이 떨어질 수 있습니다.", "formula": "역사적원가(신뢰성↑) vs 공정가치(목적적합성↑)"}, {"id": "a1-05", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "불확실한 상황에서 자산·수익이 과대계상되지 않고 부채·비용이 과소계상되지 않도록 추정에 신중을 기하는 원칙은?", "choices": ["신중성", "적시성", "발생주의", "계속기업"], "answer": 0, "explanation": "신중성은 추정의 신중함을 뜻합니다. 참고로 구체적인 회계기준이 개념체계에 우선합니다.", "formula": "구체적 회계기준 > 개념체계 | 신중성: 과대자산·과소부채 방지"}, {"id": "a1-06", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "우리나라의 회계기준 체계와 적용 범위에 대한 설명으로 옳은 것은?", "choices": ["주권상장법인의 비상장 연결자회사는 일반기업회계기준을 적용한다", "K-IFRS, 일반기업회계기준, 중소기업회계기준의 삼원화 체제이다", "재무정보의 강제 공시 법률에는 법인세법이 포함된다", "국제회계기준(IFRS)은 세밀한 규칙중심(Rule-based) 회계기준이다"], "answer": 1, "explanation": "우리나라는 삼원화 체제이며, IFRS는 원칙중심(Principle-based) 기준입니다. 상장사의 연결자회사는 비상장이라도 K-IFRS를 적용해야 합니다.", "formula": "삼원화: K-IFRS(상장·연결자회사) / 일반기업 / 중소기업"}, {"id": "a1-07", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "중소기업 회계처리특례 적용 시에도 생략할 수 없이 반드시 수행해야 하는 회계처리는?", "choices": ["장기채권·채무의 현재가치 평가", "중단된 사업부문의 주석 기재", "유형자산 감가상각비 및 시장성 없는 지분증권 손상차손 인식", "주식결제형 주식기준보상거래의 부여 시점 비용 인식"], "answer": 2, "explanation": "중소기업 특례에서도 감가상각비 인식과 시장성 없는 지분증권에 대한 손상차손 인식은 반드시 수행해야 합니다.", "formula": "중소기업 특례 필수 인식: 감가상각비 · 지분증권 손상차손"}, {"id": "a1-08", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "현금및현금성자산 분류 기준으로 옳은 것은?", "choices": ["보고기간말 현재 잔존만기가 3개월 이내인 정기예금", "180일 만기 환매채를 만기 90일 남은 시점에 취득한 경우", "취득 당시 만기가 6개월인 양도성예금증서(CD)", "언제든 매각 가능한 상장주식"], "answer": 1, "explanation": "현금성자산은 '취득 당시' 만기일(상환일)이 3개월(90일) 이내인 금융상품입니다.", "formula": "현금성자산 = 취득 당시 만기 ≤ 3개월"}, {"id": "a1-09", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "재무상태표의 유동부채에 해당하는 계정과목은?", "choices": ["선급금", "선수금", "선급비용", "미수수익"], "answer": 1, "explanation": "선수금은 미리 받은 대가로 향후 재화·용역을 인도해야 할 의무이므로 유동부채입니다.", "formula": "자산(선급금·선급비용·미수수익) vs 부채(선수금·미지급비용·예수금)"}, {"id": "a1-10", "domain": "회계학I", "type": "계산", "source": "tlsqnstk002.pdf", "question": "기초재고 200억, 당기매입 800억, 기말재고 300억, 매출액 1,000억 원일 때 매출총이익은?", "choices": ["100억 원", "200억 원", "300억 원", "400억 원"], "answer": 2, "explanation": "매출원가 = 200 + 800 - 300 = 700억 원, 매출총이익 = 1,000 - 700 = 300억 원입니다.", "formula": "매출원가 = 기초 + 매입 - 기말 | 매출총이익 = 매출 - 매출원가"}, {"id": "a1-11", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "유가증권 취득 시 거래원가 및 평가손익 처리로 옳지 않은 것은?", "choices": ["단기매매증권 취득 부대비용(거래원가)은 당기비용으로 처리한다", "매도가능증권의 평가손익은 기타포괄손익(자본)으로 분류한다", "만기보유증권은 상각후원가로 측정하며 평가손익이 발생하지 않는다", "유가증권의 손상차손은 매도가능증권의 경우 기타포괄손익으로 인식한다"], "answer": 3, "explanation": "손상차손은 유가증권의 종류(단기매매·매도가능·만기보유)와 관계없이 모두 당기손익으로 인식합니다.", "formula": "유가증권 손상차손 = 종류 불문 당기손익"}, {"id": "a1-12", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "유가증권의 재분류 원칙에 대한 설명으로 옳은 것은?", "choices": ["만기보유증권과 매도가능증권은 서로 재분류가 가능하다", "매도가능증권은 경영진 판단에 따라 단기매매증권으로 재분류할 수 있다", "만기보유증권은 언제든 단기매매증권으로 재분류할 수 있다", "단기매매증권은 시장성 유무와 상관없이 수시로 매도가능증권으로 변경한다"], "answer": 0, "explanation": "만기보유증권과 매도가능증권 간 재분류는 가능하지만, 다른 금융자산은 어떤 경우에도 단기매매증권으로 재분류할 수 없습니다.", "formula": "만기보유 ↔ 매도가능 가능 | 타 금융자산 → 단기매매 금지"}, {"id": "a1-13", "domain": "회계학I", "type": "계산", "source": "tlsqnstk002.pdf", "question": "취득원가 1,200만 원, 잔존가치 200만 원, 내용연수 5년인 기계장치의 정액법 연간 감가상각비는?", "choices": ["180만 원", "200만 원", "240만 원", "250만 원"], "answer": 1, "explanation": "(1,200 - 200) ÷ 5 = 200만 원입니다.", "formula": "정액법 상각비 = (취득원가 - 잔존가치) ÷ 내용연수"}, {"id": "a1-14", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "무형자산의 정의 요건 및 상각 원칙으로 옳지 않은 것은?", "choices": ["식별가능성, 자원에 대한 통제, 미래경제적효익이 있어야 한다", "상각기간은 법령·계약상 정한 경우 외에는 20년을 초과할 수 없다", "상각 시 잔존가액은 없는 것을 원칙으로 한다", "합리적 상각방법을 정할 수 없는 경우 정률법을 우선 사용한다"], "answer": 3, "explanation": "합리적인 상각방법을 정할 수 없는 경우에는 정액법을 사용합니다.", "formula": "무형자산: 식별·통제·효익 | 20년 이내 · 잔존가액 0 · 정액법 기본"}, {"id": "a1-15", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "다음 중 자산(무형자산)이 아니라 발생 시 비용으로 처리해야 하는 지출은?", "choices": ["특허권 취득원가", "컴퓨터 소프트웨어 개발비(요건 충족)", "내부적으로 창출한 영업권 및 광고비", "사업결합으로 취득한 영업권"], "answer": 2, "explanation": "연구비, 경상개발비, 광고비, 교육훈련비, 내부창출 영업권, 고객충성도는 비용 처리합니다.", "formula": "비용 처리: 연구비·경상개발비·광고비·교육훈련비·내부창출 영업권"}, {"id": "a1-16", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "채권·채무조정(조건변경) 회계처리에 관한 설명으로 옳은 것은?", "choices": ["조정된 미래현금흐름은 최초 발생 시의 유효이자율로 할인한다", "조건변경에 따른 대손충당금 감소액은 대손충당금환입으로 처리한다", "변제대가가 채무 장부금액보다 큰 경우에도 채무조정으로 본다", "법원의 인가에 의한 조정은 채무 이행 완료일만 조정시점이 된다"], "answer": 0, "explanation": "조건변경 시 최초 유효이자율로 할인하며, 이에 따른 대손충당금 감소액은 이자수익으로 처리합니다.", "formula": "조건변경: 최초 유효이자율 할인 | 충당금 감소 = 이자수익"}, {"id": "a1-17", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "수익인식 기준에 대한 설명으로 옳지 않은 것은?", "choices": ["이자수익은 유효이자율법을 적용하여 발생기준으로 인식한다", "배당금수익은 배당금을 받을 권리와 금액이 확정되는 시점에 인식한다", "장기할부판매는 할부금을 실제로 회수하는 시점에 나누어 수익을 인식한다", "반품가능성이 불확실해 추정이 어려우면 반품기간 종료시점 등에 인식한다"], "answer": 2, "explanation": "장기할부판매 수익은 미래 현금의 현재가치로 측정해 '판매시점'에 인식합니다.", "formula": "장기할부판매: 판매시점에 현재가치로 수익 인식"}, {"id": "a1-18", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "기본주당순이익(EPS) 산정에 대한 설명으로 옳은 것은?", "choices": ["자기주식은 유통보통주식수에 포함한다", "유상증자는 기초부터 소급하여 가중평균유통보통주식수에 포함한다", "무상증자는 구주에 따르며, 유상증자는 납입기일 익일부터 산정한다", "누적적 우선주 배당금은 배당선언이 없는 해에는 차감하지 않는다"], "answer": 2, "explanation": "무상증자는 구주에 따르고 유상증자는 납입기일 익일부터 산정합니다. 누적적 우선주 배당금은 선언 여부와 관계없이 차감합니다.", "formula": "무상증자: 구주 기준 | 유상증자: 납입기일 익일 | 자사주 제외"}, {"id": "a1-19", "domain": "회계학I", "type": "개념", "source": "mal00.pdf", "question": "다음 중 '회계정책의 변경'이 아니라 '회계추정의 변경'에 해당하는 것은?", "choices": ["원가모형에서 재평가모형으로 변경", "선입선출법에서 평균법으로 변경", "감가상각방법 및 내용연수의 변경", "회계기준 제정으로 인한 평가방법 변경"], "answer": 2, "explanation": "감가상각방법·내용연수·잔존가치·대손율 변경은 회계추정의 변경입니다. 구분이 불가능하면 회계추정의 변경으로 봅니다.", "formula": "정책변경(누적효과→이익잉여금) vs 추정변경(당기손익) · 불명확 시 추정변경"}, {"id": "a1-20", "domain": "회계학I", "type": "개념", "source": "tlsqnstk002.pdf", "question": "재무분석의 범위 중 '경영분석(포괄적 개념)'에 포함되지만 '재무제표분석(협소)'에는 없는 것은?", "choices": ["재무상태표 계정 분석", "현금흐름표 분석", "경쟁강도 및 경영자 능력 등 비계량적 분석", "손익계산서 매출원가 분석"], "answer": 2, "explanation": "재무제표분석은 회계자료, 재무분석은 주가·거래량 등 계량자료 추가, 경영분석은 경쟁강도·경영자 능력 등 비계량자료까지 포함합니다.", "formula": "재무제표분석 ⊂ 재무분석(+주가·계량) ⊂ 경영분석(+비계량)"}, {"id": "a2-01", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "일반기업회계기준상 사업결합(합병) 회계처리 방법과 취득 관련 원가 처리로 옳은 것은?", "choices": ["취득법 · 당기비용", "지분통합법 · 자본화", "취득법 · 영업권 가산", "지분통합법 · 자본잉여금 차감"], "answer": 0, "explanation": "사업결합은 취득법을 적용하며, 취득 관련 원가는 용역을 제공받은 기간의 당기비용으로 인식합니다.", "formula": "사업결합 = 취득법 | 취득 관련 원가 = 당기비용"}, {"id": "a2-02", "domain": "회계학II", "type": "계산", "source": "mal00.pdf", "question": "이전대가 공정가치 500억 원, 피취득자 식별가능 순자산 공정가치 380억 원(장부금액 300억 원)일 때 영업권은?", "choices": ["80억 원", "120억 원", "200억 원", "염가매수차익 120억 원"], "answer": 1, "explanation": "영업권 = 이전대가 공정가치(500) - 순자산 공정가치(380) = 120억 원입니다.", "formula": "영업권 = 이전대가 공정가치 - 피취득자 순자산 공정가치"}, {"id": "a2-03", "domain": "회계학II", "type": "계산", "source": "mal00.pdf", "question": "이전대가 공정가치 280억 원, 피취득자 식별가능 순자산 공정가치 350억 원일 때 발생하는 항목과 회계처리는?", "choices": ["영업권 70억 원(자산)", "염가매수차익 70억 원(당기손익)", "영업권 70억 원(자본)", "염가매수차익 70억 원(기타포괄손익)"], "answer": 1, "explanation": "이전대가가 순자산 공정가치보다 작으면 그 차액(70억 원)을 취득일에 염가매수차익(당기손익)으로 인식합니다.", "formula": "이전대가 < 순자산 공정가치 → 염가매수차익 (당기손익)"}, {"id": "a2-04", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "영업권의 상각 및 손상차손에 대한 설명으로 옳은 것은?", "choices": ["회수가능액이 회복되면 영업권 손상차손을 환입한다", "영업권 손상차손은 추후 회복되어도 환입할 수 없다", "일반기업회계기준에서 영업권은 상각하지 않는다", "사업결합 시 식별가능 무형자산도 모두 영업권에 통합한다"], "answer": 1, "explanation": "영업권 손상차손은 환입 불가입니다. 일반기업회계기준은 영업권을 20년 내 정액법 상각합니다.", "formula": "영업권: 20년 내 상각(일반기업) · 손상차손 환입 절대 불가"}, {"id": "a2-05", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "사업결합에서 취득자가 인수한 운용리스의 조건이 시장조건보다 유리할 때와 불리할 때의 처리는?", "choices": ["유리하면 부채, 불리하면 무형자산", "유리하면 무형자산, 불리하면 부채", "둘 다 영업권에 가감", "둘 다 인식하지 않음"], "answer": 1, "explanation": "시장조건보다 유리하면 무형자산으로, 불리하면 부채로 인식합니다.", "formula": "운용리스 시장 대비 유리→무형자산 / 불리→부채"}, {"id": "a2-06", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "유의적 영향력(지분법)과 지배력(연결)의 일반적인 의결권 지분율 기준은?", "choices": ["10% 이상 / 30% 초과", "20% 이상 / 50% 초과", "25% 이상 / 50% 이상", "30% 이상 / 66.7% 이상"], "answer": 1, "explanation": "직·간접 의결권 있는 주식 20% 이상이면 유의적 영향력, 50% 초과면 지배력을 보유합니다.", "formula": "≥20% 유의적 영향력(지분법) | >50% 지배력(연결)"}, {"id": "a2-07", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "공동지배력을 행사하는 조인트벤처의 연결대상 여부에 대한 설명으로 옳은 것은?", "choices": ["항상 연결대상 종속기업에 포함한다", "공동지배력을 갖고 있는 조인트벤처는 연결대상 종속기업이 될 수 없다", "벤처캐피털·뮤추얼펀드라는 이유만으로 연결대상에서 항상 제외한다", "지분율이 50%이면 무조건 지배력이 있다"], "answer": 1, "explanation": "공동지배력을 가진 조인트벤처는 연결대상 종속기업이 아닙니다. 벤처캐피털·뮤추얼펀드라는 이유만으로 연결에서 제외하지 않습니다.", "formula": "조인트벤처(공동지배력) ≠ 종속기업(단독지배력)"}, {"id": "a2-08", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "회계연도 중 종속기업을 취득한 경우 연결손익계산서에 포함되는 수익과 비용 범위는?", "choices": ["해당 회계연도 전체", "취득일 이후 발생한 금액만", "취득일 이전 발생한 금액만", "전기 비교금액 포함 2개년 전체"], "answer": 1, "explanation": "연중 취득한 종속기업은 취득일 이후부터 발생한 수익·비용만 연결손익계산서에 포함합니다.", "formula": "연중 취득 종속기업: 취득일 이후 수익·비용만 연결 포함"}, {"id": "a2-09", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "지배기업→종속기업 하향거래의 미실현이익 제거와 비지배지분 부채비율 비교로 옳은 것은?", "choices": ["하향거래 미실현이익은 지분율만큼 제거, 실체개념 부채비율이 더 높다", "하향거래 미실현이익은 전액 제거, 지배기업개념 부채비율이 더 높다", "하향거래 미실현이익은 제거하지 않는다", "비지배지분은 실체개념에서 부채로 분류한다"], "answer": 1, "explanation": "하향거래 미실현이익은 전액 제거합니다. 지배기업개념은 비지배지분을 부채로, 실체개념은 자본으로 분류하므로 지배기업개념의 부채비율이 더 높습니다.", "formula": "하향거래 미실현이익: 전액 제거 | 지배기업개념(부채↑) > 실체개념"}, {"id": "a2-10", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "지분법 적용 피투자기업으로부터 현금배당금을 수령했을 때의 회계처리는?", "choices": ["배당금수익 인식", "지분법적용투자주식 감소(출자금 반환)", "기타포괄손익 인식", "매출액 가산"], "answer": 1, "explanation": "지분법에서는 배당금 수령을 수익이 아니라 투자주식 장부금액 감소(출자금 반환)로 처리합니다.", "formula": "지분법 현금배당: 차) 현금 / 대) 지분법적용투자주식"}, {"id": "a2-11", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "의결권 없는 주식 및 우선주의 지분율 계산 포함 원칙으로 옳은 것은?", "choices": ["전환증권과 의결권 없는 우선주도 항상 포함한다", "배당 미지급 결의로 의결권이 부활한 우선주는 지분율 계산에 포함한다", "의결권이 부활하더라도 우선주는 절대 포함하지 않는다", "종속기업이 보유한 지분율은 지배지분율만큼만 곱해서 합산한다"], "answer": 1, "explanation": "의결권 없는 주식·전환증권은 원칙적으로 제외하나, 우선적 배당을 받지 않아 의결권이 부활한 우선주는 포함합니다.", "formula": "종속기업 보유 지분율: 단순합계 | 의결권 부활 우선주: 포함"}, {"id": "a2-12", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "금융리스의 최초 인식 금액 측정 기준으로 옳은 것은?", "choices": ["최소리스료의 명목합계액", "최소리스료의 현재가치와 리스자산 공정가치 중 큰 금액", "최소리스료의 현재가치와 리스자산 공정가치 중 적은 금액", "리스자산의 장부금액"], "answer": 2, "explanation": "금융리스부채는 최소리스료의 현재가치와 리스자산의 공정가치 중 '적은 금액'으로 측정합니다.", "formula": "금융리스부채 = min(최소리스료 현재가치, 공정가치)"}, {"id": "a2-13", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "금융리스의 최소리스료 포함 여부 및 할인율 적용 우선순위로 옳은 것은?", "choices": ["무보증잔존가치 포함, 증분차입이자율 우선", "보증잔존가치 포함, 리스제공자의 내재이자율 우선", "수선유지비 포함, 내재이자율 우선", "보증잔존가치 제외, 증분차입이자율 우선"], "answer": 1, "explanation": "보증잔존가치는 포함되나 무보증잔존가치·수선유지비는 제외됩니다. 할인율은 리스제공자 내재이자율을 우선 적용합니다.", "formula": "포함: 보증잔존가치 | 제외: 무보증잔존가치·수선유지비 | 할인율: 내재이자율 우선"}, {"id": "a2-14", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "운용리스와 리스개설직접원가 처리에 관한 설명으로 옳은 것은?", "choices": ["운용리스료는 실제 현금 지급 시점에만 비용으로 처리한다", "운용리스료 총액은 리스기간에 걸쳐 균등하게 배분해 비용 처리한다", "리스개설직접원가는 금융리스자산에서 차감한다", "염가매수선택권이 포함된 리스는 운용리스로 분류한다"], "answer": 1, "explanation": "운용리스는 리스기간 전체에 걸쳐 균등 배분해 비용 처리합니다. 염가매수선택권이 있으면 금융리스로 분류합니다.", "formula": "운용리스: 기간 균등배분 | 염가매수선택권 포함: 금융리스"}, {"id": "a2-15", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "법인세회계에서 '일시적 차이'가 아니라 '영구적 차이'에 해당하는 항목만으로 묶인 것은?", "choices": ["감가상각비 한도초과, 대손충당금 한도초과", "기부금·접대비 한도초과, 벌과금, 비과세소득, 간주임대료", "미수이자, 금융자산 평가손익", "기술개발준비금, 사업결합 시 영업권"], "answer": 1, "explanation": "영구적 차이는 미래에 소멸되지 않아 기간 간 배분(이연법인세)을 하지 않습니다.", "formula": "영구적 차이: 접대비·기부금 한도초과, 벌과금, 간주임대료, 비과세소득"}, {"id": "a2-16", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "이연법인세자산 및 부채의 측정·재검토 원칙으로 옳은 것은?", "choices": ["일시적 차이가 발생한 연도의 세율을 적용해 현재가치로 할인한다", "일시적 차이가 소멸되는 연도의 세율을 적용하며 현재가치로 평가하지 않는다", "이연법인세자산 실현가능성은 최초 인식 시에만 검토한다", "자본항목에서 발생한 법인세효과는 당기 법인세비용으로 처리한다"], "answer": 1, "explanation": "소멸연도 세율 적용, 현재가치 할인 미적용, 매 보고기간말 실현가능성 재검토가 원칙입니다.", "formula": "이연법인세: 소멸연도 세율 · 현가평가 X · 매 기말 재검토"}, {"id": "a2-17", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "건설형 공사계약의 공사직접원가 및 공사수익 인식요건으로 옳은 것은?", "choices": ["계약상 청구할 수 없는 연구개발원가도 공사직접원가에 포함한다", "공사수익은 발생가능성이 매우 높고 신뢰성 있게 측정 가능해야 한다", "반복적 제품 대량생산 계약에도 건설형 공사계약 기준을 적용한다", "공사손실은 공사가 완전히 끝난 연도에만 일시 인식한다"], "answer": 1, "explanation": "청구 불가한 연구개발원가는 공사직접원가가 아닙니다. 공사수익은 발생가능성이 매우 높고 측정의 신뢰성이 있어야 합니다.", "formula": "공사수익 = 공정가치 측정 (발생가능성 매우 높음 + 신뢰성)"}, {"id": "a2-18", "domain": "회계학II", "type": "개념", "source": "mal00.pdf", "question": "단계적 취득에 해당하는 사업결합에서 이전대가 측정에 포함해야 하는 항목은?", "choices": ["취득일 이전 보유하던 피취득자 지분의 역사적 취득원가", "취득일 이전 보유하던 피취득자 지분의 공정가치", "피취득자 종업원 퇴직급여 예상액", "취득 관련 법률·회계 자문수수료"], "answer": 1, "explanation": "단계적 취득에서는 취득일 이전에 보유하던 지분의 '공정가치'를 이전대가에 포함합니다.", "formula": "단계적 취득 이전대가 = 신규 지급대가 + 기존 보유지분 공정가치"}, {"id": "a2-19", "domain": "회계학II", "type": "계산", "source": "mal00.pdf", "question": "지배기업이 종속기업(지분율 80%)에 원가 100억 원 상품을 140억 원에 판매했고 기말 현재 종속기업이 전량 미판매 보유 중이다. 연결 시 제거할 미실현이익은?", "choices": ["32억 원", "40억 원", "112억 원", "140억 원"], "answer": 1, "explanation": "하향거래(지배→종속)의 내부미실현이익은 지분율(80%)을 곱하지 않고 전액(140 - 100 = 40억 원) 제거합니다.", "formula": "하향거래 미실현이익 = 전액 제거 (지분율 곱하기 X)"}, {"id": "a2-20", "domain": "회계학II", "type": "계산", "source": "mal00.pdf", "question": "A기업이 B기업 주식 30%를 취득해 지분법을 적용 중이다. B기업 당기순이익이 200억 원이고 현금배당 총액이 50억 원일 때, A기업의 지분법이익과 투자주식 순증감액은?", "choices": ["지분법이익 60억, 투자주식 +45억", "지분법이익 60억, 투자주식 +60억", "배당금수익 15억, 투자주식 +60억", "지분법이익 45억, 투자주식 +45억"], "answer": 0, "explanation": "지분법이익 = 200 × 30% = 60억 원(투자주식 +60). 수령 배당금 = 50 × 30% = 15억 원(투자주식 -15). 따라서 투자주식 순증가는 60 - 15 = +45억 원입니다.", "formula": "지분법 순증감 = (순이익 × 지분율) - (현금배당 × 지분율)"}, {"id": "ra-01", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "유동자산 600억 원(재고 200억, 선급비용 40억 포함), 유동부채 300억 원일 때 당좌비율은?", "choices": ["100%", "120%", "133%", "200%"], "answer": 1, "explanation": "당좌자산 = 600 - 200 - 40 = 360억. 당좌비율 = 360 ÷ 300 × 100 = 120%.", "formula": "당좌비율 = (유동자산 - 재고 - 선급비용) ÷ 유동부채 × 100"}, {"id": "ra-02", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "유동자산 800억 원, 유동부채 400억 원일 때 유동비율과 이론적 목표비율 판단으로 옳은 것은?", "choices": ["100% (부족)", "150% (미흡)", "200% (목표 달성)", "250% (초과)"], "answer": 2, "explanation": "유동비율 = 800 ÷ 400 × 100 = 200%로 이론적 목표비율(200% 이상)을 충족합니다.", "formula": "유동비율 = 유동자산 ÷ 유동부채 × 100 (이론 목표: ≥ 200%)"}, {"id": "ra-03", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "총자산 1,000억 원, 총부채 600억 원인 기업의 부채비율은?", "choices": ["40%", "60%", "120%", "150%"], "answer": 3, "explanation": "자기자본 = 1,000 - 600 = 400억. 부채비율 = 600 ÷ 400 × 100 = 150%.", "formula": "부채비율 = 총부채 ÷ 자기자본 × 100 (일반 목표: ≤ 100%)"}, {"id": "ra-04", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "총자산 1,000억 원, 단기차입금 100억, 장기차입금 150억, 회사채 50억, 매입채무 120억일 때 차입금의존도는?", "choices": ["25%", "30%", "37%", "42%"], "answer": 1, "explanation": "이자발생 차입금 = 100 + 150 + 50 = 300억(매입채무 제외). 차입금의존도 = 300 ÷ 1,000 × 100 = 30%.", "formula": "차입금의존도 = (장·단기차입금 + 회사채) ÷ 총자산 × 100 (적정: ≤ 30%)"}, {"id": "ra-05", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "기초 차입금 400억, 기말 차입금 600억, 연간 이자비용 30억 원일 때 차입금평균이자율은?", "choices": ["5.0%", "6.0%", "7.5%", "8.0%"], "answer": 1, "explanation": "평균잔액 = (400 + 600) ÷ 2 = 500억. 차입금평균이자율 = 30 ÷ 500 × 100 = 6.0%.", "formula": "차입금평균이자율 = 이자비용 ÷ 차입금 평균잔액"}, {"id": "ra-06", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 2,000억, 매출원가 1,200억, 판관비 500억, 이자비용 75억 원일 때 이자보상배율은?", "choices": ["2.0배", "3.0배", "4.0배", "5.0배"], "answer": 2, "explanation": "영업이익 = 2,000 - 1,200 - 500 = 300억. 이자보상배율 = 300 ÷ 75 = 4.0배.", "formula": "이자보상배율 = 영업이익 ÷ 이자비용 (일반 목표: ≥ 3배)"}, {"id": "ra-07", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "영업이익 240억, 이자비용 80억, 이자수익 20억 원일 때 순이자보상배율은?", "choices": ["2.4배", "3.0배", "4.0배", "4.5배"], "answer": 2, "explanation": "순이자비용 = 80 - 20 = 60억. 순이자보상배율 = 240 ÷ 60 = 4.0배.", "formula": "순이자보상배율 = 영업이익 ÷ (이자비용 - 이자수익) (목표: ≥ 4배)"}, {"id": "ra-08", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "영업이익 240억, 유·무형 감가상각비 110억, 이자비용 70억 원일 때 EBITDA/이자비용 비율은?", "choices": ["2.0배", "3.4배", "5.0배", "6.2배"], "answer": 2, "explanation": "EBITDA = 240 + 110 = 350억. 350 ÷ 70 = 5.0배 (일반 목표: 5배 이상).", "formula": "EBITDA/이자비용 = (영업이익 + 감가상각비) ÷ 이자비용 (목표: ≥ 5배)"}, {"id": "ra-09", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "비유동자산 900억, 비유동부채 400억, 자기자본 800억 원일 때 비유동장기적합률은?", "choices": ["65%", "75%", "112.5%", "150%"], "answer": 1, "explanation": "900 ÷ (800 + 400) × 100 = 75% (적정: 100% 이하).", "formula": "비유동장기적합률 = 비유동자산 ÷ (자기자본 + 비유동부채) × 100 (≤ 100%)"}, {"id": "ra-10", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "비유동자산 900억, 자기자본 600억 원일 때 비유동비율(고정비율)은?", "choices": ["66.7%", "100%", "125%", "150%"], "answer": 3, "explanation": "900 ÷ 600 × 100 = 150%. 100% 초과 시 일부를 타인자본으로 조달 중임을 의미합니다.", "formula": "비유동비율 = 비유동자산 ÷ 자기자본 × 100"}, {"id": "ra-11", "domain": "비율분석", "type": "개념", "source": "tlsqnstk002.pdf", "question": "비유동장기적합률과 유동비율의 관계 및 부실화 판단에 대한 설명으로 옳은 것은?", "choices": ["비유동장기적합률과 유동비율은 비례 관계이다", "비유동장기적합률과 유동비율은 반비례 관계이다", "결손금이 누적되면 비유동장기적합률은 0%에 가까워진다", "비유동비율이 비유동장기적합률보다 자본배분 안정성 평가에 더 효과적이다"], "answer": 1, "explanation": "유동비율과 비유동장기적합률은 반비례 관계입니다. 결손금 누적 시 자기자본이 줄어 100%를 초과하게 되므로 부실화 판단에 유용합니다.", "formula": "비유동장기적합률 ∝ 1 / 유동비율 (결손금↑ → 100% 초과)"}, {"id": "ra-12", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 500억, 매출원가 350억 원일 때 매출원가율과 매출액총이익률은?", "choices": ["원가율 70% · 총이익률 30%", "원가율 30% · 총이익률 70%", "원가율 60% · 총이익률 40%", "원가율 75% · 총이익률 25%"], "answer": 0, "explanation": "매출원가율 = 350 ÷ 500 = 70%, 매출액총이익률 = 1 - 70% = 30%.", "formula": "매출원가율 = 1 - 매출액총이익률"}, {"id": "ra-13", "domain": "비율분석", "type": "개념", "source": "tlsqnstk002.pdf", "question": "매출총이익률은 높은데 영업이익률이 낮은 기업의 가장 유력한 원인과 산업 특성은?", "choices": ["제조원가가 지나치게 높은 B2B 산업 특성", "판매관리활동(판관비)의 비효율 또는 B2C 산업 특성", "법인세율의 급격한 상승", "이자비용의 급증"], "answer": 1, "explanation": "매출총이익률↑·영업이익률↓는 판관비 부담이 크다는 신호이며, B2C 산업에서 흔히 나타납니다.", "formula": "B2C: 총이익률↑·영업이익률↓ / B2B: 총이익률↓·영업이익률↑"}, {"id": "ra-14", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "듀퐁분석에서 매출액순이익률 5%, 총자산회전율 1.6회, 자기자본승수 2.5배일 때 ROE는?", "choices": ["12.5%", "16.0%", "20.0%", "25.0%"], "answer": 2, "explanation": "ROE = 5% × 1.6 × 2.5 = 20.0%.", "formula": "ROE = 순이익률 × 총자산회전율 × 자기자본승수"}, {"id": "ra-15", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "부채비율이 100%이고 총자산순이익률(ROI)이 6%인 기업의 자기자본순이익률(ROE)은?", "choices": ["6%", "9%", "12%", "18%"], "answer": 2, "explanation": "ROE = ROI × (1 + 부채비율) = 6% × (1 + 1.0) = 12%.", "formula": "ROE = ROI × (1 + 부채비율) = ROI ÷ 자기자본비율"}, {"id": "ra-16", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "ROE가 15%이고 배당성향이 40%인 기업의 지속가능성장률(SGR)은?", "choices": ["6.0%", "9.0%", "10.0%", "15.0%"], "answer": 1, "explanation": "유보율 = 1 - 0.4 = 0.6. SGR = 0.6 × 15% = 9.0%.", "formula": "지속가능성장률 = (1 - 배당성향) × ROE"}, {"id": "ra-17", "domain": "비율분석", "type": "개념", "source": "tlsqnstk002.pdf", "question": "재고자산회전율의 해석 및 회계적 한계에 대한 설명으로 옳은 것은?", "choices": ["회전율이 낮을수록 재고관리가 효율적이다", "재고자산 분식이 있을 때 재고자산회전율은 낮게 나타나는 경향이 있다", "매출액은 원가, 재고자산은 시가로 기록되므로 기준이 일치한다", "항상 기말 단일 잔액만 사용해야 계절성을 제거할 수 있다"], "answer": 1, "explanation": "재고 분식으로 기말재고를 부풀리면 회전율이 하락합니다. 또한 매출액(시가) vs 재고(원가) 기준 불일치 한계가 있습니다.", "formula": "재고회전율 = 매출액 ÷ 평균재고자산 (분식 시 ↓)"}, {"id": "ra-18", "domain": "비율분석", "type": "개념", "source": "tlsqnstk002.pdf", "question": "인력을 줄이고 설비 자동화를 추진한 기업의 생산성 지표 변화로 일반적인 것은?", "choices": ["노동생산성↓ · 자본생산성↑", "노동생산성↑ · 자본생산성↓", "둘 다 하락", "노동소득분배율 급등"], "answer": 1, "explanation": "종업원 1인당 부가가치(노동생산성)는 상승하나, 총자본 대비 부가가치(자본생산성)는 하락합니다.", "formula": "노동생산성 = 부가가치/종업원수 | 자본생산성 = 부가가치/총자본"}, {"id": "ra-19", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "요소비용부가가치가 1,000억, 인건비가 450억 원일 때 노동소득분배율은?", "choices": ["35%", "45%", "55%", "65%"], "answer": 1, "explanation": "노동소득분배율 = 인건비(450) ÷ 요소비용부가가치(1,000) × 100 = 45%.", "formula": "노동소득분배율 = 인건비 ÷ 요소비용부가가치 × 100"}, {"id": "ra-20", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "세후순영업이익(NOPLAT) 150억, 평균투하자본 1,000억, WACC 10%일 때 EVA는?", "choices": ["25억 원", "50억 원", "100억 원", "150억 원"], "answer": 1, "explanation": "EVA = NOPLAT(150) - (1,000 × 10%) = 50억 원.", "formula": "EVA = NOPLAT - (투하자본 × WACC) = 투하자본 × (ROIC - WACC)"}, {"id": "ra-21", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "총자산 1,200억, 비영업자산 150억, 비이자발생부채 250억 원일 때 EVA 산정용 투하자본(IC)은?", "choices": ["800억 원", "950억 원", "1,050억 원", "1,450억 원"], "answer": 0, "explanation": "투하자본 = 총자산(1,200) - 비영업자산(150) - 비이자발생부채(250) = 800억 원.", "formula": "투하자본(IC) = 총자산 - 비영업자산 - 비이자발생부채"}, {"id": "ra-22", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "시가총액 800억, 총차입금 300억, 현금·예금 100억, EBITDA 200억 원일 때 EV/EBITDA 배율은?", "choices": ["4.0배", "5.0배", "5.5배", "6.0배"], "answer": 1, "explanation": "순차입금 = 300 - 100 = 200억. EV = 800 + 200 = 1,000억. EV/EBITDA = 1,000 ÷ 200 = 5.0배.", "formula": "EV = 시가총액 + (총차입금 - 현금·예금) | EV/EBITDA"}, {"id": "ra-23", "domain": "비율분석", "type": "계산", "source": "tlsqnstk002.pdf", "question": "자기자본비용(r) 12%, 성장률(g) 4%, ROE 16%, 배당성향(1-b) 50%일 때 정상 PBR(PER 연계)은?", "choices": ["0.9배", "1.04배", "1.20배", "1.50배"], "answer": 1, "explanation": "정상 PBR = ROE × (1-b) × (1+g) ÷ (r-g) = 0.16 × 0.5 × 1.04 ÷ 0.08 = 1.04배.", "formula": "정상 PBR = [ROE × (1-b) × (1+g)] ÷ (r - g)"}, {"id": "ra-24", "domain": "비율분석", "type": "개념", "source": "tlsqnstk002.pdf", "question": "시장가치비율(PBR·PER·PSR·PCR) 중 순이익이 0 이하인 적자기업에도 활용 가능한 비율로 묶인 것은?", "choices": ["PER과 PBR", "PBR과 PSR", "PER과 정상PER", "당기순이익 기반 지표 전체"], "answer": 1, "explanation": "순이익이 음수면 PER은 의미가 없으나, 장부가치(자기자본)와 매출액을 쓰는 PBR·PSR은 활용 가능합니다.", "formula": "적자기업 활용 가능: PBR · PSR (단, 자본잠식 시 PBR도 음수)"}, {"id": "bp-01", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 1,000억, 변동비 600억, 고정비 200억 원일 때 영업레버리지도(DOL)는?", "choices": ["1.5배", "2.0배", "2.5배", "3.0배"], "answer": 1, "explanation": "공헌이익 = 400억, 영업이익 = 200억. DOL = 400 ÷ 200 = 2.0배.", "formula": "DOL = 공헌이익 ÷ 영업이익"}, {"id": "bp-02", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 800억, 변동비 500억, 고정비 150억 원일 때 영업레버리지도(DOL)는?", "choices": ["1.5배", "2.0배", "2.5배", "3.0배"], "answer": 1, "explanation": "공헌이익 = 300억, 영업이익 = 150억. DOL = 300 ÷ 150 = 2.0배.", "formula": "DOL = (매출 - 변동비) ÷ (매출 - 변동비 - 고정비)"}, {"id": "bp-03", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "영업이익 200억, 이자비용 50억 원일 때 재무레버리지도(DFL)는?", "choices": ["1.25배", "1.33배", "1.50배", "4.00배"], "answer": 1, "explanation": "DFL = 200 ÷ (200 - 50) ≈ 1.33배.", "formula": "DFL = 영업이익 ÷ (영업이익 - 이자비용)"}, {"id": "bp-04", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "영업이익 300억, 이자비용 60억 원일 때 재무레버리지도(DFL)는?", "choices": ["1.15배", "1.20배", "1.25배", "1.50배"], "answer": 2, "explanation": "DFL = 300 ÷ (300 - 60) = 300 ÷ 240 = 1.25배.", "formula": "DFL = EBIT ÷ (EBIT - I)"}, {"id": "bp-05", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "DOL 2.5배, DFL 1.6배인 기업에서 매출액이 10% 증가하면 EPS 변동률은?", "choices": ["+16%", "+25%", "+40%", "+41%"], "answer": 2, "explanation": "DCL = 2.5 × 1.6 = 4.0배. EPS 변동률 = 10% × 4.0 = +40%.", "formula": "DCL = DOL × DFL | ΔEPS% = DCL × Δ매출%"}, {"id": "bp-06", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "DOL 3.0배, DFL 1.5배인 기업에서 매출액이 5% 감소하면 당기순이익 변동률은?", "choices": ["-7.5%", "-15.0%", "-22.5%", "-30.0%"], "answer": 2, "explanation": "DCL = 3.0 × 1.5 = 4.5배. -5% × 4.5 = -22.5%.", "formula": "Δ순이익% = DCL × Δ매출%"}, {"id": "bp-07", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "단위당 판매가 10,000원, 단위당 변동비 6,000원, 고정비 4,000만 원일 때 BEP 판매량은?", "choices": ["4,000개", "6,667개", "10,000개", "12,000개"], "answer": 2, "explanation": "4,000만 ÷ (10,000 - 6,000) = 10,000개.", "formula": "BEP 판매량 = 고정비 ÷ 단위당 공헌이익"}, {"id": "bp-08", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "변동비율 60%, 고정비 2억 원일 때 손익분기점(BEP) 매출액은?", "choices": ["3.33억 원", "4.0억 원", "5.0억 원", "6.0억 원"], "answer": 2, "explanation": "공헌이익률 = 40%. BEP 매출액 = 2 ÷ 0.4 = 5.0억 원.", "formula": "BEP 매출액 = 고정비 ÷ (1 - 변동비율)"}, {"id": "bp-09", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "공헌이익률 25%, 고정비 1.5억 원일 때 손익분기점(BEP) 매출액은?", "choices": ["4.5억 원", "5.0억 원", "6.0억 원", "7.5억 원"], "answer": 2, "explanation": "1.5 ÷ 0.25 = 6.0억 원.", "formula": "BEP 매출액 = 고정비 ÷ 공헌이익률"}, {"id": "bp-10", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "실제 매출액 10억 원, BEP 매출액 7억 원일 때 안전한계(MS) 비율은?", "choices": ["20%", "30%", "42.9%", "70%"], "answer": 1, "explanation": "MS = (10 - 7) ÷ 10 = 30%. 손익분기점률은 70%입니다.", "formula": "MS비율 = (실제매출 - BEP매출) ÷ 실제매출 = 1 - 손익분기점률"}, {"id": "bp-11", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "손익분기점률이 85%인 기업의 안전한계(MS) 비율은?", "choices": ["-15%", "15%", "30%", "85%"], "answer": 1, "explanation": "MS비율 = 1 - 0.85 = 15%.", "formula": "MS비율 + 손익분기점률 = 100%"}, {"id": "bp-12", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "고정비 3억 원(감가상각비 1억 포함), 공헌이익률 40%일 때 현금흐름분기점(CBEP) 매출액은?", "choices": ["2.5억 원", "5.0억 원", "7.5억 원", "10.0억 원"], "answer": 1, "explanation": "(3 - 1) ÷ 0.4 = 5.0억 원.", "formula": "CBEP 매출액 = (고정비 - 감가상각비) ÷ 공헌이익률"}, {"id": "bp-13", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "고정비 5억 원(감가상각비 1.4억 포함), 변동비율 60%일 때 현금흐름분기점(CBEP) 매출액은?", "choices": ["7.5억 원", "9.0억 원", "10.5억 원", "12.5억 원"], "answer": 1, "explanation": "공헌이익률 0.4. (5 - 1.4) ÷ 0.4 = 3.6 ÷ 0.4 = 9.0억 원.", "formula": "CBEP = (고정비 - 감가상각비) ÷ (1 - 변동비율)"}, {"id": "bp-14", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "단위당 공헌이익 5,000원, 고정비 5,000만 원, 목표 영업이익 2,500만 원일 때 목표 판매량은?", "choices": ["10,000개", "12,500개", "15,000개", "17,500개"], "answer": 2, "explanation": "(5,000만 + 2,500만) ÷ 5,000 = 15,000개.", "formula": "목표이익 판매량 = (고정비 + 목표이익) ÷ 단위당 공헌이익"}, {"id": "bp-15", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "고정비 2억, 목표 영업이익 1억, 공헌이익률 50%일 때 목표이익 매출액은?", "choices": ["4.0억 원", "5.0억 원", "6.0억 원", "7.5억 원"], "answer": 2, "explanation": "(2 + 1) ÷ 0.5 = 6.0억 원.", "formula": "목표이익 매출액 = (고정비 + 목표이익) ÷ 공헌이익률"}, {"id": "bp-16", "domain": "BEP·레버리지", "type": "개념", "source": "tlsqnstk002.pdf", "question": "손익분기점(BEP) 분석의 기본 가정으로 옳지 않은 것은?", "choices": ["판매단가와 단위당 변동비, 고정비 총액은 일정하다", "모든 비용은 변동비와 고정비로 구분할 수 있다", "비용에는 영업비용뿐 아니라 이자비용도 반드시 포함한다", "넓은 의미에서 영업레버리지 분석에 속한다"], "answer": 2, "explanation": "BEP 분석에서 비용은 영업비용만을 의미하며 이자비용은 제외합니다.", "formula": "BEP 기본 가정: 영업비용만 고려 (이자비용 제외)"}, {"id": "bp-17", "domain": "BEP·레버리지", "type": "개념", "source": "tlsqnstk002.pdf", "question": "손익분기점률과 안전한계(MS) 비율 해석으로 옳은 것은?", "choices": ["손익분기점률이 1보다 크면 흑자 상태이다", "손익분기점률이 감소할수록 현재 경영성과가 개선됨을 의미한다", "MS비율은 절대 음수가 될 수 없다", "MS비율이 0%면 고정비를 모두 회수하고 초과이익을 내고 있다"], "answer": 1, "explanation": "손익분기점률 < 1이면 흑자, 감소할수록 양호합니다. 적자기업은 MS비율이 음수가 됩니다.", "formula": "BEP률 < 1(흑자) · > 1(적자) | MS비율 음수 가능"}, {"id": "bp-18", "domain": "BEP·레버리지", "type": "개념", "source": "tlsqnstk002.pdf", "question": "무차입 기업(이자비용 0)의 재무레버리지도(DFL)와 결합레버리지도(DCL)는?", "choices": ["DFL = 0, DCL = 0", "DFL = 1, DCL = DOL", "DFL = DOL, DCL = 1", "DFL = ∞"], "answer": 1, "explanation": "이자비용이 0이면 DFL = EBIT / EBIT = 1.0배이며 DCL = DOL × 1 = DOL입니다.", "formula": "무차입: DFL = 1.0배 | DCL = DOL"}, {"id": "bp-19", "domain": "BEP·레버리지", "type": "개념", "source": "tlsqnstk002.pdf", "question": "자본조달분기점(FBEP)의 의미와 의사결정 기준으로 옳은 것은?", "choices": ["부채조달과 주식발행 대안 간 EPS가 같아지는 영업이익 수준", "예상 EBIT가 FBEP보다 낮으면 부채조달이 유리하다", "영업고정비 변동만을 측정하는 지표이다", "매출이 0일 때의 현금유출 규모이다"], "answer": 0, "explanation": "예상 EBIT > FBEP이면 레버리지 효과가 있는 부채조달이, 낮으면 주식발행이 유리합니다.", "formula": "예상 EBIT > FBEP → 부채 유리 | 예상 EBIT < FBEP → 주식 유리"}, {"id": "bp-20", "domain": "BEP·레버리지", "type": "계산", "source": "tlsqnstk002.pdf", "question": "A대안(주식 100만주·이자 0원)과 B대안(주식 80만주·이자 2억 원)의 자본조달분기점(FBEP) 영업이익은?", "choices": ["6억 원", "8억 원", "10억 원", "12억 원"], "answer": 2, "explanation": "EBIT / 100만 = (EBIT - 2억) / 80만 → 0.8·EBIT = EBIT - 2억 → 0.2·EBIT = 2억 → EBIT = 10억 원.", "formula": "FBEP = (N1·I2 - N2·I1) ÷ (N1 - N2)"}, {"id": "cf-01", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "당기순이익 500억, 감가상각비 100억, 매출채권 증가 80억, 재고 감소 30억, 매입채무 증가 50억일 때 CFO(간접법)는?", "choices": ["540억 원", "580억 원", "600억 원", "660억 원"], "answer": 2, "explanation": "500 + 100 - 80 + 30 + 50 = 600억 원.", "formula": "CFO = 순이익 + 비현금비용 - 영업자산↑ + 영업부채↑"}, {"id": "cf-02", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "당기순이익 300억, 유형자산처분이익 40억, 감가상각비 60억, 매출채권 감소 20억, 매입채무 감소 30억일 때 CFO는?", "choices": ["270억 원", "290억 원", "310억 원", "350억 원"], "answer": 2, "explanation": "300 - 40(처분이익 차감) + 60 + 20 - 30 = 310억 원.", "formula": "처분이익(투자활동 비현금수익) → 간접법에서 차감(-)"}, {"id": "cf-03", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출채권 400억, 재고자산 250억, 매입채무 200억 원일 때 비현금 영업순운전자본(NWC)은?", "choices": ["350억 원", "450억 원", "550억 원", "650억 원"], "answer": 1, "explanation": "400 + 250 - 200 = 450억 원.", "formula": "영업순운전자본(NWC) = 매출채권 + 재고자산 - 매입채무"}, {"id": "cf-04", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "DIO 45일, DSO 60일, DPO 35일일 때 현금전환주기(CCC)는?", "choices": ["50일", "70일", "80일", "140일"], "answer": 1, "explanation": "45 + 60 - 35 = 70일.", "formula": "CCC = DIO + DSO - DPO"}, {"id": "cf-05", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "DIO 30일, DSO 40일, DPO 80일일 때 CCC와 해석으로 옳은 것은?", "choices": ["10일 (현금 부족)", "-10일 (현금회수 선행·우수)", "70일 (장기 묶임)", "150일 (위험)"], "answer": 1, "explanation": "30 + 40 - 80 = -10일. 매입대금을 주기 전에 현금이 먼저 들어오는 우수한 유동성 구조입니다.", "formula": "CCC < 0 → 무이자 운전자금 선확보 (유통업 등)"}, {"id": "cf-06", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "영업활동현금흐름(CFO) 400억 원, 설비투자(CAPEX) 150억 원일 때 배당 지급 전 FCF는?", "choices": ["200억 원", "250억 원", "300억 원", "550억 원"], "answer": 1, "explanation": "400 - 150 = 250억 원.", "formula": "FCF = CFO - CAPEX"}, {"id": "cf-07", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "원리금 상환 가능 영업현금흐름 360억, 연간 원금상환액 200억, 이자비용 100억 원일 때 DSCR은?", "choices": ["0.9배", "1.2배", "1.8배", "3.6배"], "answer": 1, "explanation": "360 ÷ (200 + 100) = 1.2배.", "formula": "DSCR = 상환가능 현금흐름 ÷ (원금상환액 + 이자비용)"}, {"id": "cf-08", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 1,200억, 영업이익 120억, 감가상각비 80억, 1회전운전기간 0.25년(3개월)일 때 1회전운전자본은?", "choices": ["200억 원", "250억 원", "300억 원", "350억 원"], "answer": 1, "explanation": "(1,200 - 120 - 80) × 0.25 = 1,000 × 0.25 = 250억 원.", "formula": "1회전운전자본 = (매출 - 영업이익 - 감가상각비) × 1회전운전기간(년)"}, {"id": "cf-09", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 1,000억, 영업이익 100억, 감가상각비 100억, 1회전운전기간 0.5년일 때 1회전운전자본은?", "choices": ["350억 원", "400억 원", "450억 원", "500억 원"], "answer": 1, "explanation": "(1,000 - 100 - 100) × 0.5 = 800 × 0.5 = 400억 원.", "formula": "현금영업비용 = 매출액 - 영업이익 - 감가상각비"}, {"id": "cf-10", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "매출액 3,650억 원, 평균 매출채권 365억 원일 때 매출채권회전일수(DSO)는?", "choices": ["20일", "30일", "36.5일", "45일"], "answer": 2, "explanation": "회전율 = 3,650 ÷ 365 = 10회. DSO = 365 ÷ 10 = 36.5일.", "formula": "DSO = 365 ÷ (매출액 ÷ 평균매출채권)"}, {"id": "cf-11", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "직접법과 간접법에 관한 설명으로 옳은 것은?", "choices": ["투자·재무활동 현금흐름은 간접법으로 표시한다", "영업활동 현금흐름은 직접법 또는 간접법으로 표시하며 실무는 간접법이 주류이다", "간접법이 직접법보다 현금 원천·용도 파악의 목적적합성이 더 높다", "직접법은 당기순이익에서 출발해 비현금비용을 가감한다"], "answer": 1, "explanation": "영업은 직접·간접 선택(실무 간접), 투자·재무는 직접법 표시가 원칙입니다.", "formula": "영업: 직접/간접 | 투자·재무: 직접법"}, {"id": "cf-12", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "영업활동 현금흐름(유입/유출)에 포함되지 않는 항목은?", "choices": ["매출채권 회수 및 매입채무 결제", "종업원 급여 및 법인세(양도소득 제외) 지급", "이자수익·배당금수익·이자비용", "자기주식의 취득 및 유상감자"], "answer": 3, "explanation": "자기주식 취득 및 유상감자는 재무활동 현금유출입니다.", "formula": "재무활동 유출: 배당·차입상환·자기주식취득·유상감자"}, {"id": "cf-13", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "다음 중 재무활동으로 인한 현금유입 항목으로만 묶인 것은?", "choices": ["차입금 차입, 회사채 발행, 신주 발행", "배당금 수령, 이자수령, 유형자산 처분", "차입금 상환, 배당금 지급, 자기주식 취득", "매출채권 회수, 선수금 수취"], "answer": 0, "explanation": "부채·자본 조달(차입, 어음·사채 발행, 주식 발행)은 재무활동 현금유입입니다.", "formula": "재무 유입: 차입·사채발행·주식발행"}, {"id": "cf-14", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "투자활동으로 인한 현금유출 항목으로 옳은 것은?", "choices": ["유형자산 취득 및 장기대여금 지급", "차입금 원금 상환", "배당금 지급", "원재료 현금 구입"], "answer": 0, "explanation": "유·무형자산 취득, 투자자산 취득, 대여금 지급은 투자활동 유출입니다.", "formula": "투자 유출: 설비·무형·투자자산 취득, 대여금 실행"}, {"id": "cf-15", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "당기순이익은 (+)인데 영업활동현금흐름(CFO)은 (-)인 기업의 대표적 원인은?", "choices": ["감가상각비 증가", "매출채권·재고자산 급증", "매입채무 증가", "자기주식 소각"], "answer": 1, "explanation": "외상매출·재고가 급증하면 장부상 이익은 나도 현금이 유입되지 않아 CFO가 음수로 전환됩니다.", "formula": "순이익(+) vs CFO(-) → 매출채권·재고 급증 경고"}, {"id": "cf-16", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "1회전운전기간을 길게 만드는 요인으로 옳지 않은 것은?", "choices": ["매출채권 회수 지연", "매입처에 대한 신속 결제(신용기간 축소)", "생산기간 장기화", "재고자산회전율의 급격한 상승"], "answer": 3, "explanation": "재고자산회전율 상승은 재고 보유기간 단축을 뜻하므로 1회전운전기간을 짧게 만듭니다.", "formula": "운전기간↑: 재고일수↑ · 매출채권일수↑ · 매입처 결제 단축"}, {"id": "cf-17", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "배당금 지급능력과 계속기업 존속능력 관점에서 가장 정상적인 현금흐름 재원은?", "choices": ["설비자산 매각대금", "신규 단기차입금", "충분한 영업활동현금흐름(CFO)", "유상증자 대금"], "answer": 2, "explanation": "정상적인 배당·투자·원리금 상환 재원은 충분한 영업활동현금흐름입니다.", "formula": "건전 재원 = 영업활동현금흐름(CFO)"}, {"id": "cf-18", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "재무활동현금흐름 분석 시 장단기자금조달 균형(헤징) 원칙으로 가장 바람직한 짝은?", "choices": ["순운전자본-단기차입금 / 투자설비-장기자금", "순운전자본-유상증자 / 투자설비-단기차입금", "비유동자산-단기어음 / 현금-장기회사채", "재고자산-장기사채 / 공장부지-당좌차월"], "answer": 0, "explanation": "순운전자본은 단기차입금으로, 투자설비 등 비유동자산은 장기자금으로 만기를 대응(헤징)하는 것이 바람직합니다.", "formula": "만기 매칭: 운전자본↔단기자금 | 설비투자↔장기자금"}, {"id": "cf-19", "domain": "현금흐름", "type": "개념", "source": "tlsqnstk002.pdf", "question": "영업활동현금흐름(-)·투자활동현금흐름(-)·재무활동현금흐름(+) 패턴이 지속될 때의 신용 해석은?", "choices": ["잉여현금으로 부채를 상환하는 성숙 우량기업", "외부 차입·증자에 의존해 영업적자와 투자를 메우는 고위험 신호", "무차입 경영으로 현금을 축적하는 안정기업", "배당을 대폭 늘리는 현금 창출기"], "answer": 1, "explanation": "영업에서 현금을 벌지 못하면서 외부자금 조달에만 의존하는 구조는 지속가능성이 낮습니다.", "formula": "패턴 판독: 영업(+)·투자(-)·재무(-) = 가장 안정적 성숙기업"}, {"id": "cf-20", "domain": "현금흐름", "type": "계산", "source": "tlsqnstk002.pdf", "question": "기말 현금 150억, 기초 현금 100억, 투자활동CF -120억, 재무활동CF -30억일 때 영업활동CF(CFO)는?", "choices": ["100억 원", "150억 원", "200억 원", "250억 원"], "answer": 2, "explanation": "현금증감 = 150 - 100 = +50억. CFO + (-120) + (-30) = +50 → CFO = 200억 원.", "formula": "Δ현금 = CFO + CFI + CFF"}, {"id": "mk-01", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "국민경제의 삼면등가 원칙에서 동일한 총액을 나타내는 세 가지 측면은?", "choices": ["생산·분배·지출", "소비·저축·수출", "재정·통화·외환", "고용·물가·금리"], "answer": 0, "explanation": "생산국민소득 = 분배국민소득 = 지출국민소득이 항상 같습니다.", "formula": "삼면등가: 생산 = 분배 = 지출 | GDP = C + I + G + (X - M)"}, {"id": "mk-02", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "소비(C)와 투자(I)의 결정요인 및 방향에 대한 설명으로 옳지 않은 것은?", "choices": ["소득 증가 → 소비 증가", "금리 상승 → 투자 감소", "세금 증가 → 소비 증가", "실질자산 증가 → 소비 증가"], "answer": 2, "explanation": "세금이 증가하면 가처분소득이 줄어 소비(C)는 감소합니다.", "formula": "소비(C): 소득↑·자산↑ → C↑ / 금리↑·세금↑ → C↓"}, {"id": "mk-03", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "환율 상승(원화 약세)이 국민경제에 미치는 장·단기 영향으로 옳은 것은?", "choices": ["단기적으로 수입이 급증하고 수출이 감소한다", "단기적으로 수출 증가로 국민소득 증가, 장기적으로 수입물가 상승에 따른 내수 위축 가능", "국제수지는 항상 악화된다", "원화 강세와 동일한 효과가 난다"], "answer": 1, "explanation": "환율 상승은 단기 수출 증가 효과가 크나, 장기적으로는 수입물가 상승→내수 위축으로 국민소득이 감소할 수 있습니다.", "formula": "환율↑(원화약세): 단기 수출↑·수지개선 / 장기 수입물가↑·내수위축"}, {"id": "mk-04", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "확장적 재정정책 시행 시 정부 투자가 민간 투자를 위축시키는 현상과 이를 강조한 학파는?", "choices": ["유동성함정 · 케인즈학파", "구축효과 · 고전학파", "피구효과 · 통화주의", "승수효과 · 고전학파"], "answer": 1, "explanation": "고전학파는 구축효과 때문에 확장 재정정책의 효과가 작다고 보고 통화정책을 지지합니다. 케인즈는 유동성함정으로 재정정책을 중시합니다.", "formula": "고전학파(구축효과→통화) vs 케인즈(유동성함정→재정)"}, {"id": "mk-05", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "케인즈가 주장한 '유동성함정' 상태의 특징으로 옳은 것은?", "choices": ["금리가 너무 높아 모두가 채권을 매입한다", "초저금리 상태에서 채권보다 화폐 보유를 선호해 통화유통속도가 느려진다", "중앙은행이 금리를 올릴수록 투자가 급증한다", "물가가 폭등하며 화폐가치가 급락한다"], "answer": 1, "explanation": "금리가 더 내리지 않을 것으로 예상해 화폐를 그대로 보유하므로 통화정책 효과가 마비되고 통화유통속도가 저하됩니다.", "formula": "유동성함정: 화폐보유 선호 → 통화유통속도↓ → 재정정책 유효"}, {"id": "mk-06", "domain": "시장·산업·신용", "type": "계산", "source": "tlsqnstk002.pdf", "question": "15세 이상 인구 4,000만 명, 취업자 2,850만 명, 실업자 150만 명일 때 실업률과 경제활동참가율은?", "choices": ["실업률 5.0% · 참율 75.0%", "실업률 3.75% · 참율 75.0%", "실업률 5.0% · 참율 71.25%", "실업률 5.26% · 참율 75.0%"], "answer": 0, "explanation": "경제활동인구 = 2,850 + 150 = 3,000만 명. 실업률 = 150 ÷ 3,000 = 5.0%, 경제활동참가율 = 3,000 ÷ 4,000 = 75.0%.", "formula": "실업률 = 실업자 ÷ 경제활동인구 | 참가율 = 경제활동인구 ÷ 15세이상 인구"}, {"id": "mk-07", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "국제수지표의 경상수지 항목 중 우리나라 국민이 해외에서 받은 임금과 투자소득 차이를 기록하는 계정은?", "choices": ["상품수지", "서비스수지", "본원소득수지", "이전소득수지"], "answer": 2, "explanation": "급료·임금·투자소득은 본원소득수지, 대가 없는 무상원조·기부금은 이전소득수지입니다.", "formula": "경상수지 = 상품 + 서비스 + 본원소득(임금·투자) + 이전소득(무상)"}, {"id": "mk-08", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경기순환 4국면 중 경제활동이 정점을 지나 둔화되나 아직 추세 수준을 상회하는 단계는?", "choices": ["회복기", "확장기", "후퇴기", "수축기"], "answer": 2, "explanation": "회복기(최저→추세 미만), 확장기(추세 초과→정점), 후퇴기(정점→둔화, 추세 상회), 수축기(추세 하회→최저).", "formula": "후퇴기: 정점 통과 · 아직 추세 상회 | 수축기: 추세 하회"}, {"id": "mk-09", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경기순환의 일반적 특징으로 옳은 것은?", "choices": ["비내구재 진폭이 내구재보다 크다", "실업률·기업도산율·어음부도율은 경기에 역행적이다", "확장기는 짧고 급격하며 수축기는 길고 완만하다", "기업이윤은 경기와의 일치성이 매우 낮다"], "answer": 1, "explanation": "실업률·도산율·어음부도율은 역행적입니다. 내구재 진폭이 비내구재보다 크고 확장기는 길고 완만합니다.", "formula": "순응(물가·통화량·이윤·단기금리) vs 역행(실업률·도산율·부도율)"}, {"id": "mk-10", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "우리나라 경기순환의 특징으로 가장 거리가 먼 것은?", "choices": ["확장국면이 수축국면보다 오래 지속되는 성장순환적 성격", "경기변동 주요 원인이 설비투자와 수출", "정부 정책에 크게 영향을 받는 정책순환적 성격", "대외적 요인과 무관하게 순수 내수 소비로만 변동"], "answer": 3, "explanation": "우리나라는 대외 요인(자원수급, 글로벌 위기)과 설비투자·수출 영향을 크게 받습니다.", "formula": "한국 경기순환: 성장순환·정책순환·수출/설비투자 주도·대외민감"}, {"id": "mk-11", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "통화의 4대 기능에 해당하지 않는 것은?", "choices": ["교환의 매개", "가치의 저장", "회계단위", "위험의 무상보증"], "answer": 3, "explanation": "통화의 4대 기능은 교환의 매개, 가치의 저장, 회계단위, 이연지급의 기준입니다.", "formula": "통화 기능: 교환 매개 · 가치 저장 · 회계단위 · 이연지급 기준"}, {"id": "mk-12", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경기과열기에 중앙은행이 시중 유동성을 흡수하기 위해 시행하는 긴축 통화정책은?", "choices": ["재할인율 인하", "지급준비율 인하", "국채(RP) 매도", "국채(RP) 매입"], "answer": 2, "explanation": "긴축 정책은 재할인율↑, 지급준비율↑, 국채(RP) 매도입니다.", "formula": "긴축(과열): 재할인율↑ · 지준율↑ · 국채 매도"}, {"id": "mk-13", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경기종합지수(CI) 중 '선행종합지수' 구성 지표만으로 묶인 것은?", "choices": ["재고순환지표, 경제심리지수, 코스피지수", "광공업생산지수, 소매판매액지수", "취업자수, 생산자제품재고지수", "내수출하지수, 서비스업생산지수"], "answer": 0, "explanation": "선행(재고순환·심리·코스피), 동행(광공업·소매판매·내수출하·서비스), 후행(취업자·생산자재고).", "formula": "선행(재고순환·심리·코스피) | 동행(생산·소매) | 후행(취업자·재고)"}, {"id": "mk-14", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경기확산지수(DI)와 기업경기실사지수(BSI)의 확장/긍정 판단 기준선은?", "choices": ["DI 50 초과 / BSI 100 이상", "DI 100 초과 / BSI 50 이상", "모두 50 초과", "모두 100 이상"], "answer": 0, "explanation": "DI는 변화 방향만 파악하며 50 초과가 확장, BSI·CSI는 100 이상이 긍정(확장)입니다.", "formula": "DI > 50(확장) | BSI · CSI ≥ 100(긍정)"}, {"id": "mk-15", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경기국면별 금융기관 경영여건 중 '수축기'에 나타나는 일반적 현상은?", "choices": ["자금수요 급증 · 단기금리 상승", "자금수요 감소 · 단기금리 하락 · 기업도산 증가", "기업도산 감소 · 장기금리 급등", "물가 폭등 · 설비투자 과열"], "answer": 1, "explanation": "수축기에는 자금수요 감소, 장·단기금리 하락, 기업도산 증가가 나타납니다.", "formula": "수축기: 자금수요↓ · 장단기금리↓ · 기업도산↑"}, {"id": "mk-16", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "산업분석에서 '철강산업'과 '석유화학산업'의 공통적 특징은?", "choices": ["노동집약적 산업으로 진입장벽이 매우 낮다", "자본집약적 장치산업으로 진입장벽이 높고 후방교섭력이 열위하다", "원재료 가격 변동과 무관하게 마진이 고정된다", "공급 탄력성이 매우 높아 수급불일치가 없다"], "answer": 1, "explanation": "철강·석유화학 모두 자본집약적 장치산업, 높은 진입장벽, 원재료 해외의존에 따른 후방교섭력 열위 특징을 가집니다.", "formula": "철강(성숙·고정비↑) / 석유화학(제품스프레드 핵심)"}, {"id": "mk-17", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "산업분석에서 '조선산업'의 재무구조적 특징으로 가장 옳은 것은?", "choices": ["선수금 비중이 높아 부채비율이 높은 편", "환율 민감도가 거의 없음", "경기민감도가 낮고 안정적", "건조 경험이 필요 없어 진입장벽이 낮음"], "answer": 0, "explanation": "조선업은 수주 후 선수금을 받으므로 부채비율이 높고, 환율·경기 민감도가 매우 큽니다.", "formula": "조선: 선수금↑(부채비율↑) · 환율/경기 민감도↑ · 공급 비탄력"}, {"id": "mk-18", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "다음 중 '건설산업'과 '통신서비스산업' 비교로 옳은 것은?", "choices": ["건설은 진입장벽이 높고 경기민감도가 낮다", "통신은 진입장벽이 낮고 재무안정성이 매우 낮다", "건설은 진입장벽·집중도가 낮고 위험이 높으며, 통신은 규제·독과점으로 안정성이 높다", "두 산업 모두 운전자금부담이 낮고 안정적 현금창출력을 가진다"], "answer": 2, "explanation": "건설은 노동집약·낮은 진입장벽·높은 운전자금 부담·높은 위험. 통신은 규제·독과점·낮은 경기민감도·높은 재무안정성이 특징입니다.", "formula": "건설(고위험·운전자금↑) vs 통신(독과점·저민감도·고안정성)"}, {"id": "mk-19", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "해상운송산업에서 2019년 리스회계기준 개정 이후 재무제표에 반영되는 대표적 부외부채 성격 항목은?", "choices": ["매출채권", "용선료 지급부담", "광고선전비", "법인세 환급액"], "answer": 1, "explanation": "개정 리스기준에 따라 부외부채 성격의 용선료 지급부담이 장부상 자산·부채로 반영됩니다.", "formula": "해상운송: 운임·유가 민감 · 용선료(리스부채) 반영"}, {"id": "mk-20", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "경영진단 접근법 중 거시·산업 외부환경을 먼저 보고 내부 조직·사업구조를 분석하는 방법은?", "choices": ["하향식 접근법(Top-Down)", "상향식 접근법(Bottom-Up)", "체크리스트법", "설문지법"], "answer": 0, "explanation": "Top-Down은 외부환경→내부능력 순서, Bottom-Up은 내부→외부 순서입니다.", "formula": "Top-Down(외부→내부) vs Bottom-Up(내부→외부)"}, {"id": "mk-21", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "마이클 포터의 5 Forces 모형에서 산업의 매력도를 높이는 요인은?", "choices": ["신규진입 장벽이 낮을 때", "대체재가 많을 때", "구매자 교섭력이 약할 때", "기존 경쟁자 간 경쟁이 치열할 때"], "answer": 2, "explanation": "진입장벽이 높고 대체재가 적으며 구매자·공급자 교섭력과 경쟁강도가 약할수록 산업 매력도가 높습니다.", "formula": "5 Forces: 신규진입·대체재·구매자·공급자 교섭력·경쟁강도"}, {"id": "mk-22", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "BCG 매트릭스에서 '시장성장률은 낮으나 상대적 시장점유율이 높아 현금을 창출하는 사업'은?", "choices": ["Star", "Question Mark", "Cash Cow", "Dog"], "answer": 2, "explanation": "Cash Cow는 낮은 성장률·높은 점유율로 안정적 현금흐름을 공급합니다.", "formula": "BCG: Star(고/고) · ?(고/저) · Cash Cow(저/고) · Dog(저/저)"}, {"id": "mk-23", "domain": "시장·산업·신용", "type": "개념", "source": "tlsqnstk002.pdf", "question": "맥킨지 7S 분석 중 '하드웨어적 요소'로만 묶인 것은?", "choices": ["전략·구조·시스템", "가치관·기술·인재", "스타일·인재·구조", "가치관·스타일·전략"], "answer": 0, "explanation": "하드웨어(Strategy, Structure, System) / 소프트웨어(Shared value, Skills, Style, Staff).", "formula": "7S 하드(전략·구조·시스템) / 소프트(가치·기술·스타일·인재)"}, {"id": "mk-24", "domain": "시장·산업·신용", "type": "개념", "source": "신용분석 기본", "question": "신용평가 5C 중 차주의 도덕성과 과거 채무 상환 의지를 평가하는 요소는?", "choices": ["Capacity", "Character", "Capital", "Conditions"], "answer": 1, "explanation": "Character(성격·신뢰도)는 차주의 상환 의지와 도덕성을 평가합니다.", "formula": "5C = Character · Capacity · Capital · Collateral · Conditions"}, {"id": "mk-25", "domain": "시장·산업·신용", "type": "계산", "source": "신용분석 기본", "question": "감정가 10억 원 부동산에 선순위 근저당 채권최고액 2억 원이 설정되어 있다. LTV 60% 적용 시 추가 대출 가능 한도는?", "choices": ["3억 원", "4억 원", "5억 원", "6억 원"], "answer": 1, "explanation": "(10억 × 60%) - 2억 = 4억 원.", "formula": "추가 한도 = (담보가치 × LTV) - 선순위 채권최고액"}, {"id": "mk-26", "domain": "시장·산업·신용", "type": "개념", "source": "신용분석 기본", "question": "기업신용등급 체계에서 투자적격등급과 투기등급(하이일드)의 경계는?", "choices": ["A- 이상 투자적격", "BBB- 이상 투자적격", "BB+ 이상 투자적격", "B- 이상 투자적격"], "answer": 1, "explanation": "AAA ~ BBB-가 투자적격등급, BB+ ~ D가 투기등급입니다.", "formula": "투자적격: AAA ~ BBB- | 투기등급: BB+ ~ D"}];
+      var BASE_CONCEPTS = [{"domain": "회계학I", "title": "재무회계 vs 관리회계", "formula": "재무회계(외부·수탁책임) / 관리회계(내부·의사결정)", "body": "재무회계는 재무제표(재무상태표·손익계산서·현금흐름표·자본변동표·주석)를 통해 자원 배분 효율성과 이해관계자 형평성에 기여합니다.", "tip": "함정: 법인세법은 재무정보 강제공시 법률에 포함되지 않습니다."}, {"domain": "회계학I", "title": "회계기준 삼원화 체계", "formula": "K-IFRS(상장·연결자회사) / 일반기업 / 중소기업", "body": "우리나라는 규제접근법에 따라 외감법 지배를 받으며, 일반기업회계기준 제정기관은 한국회계기준원입니다.", "tip": "상장사의 비상장 연결자회사도 반드시 K-IFRS를 적용합니다."}, {"domain": "회계학I", "title": "주요 질적특성 (목예피적 · 신표검중)", "formula": "목적적합성(예측·피드백·적시성) / 신뢰성(표현충실·중립·검증)", "body": "2차적 특성은 비교가능성입니다. 피드백가치는 당초 기대치 확인·수정 능력, 검증가능성은 독립 측정자 간 유사 결과 도출 능력입니다.", "tip": "역사적원가 vs 공정가치 = 신뢰성 vs 목적적합성 상충."}, {"domain": "회계학I", "title": "중요성 · 신중성 · 보수주의", "formula": "구체적 회계기준 > 개념체계", "body": "중요성은 목적적합성과 신뢰성 모두에 관련됩니다. 신중성은 불확실 상황에서 자산·수익 과대 및 부채·비용 과소를 막는 추정 태도입니다.", "tip": "보수주의(자산 과소·부채 과대)와 신중성 정의를 구분하세요."}, {"domain": "회계학I", "title": "중소기업 회계처리특례", "formula": "생략 가능: 현가평가·중단사업 주석·주식보상 부여시점 인식", "body": "시장성 없는 지분증권은 취득원가 평가 가능하며, 장기채권·채무 현재가치평가를 생략할 수 있습니다. 특례 적용 사실은 주석에 기재합니다.", "tip": "필수: 감가상각비 인식과 비상장 지분증권 손상차손 인식."}, {"domain": "회계학I", "title": "재무상태표 위험·수익성 서열", "formula": "유동성↑ = 위험↓·수익성↓ | 부채 위험: 유동 > 비유동 > 자본", "body": "기업 입장에선 자본의 위험이 낮지만 투자자 입장에선 주주 위험이 채권자보다 높아 요구수익률(주주 > 채권자)이 높습니다.", "tip": "비유동자산은 자본·비유동부채로 조달해야 안정성이 확보됩니다."}, {"domain": "회계학I", "title": "포괄손익계산서 & 매출액 표시", "formula": "매출액 = 총매출액 - 매출할인 - 매출환입 - 매출에누리", "body": "수익과 비용은 총액 보고가 원칙이며, 동일·유사 거래의 차익·차손 등 허용 시에만 상계합니다. 제조·판매·건설 외 업종은 매출총손익 생략 가능.", "tip": "이자비용은 영업이익 하단의 금융비용(영업외) 항목입니다."}, {"domain": "회계학I", "title": "재무제표 주요 계정 짝짓기", "formula": "자산: 선급금·선급비용·미수수익 / 부채: 선수금·미지급비용·예수금", "body": "재무상태표는 유동성 배열에 따라 1년 기준으로 유동·비유동을 구분합니다.", "tip": "선급=자산, 선수=부채로 빠르게 판별하세요."}, {"domain": "회계학I", "title": "현금및현금성자산", "formula": "취득 당시 만기일(상환일) ≤ 3개월 (90일)", "body": "큰 거래비용 없이 현금 전환이 쉽고 이자율 변동 위험이 경미해야 합니다. 180일 만기 환매채를 만기 90일 남은 시점에 취득하면 포함됩니다.", "tip": "보고기간말 잔존만기 기준으로 속이는 보기를 주의하세요."}, {"domain": "회계학I", "title": "매출원가 & 정액법 감가상각", "formula": "매출원가 = 기초 + 매입 - 기말 | 정액법 = (원가 - 잔존가치) ÷ 내용연수", "body": "물가상승기 선입선출법(FIFO) 적용 시 매출원가는 낮고, 기말재고와 당기순이익(법인세)은 크게 계상됩니다.", "tip": "감가상각비는 현금유출 없는 비용이라 CFO 계산 시 가산(+)됩니다."}, {"domain": "회계학I", "title": "유가증권 평가 및 거래원가", "formula": "단기매매(거래원가 비용·당기손익) / 매도가능(기타포괄) / 만기보유(상각후원가)", "body": "매도가능증권 처분 시 기존 평가손익은 처분손익에 반영됩니다. 채권 액면이자율 < 시장이자율이면 할인 발행(취득)됩니다.", "tip": "유가증권 손상차손은 종류 불문 당기손익으로 인식합니다."}, {"domain": "회계학I", "title": "유가증권 재분류 제한", "formula": "만기보유 ↔ 매도가능 가능 | 타 금융자산 → 단기매매 금지", "body": "원칙적으로 단기매매증권은 시장성 상실 등 예외 외에는 타 범주로 재분류할 수 없습니다.", "tip": "무상증자는 수익으로 회계처리하지 않습니다."}, {"domain": "회계학I", "title": "유형자산 재평가모형 일관성", "formula": "동일 분류 유형자산 전체에 동일 모형 적용", "body": "공정가치가 오른 토지는 재평가모형, 내린 토지는 원가모형을 섞어 쓰는 선별적 재평가는 허용되지 않습니다.", "tip": "재평가잉여금은 기타포괄손익(자본)으로 처리합니다."}, {"domain": "회계학I", "title": "무형자산 정의·상각·비용 항목", "formula": "상각 ≤ 20년 · 잔존가액 0 원칙 · 불명확 시 정액법", "body": "예시: 특허권·상표권·개발비·소프트웨어·사업결합 영업권. 식별가능성은 분리가능성과 계약·법적 권리로 판단합니다.", "tip": "연구비·경상개발비·광고비·교육훈련비·내부창출 영업권은 비용."}, {"domain": "회계학I", "title": "개발비 소급 자본화 금지", "formula": "기비용처리 개발비 → 추후 자산성 충족해도 환원 불가", "body": "무형자산 공정가치·회수가능액이 증가해도 상각은 원가에 기초하며, 영업권 손상차손은 추후 환입 불가합니다.", "tip": "상각은 자산이 '사용가능한 때'부터 시작합니다."}, {"domain": "회계학I", "title": "채권·채무조정 (조건변경)", "formula": "할인율 = 발생 시 최초 유효이자율 | 충당금 감소 = 이자수익", "body": "변제대가가 채무 장부금액보다 크면 채권·채무조정이 아닙니다. 자산이전 시 채무자는 채무장부금액-자산공정가치를 채무조정이익으로 인식.", "tip": "조정시점: 법원인가(인가일) / 합의(합의일)."}, {"domain": "회계학I", "title": "수익인식 (이자·배당·로열티·할부)", "formula": "이자(유효이자율·발생주의) / 배당(권리·금액 확정) / 할부(판매시점 현가)", "body": "매출에누리·할인은 수익에서 차감합니다. 이미 인식한 로열티·할부금의 회수가 불확실해지면 수익 취소가 아닌 대손비용 처리합니다.", "tip": "조건 미충족 수익관련 정부보조금은 선수수익으로 처리합니다."}, {"domain": "회계학I", "title": "주당순이익(EPS) & 희석EPS", "formula": "보통주순이익 = 당기순이익 - 우선주배당금 | 자사주 제외", "body": "무상증자는 구주 기준, 유상증자는 납입기일 익일부터 가중평균유통주식수에 반영합니다. 희석EPS는 전환사채·신주인수권 전환 가정.", "tip": "누적적 우선주 배당금은 배당선언 여부와 무관하게 차감!"}, {"domain": "회계학I", "title": "회계정책 변경 vs 회계추정 변경", "formula": "정책(누적효과→이익잉여금) / 추정(당기손익) · 구분 불가 시 추정", "body": "정책: 원가↔재평가모형, 선입선출↔평균법. 추정: 대손율, 감가상각방법·내용연수·잔존가치, 충당부채 추정치.", "tip": "동시 변경 시 정책변경 누적효과를 먼저 계산합니다."}, {"domain": "회계학I", "title": "재무분석 범위 & 주체별 목적", "formula": "재무제표분석 ⊂ 재무분석(+주가·계량) ⊂ 경영분석(+비계량)", "body": "금융기관 단기여신은 유동성, 장기여신은 수익성·위험 중심. 주주는 수익성·위험·EVA, 신용평가사는 신용등급에 집중합니다.", "tip": "한계: 회계처리 방법 차이, 평가기준 주관성, 기업가치 적시 반영 미흡."}, {"domain": "회계학II", "title": "사업결합(취득법) 기본", "formula": "일반기업회계기준 = 취득법 | 취득관련원가 = 당기비용", "body": "합병은 피취득기업의 자산과 부채를 인수하고 이전대가를 지급하는 거래입니다. 취득법 외에 지분통합법은 허용되지 않습니다.", "tip": "신설법인이 지분을 발행해 설립된 경우 기존 결합참여기업 중 하나를 취득자로 식별합니다."}, {"domain": "회계학II", "title": "영업권 & 염가매수차익", "formula": "이전대가 공정가치 - 순자산 공정가치 = 영업권(+) / 염가매수차익(-)", "body": "이전대가가 크면 영업권(자산), 작으면 염가매수차익(취득일 당기손익)으로 인식합니다.", "tip": "장부금액이 아니라 식별가능 순자산의 '공정가치'를 차감하세요."}, {"domain": "회계학II", "title": "영업권 상각 & 손상차손 환입 금지", "formula": "일반기업 영업권: 20년 내 정액법 | 손상차손 환입 불가", "body": "회수가능액이 회복되어 장부금액을 초과하더라도 영업권 손상차손은 환입하지 않습니다.", "tip": "식별가능 무형자산은 영업권과 분리해 개별 인식합니다."}, {"domain": "회계학II", "title": "단계적 취득 & 운용리스 승계", "formula": "단계적 취득 이전대가 = 지급대가 + 기존지분 공정가치", "body": "운용리스 조건이 시장 대비 유리하면 무형자산, 불리하면 부채로 인식합니다.", "tip": "취득 관련 수수료는 절대 이전대가에 포함하지 않습니다."}, {"domain": "회계학II", "title": "연결(50% 초과) vs 지분법(20% 이상)", "formula": "≥20% 유의적 영향력(지분법) | >50% 지배력(연결)", "body": "공동지배력만 있는 조인트벤처는 연결대상 종속기업이 될 수 없습니다. 벤처캐피털·뮤추얼펀드라는 이유만으로 제외하지 않습니다.", "tip": "종속기업 보유 피투자회사 지분율은 단순합계로 계산합니다."}, {"domain": "회계학II", "title": "의결권 없는 주식 & 우선주 판정", "formula": "전환증권·무의결권 주식 제외 | 의결권 부활 우선주 포함", "body": "우선적 배당 미결의로 의결권이 부활한 우선주는 지분율 계산에 포함합니다.", "tip": "지배력·유의적 영향력은 '의결권 있는 주식' 기준입니다."}, {"domain": "회계학II", "title": "연중 취득 종속기업 손익 반영", "formula": "연결손익계산서 = 취득일 이후 수익·비용만 포함", "body": "회계연도 중 취득한 경우 취득일 이전 손익은 연결손익에 포함하지 않습니다.", "tip": "종속기업 결손 누적은 비지배지분에도 영향을 미칩니다."}, {"domain": "회계학II", "title": "하향거래 미실현이익 제거", "formula": "하향거래(지배→종속) 미실현이익 = 전액 제거", "body": "내부판매 후 기말 미판매 재고에 포함된 미실현이익은 지배지분율을 곱하지 않고 100% 제거합니다.", "tip": "상향거래(종속→지배)와 혼동하지 않도록 주의하세요."}, {"domain": "회계학II", "title": "비지배지분: 지배기업 vs 실체개념", "formula": "지배기업개념(부채→부채비율↑) vs 실체개념(자본→부채비율↓)", "body": "지배기업개념은 비지배지분을 부채로 분류하므로 실체개념보다 연결 부채비율이 더 높게 산출됩니다.", "tip": "부채비율 대소비교 말문제로 자주 나옵니다."}, {"domain": "회계학II", "title": "지분법 현금배당 회계처리", "formula": "차) 현금 / 대) 지분법적용투자주식 (수익 인식 X)", "body": "피투자기업 순이익 발생 시 이미 지분법이익으로 반영했으므로 배당 수령은 출자금의 반환(자산 감소)으로 처리합니다.", "tip": "배당금수익으로 인식한다는 오답 보기를 바로 거르세요."}, {"domain": "회계학II", "title": "금융리스 분류 & 최소리스료", "formula": "포함: 보증잔존가치 | 제외: 무보증잔존가치 · 수선유지비", "body": "염가매수선택권이 포함된 약정은 실질적 위험·보상이 이전된 것으로 보아 금융리스로 분류합니다.", "tip": "무보증잔존가치는 최소리스료에서 반드시 제외됩니다."}, {"domain": "회계학II", "title": "금융리스부채 최초 인식 & 할인율", "formula": "최초 리스부채 = min(최소리스료 현가, 리스자산 공정가치)", "body": "할인율은 리스제공자의 내재이자율을 우선 적용하고, 모를 경우 이용자의 증분차입이자율을 사용합니다.", "tip": "리스개설직접원가는 금융리스자산 원가에 포함합니다."}, {"domain": "회계학II", "title": "금융리스 상각 & 리스개량자산", "formula": "상각: 유효이자율법(원금·이자 분리)", "body": "리스이용자가 자본적지출 성격의 수선비를 지급하면 리스개량자산으로 계상해 상각합니다.", "tip": "금융리스제공자는 리스순투자와 같은 금액을 금융리스채권으로 인식."}, {"domain": "회계학II", "title": "운용리스 & 조정리스료", "formula": "운용리스료 총액 = 리스기간 균등배분 비용 인식", "body": "기간경과 외 요소에 연동되는 조정리스료는 해당 리스료가 발생한 기간의 비용으로 처리합니다.", "tip": "리스회계는 법적 형식과 경제적 실질이 다른 대표 사례입니다."}, {"domain": "회계학II", "title": "일시적 차이 (이연법인세 인식)", "formula": "예시: 감가상각·대손충당금 한도초과, 미수이자, 평가손익", "body": "기술개발준비금 등 세법상 준비금, 사업결합 공정가치 배분 차이도 일시적 차이를 유발합니다.", "tip": "미래에 소멸되며 기간 간 세무효과를 배분합니다."}, {"domain": "회계학II", "title": "영구적 차이 (이연법인세 인식 X)", "formula": "예시: 기부·접대비 한도초과, 벌과금, 간주임대료, 비과세소득", "body": "회계상 비용이나 세무상 영구히 인정되지 않는 항목은 기간 간 배분이 필요 없습니다.", "tip": "간주임대료·벌과금은 단골 영구적 차이 보기입니다."}, {"domain": "회계학II", "title": "이연법인세 측정 원칙", "formula": "소멸연도 세율 적용 · 현재가치 평가 X · 매 기말 재검토", "body": "자본항목에서 발생한 법인세효과는 해당 자본항목에서 직접 차감해 재무상태표나 자본변동표에 표시합니다.", "tip": "이연법인세는 할인하지 않습니다(현재가치 평가 X)."}, {"domain": "회계학II", "title": "건설형 공사계약 범위 & 직접원가", "formula": "단일 자산 건설 국한 | 청구 불가 R&D는 공사직접원가 제외", "body": "반복적 제품 생산과 구분됩니다. 특정 계약에 귀속할 수 없는 연구개발원가는 직접원가로 보지 않습니다.", "tip": "공사손실은 조기 인식합니다(손실 예상 즉시 반영)."}, {"domain": "회계학II", "title": "건설형 공사수익 측정 & 요건", "formula": "공정가치 측정 + 발생가능성 매우 높음 + 신뢰성", "body": "수령했거나 수령할 대가의 공정가치로 측정하며, 발생가능성과 측정 신뢰성을 모두 충족해야 합니다.", "tip": "수익 요건 미충족 시 수익 인식을 이연합니다."}, {"domain": "회계학II", "title": "사업결합 vs 지분법 vs 연결 비교", "formula": "지분율 <20%(금융자산) / ≥20%(지분법) / >50%(연결)", "body": "사업결합(합병)은 법적 실체가 통합되며, 연결은 법적 실체는 별개이나 경제적 단일실체로 보고합니다.", "tip": "100% 종속기업 취득 시에도 영업권은 공정가치 차액으로 계산합니다."}, {"domain": "비율분석", "title": "유동비율", "formula": "유동비율 = 유동자산 ÷ 유동부채 × 100", "body": "100% 이하이면 단기지급능력 부족. 이론적 목표비율은 200% 이상입니다.", "tip": "100%여도 회수 지연 채권·감모 재고 때문에 유동성이 충분하지 않을 수 있음."}, {"domain": "비율분석", "title": "당좌비율", "formula": "당좌비율 = (유동자산 - 재고자산 - 선급비용) ÷ 유동부채 × 100", "body": "현금화가 느린 재고자산과 선급비용을 제외한 보수적 단기 지급능력 지표입니다.", "tip": "함정: 문제에 선급비용이 나오면 재고자산과 함께 꼭 빼세요."}, {"domain": "비율분석", "title": "부채비율 & 자기자본비율", "formula": "부채비율 = 부채 ÷ 자기자본 (≤100%) | 자기자본비율 = 자기자본 ÷ 총자산 (≥50%)", "body": "부채비율과 자기자본비율은 반비례 관계이며 기업 재무구조 안정성을 나타냅니다.", "tip": "부채비율 분모는 총자산이 아니라 자기자본입니다."}, {"domain": "비율분석", "title": "차입금의존도 & 차입금대매출액", "formula": "차입금의존도 = (장·단기차입금 + 회사채) ÷ 총자산 (≤30%)", "body": "이자발생 부채만 포함(매입채무 제외). 차입금대매출액비율이 1 이상이면 신용상태가 매우 취약합니다.", "tip": "적정 기준 30% 이하를 꼭 기억하세요."}, {"domain": "비율분석", "title": "차입금평균이자율", "formula": "차입금평균이자율 = 이자비용 ÷ (장·단기차입금 + 회사채) 평균잔액", "body": "기초와 기말 잔액의 평균을 사용합니다. 시중금리가 내려가도 기업 신용위험이 오르면 상승합니다.", "tip": "별도 언급이 없으면 기초=기말로 가정합니다."}, {"domain": "비율분석", "title": "이자보상배율(ICR)", "formula": "이자보상배율 = 영업이익 ÷ 이자비용 (목표 ≥ 3배)", "body": "부채비율보다 채무불이행 위험을 직접 반영합니다. 1 미만이면 이자 지급을 위해 추가 차입이 필요합니다.", "tip": "=1이면 주주 몫 가치가 감소해 기업가치가 하락합니다."}, {"domain": "비율분석", "title": "순이자보상배율", "formula": "순이자보상배율 = 영업이익 ÷ (이자비용 - 이자수익) (목표 ≥ 4배)", "body": "이자수익이 존재하는 기업에서는 일반 이자보상배율보다 높게 산출됩니다.", "tip": "목표비율: 이자보상(3배) < 순이자보상(4배) < EBITDA(5배)."}, {"domain": "비율분석", "title": "EBITDA / 이자비용 비율", "formula": "EBITDA = 영업이익 + 유·무형 감가상각비 (목표 ≥ 5배)", "body": "현금유출 없는 감가상각비를 더해 실질 현금 기준의 이자지급능력을 측정합니다.", "tip": "ICR < 1이어도 EBITDA/이자비용 > 1이면 이자 지급 여력이 있음."}, {"domain": "비율분석", "title": "비유동비율(고정비율)", "formula": "비유동비율 = 비유동자산 ÷ 자기자본 × 100", "body": "자본집약적 산업은 높고 서비스업은 낮습니다. 사업 초기에는 대부분 100%를 초과합니다.", "tip": "자본배분 안정성 평가에는 비유동장기적합률이 더 유용합니다."}, {"domain": "비율분석", "title": "비유동장기적합률(고정장기적합률)", "formula": "비유동자산 ÷ (자기자본 + 비유동부채) × 100 (적정 ≤ 100%)", "body": "결손금 누적 시 자기자본이 줄어 100%를 초과하므로 기업 부실화 판단에 가장 유용합니다.", "tip": "유동비율과는 반비례 관계입니다."}, {"domain": "비율분석", "title": "자산구성비율", "formula": "유동자산구성비율 = 유동자산 ÷ 총자산 | 유형자산구성비율 = 유형자산 ÷ 총자산", "body": "유동자산구성비율이 높을수록 안정성은 높아지나 수익성은 낮아집니다.", "tip": "유통·경공업은 유동자산↑, 중공업은 유형자산↑."}, {"domain": "비율분석", "title": "매출액총이익률 & 매출원가율", "formula": "매출액총이익률 = (매출 - 원가) ÷ 매출 = 1 - 매출원가율", "body": "원가 경쟁력과 제품 마진을 측정하는 1차 수익성 지표입니다.", "tip": "B2C는 총이익률↑·영업이익률↓, B2B는 반대 경향."}, {"domain": "비율분석", "title": "매출액영업·세전·순이익률", "formula": "영업이익률 = 영업이익/매출 | 순이익률 = 세후순이익/매출", "body": "총이익률은 높은데 영업이익률이 낮다면 판매관리비 통제 문제를 점검해야 합니다.", "tip": "세전순이익 = 영업이익 ± 영업외손익."}, {"domain": "비율분석", "title": "ROA · ROI · 기업세전순이익률", "formula": "ROA = 영업이익/평균총자산 | ROI = 순이익/평균총자산", "body": "ROI는 분자(주주 귀속 순이익)와 분모(주주+채권자 총자산)가 엄밀히 대응되지 않는 한계가 있습니다.", "tip": "기업세전순이익률 분자 = 세전이익 + 이자비용."}, {"domain": "비율분석", "title": "ROE & 듀퐁분석", "formula": "ROE = 순이익률 × 총자산회전율 × (1 + 부채비율) = ROI ÷ 자기자본비율", "body": "수익성·활동성·레버리지로 분해됩니다. ROE > 주주 요구수익률이면 기업가치 상승.", "tip": "부채비율이 높을수록 ROI 대비 ROE가 확대됩니다."}, {"domain": "비율분석", "title": "총자산·자기자본·비유동자산 회전율", "formula": "총자산회전율 = 매출액 ÷ 평균총자산 (제조업 1회, 도소매 2회+)", "body": "자산 활용 효율성을 측정하는 활동성 지표입니다.", "tip": "분모는 유량(매출)과의 대응을 위해 평균잔액 사용."}, {"domain": "비율분석", "title": "재고자산회전율 & 분식 신호", "formula": "재고자산회전율 = 매출액 ÷ 평균재고자산", "body": "낮아지면 판매 부진 및 자금압박을 의미하며, 재고 분식 시 회전율이 낮아지는 경향이 있습니다.", "tip": "한계: 매출액(시가) vs 재고자산(원가) 기준 불일치."}, {"domain": "비율분석", "title": "부가가치 & 생산성 지표", "formula": "부가가치 = 영업잉여 + 인건비 + 금융비용 + 조세공과 + 감가상각비", "body": "노동생산성 = 부가가치/평균종업원수, 자본생산성 = 부가가치/평균총자본.", "tip": "인력 감축·자동화 시 노동생산성↑, 자본생산성↓."}, {"domain": "비율분석", "title": "노동소득분배율", "formula": "노동소득분배율 = 인건비 ÷ 요소비용부가가치", "body": "창출된 부가가치 중 근로자에게 배분된 비중입니다. 노동생산성 급등 시 단기 하락 경향이 있습니다.", "tip": "성과배분의 합리성을 점검할 때 활용합니다."}, {"domain": "비율분석", "title": "성장성 지표 & 지속가능성장률", "formula": "지속가능성장률(SGR) = 유보율 × ROE = (1 - 배당성향) × ROE", "body": "자기자본 증가는 유상증자(형식적)와 사내유보(실질적)로 구분됩니다. EPS 증가율은 주주 단위 실질 성장 지표.", "tip": "배당성향↑ → 지속가능성장률↓."}, {"domain": "비율분석", "title": "PBR · 정상 PBR", "formula": "PBR = 주가/BPS | 정상 PBR = [ROE × (1-b) × (1+g)] ÷ (r - g)", "body": "정상 PBR은 ROE·배당성향·성장률의 증가함수, 위험·유보율의 감소함수입니다. 적자기업에도 사용 가능.", "tip": "서비스기업(자산 적음)에는 유용성이 떨어집니다."}, {"domain": "비율분석", "title": "PER · 정상 PER · PSR", "formula": "PER = 주가/EPS | 정상 PER = [(1-b)(1+g)] ÷ (r-g) | PSR = 시총/매출", "body": "주가 평균·EPS 일시 급감 시 PER이 일시적으로 높아집니다. PSR은 회계처리 영향이 작고 적자기업에도 적용 가능.", "tip": "정상 PBR = ROE × 정상 PER."}, {"domain": "비율분석", "title": "PCR & EV/EBITDA", "formula": "EV = 시가총액 + (총차입금 - 현금·예금) | PCR = 시총 / (순이익+감가상각비)", "body": "PCR은 주주현금흐름 기준, EV/EBITDA는 기업 전체 영업현금흐름 기준 평가 지표입니다.", "tip": "낮을수록 현금창출력 대비 저평가 가능성이 높습니다."}, {"domain": "비율분석", "title": "EVA · ROIC · WACC · MVA", "formula": "EVA = NOPLAT - (투하자본 × WACC) | IC = 총자산 - 비영업자산 - 비이자부채", "body": "사전 자기자본비용까지 차감하므로 회계이익(+)이어도 EVA(-)면 기업가치 감소입니다. MVA는 미래 EVA의 현재가치.", "tip": "비이자발생부채 = 매입채무 + 미지급금 + 예수금 + 미지급비용."}, {"domain": "BEP·레버리지", "title": "영업레버리지 개념", "formula": "고정비 비중↑ → 영업레버리지 효과↑", "body": "영업비용 중 고정비 부담 정도입니다. 매출이 변할 때 영업이익은 더 큰 비율로 증감합니다.", "tip": "호황기에는 이익 확대, 불황기에는 손실 확대 양날의 검."}, {"domain": "BEP·레버리지", "title": "영업레버리지도(DOL) 정의", "formula": "DOL = Δ영업이익% ÷ Δ매출% = 공헌이익 ÷ 영업이익", "body": "매출액 1% 변화 시 영업이익이 몇 % 변화하는지 측정합니다.", "tip": "BEP 매출액에 가까울수록(영업이익↓) DOL이 커집니다."}, {"domain": "BEP·레버리지", "title": "재무레버리지 개념", "formula": "재무고정비 = 이자비용 (타인자본 조달)", "body": "부채 활용으로 고정 이자비용을 부담하는 정도입니다. 이자비용 규모가 클수록 커집니다.", "tip": "영업이익이 이자비용에 근접할수록 위험 급증."}, {"domain": "BEP·레버리지", "title": "재무레버리지도(DFL) 공식", "formula": "DFL = ΔEPS% ÷ Δ영업이익% = 영업이익 ÷ (영업이익 - 이자비용)", "body": "무차입 기업(이자=0)의 DFL은 1.0배입니다.", "tip": "영업이익률 하락기에 DFL이 높으면 순이익 적자전환 속도가 빠릅니다."}, {"domain": "BEP·레버리지", "title": "결합레버리지도(DCL)", "formula": "DCL = DOL × DFL = ΔEPS% ÷ Δ매출%", "body": "영업고정비와 재무고정비 총합 효과를 동시에 측정합니다.", "tip": "DOL + DFL이 아니라 반드시 곱(×)하세요."}, {"domain": "BEP·레버리지", "title": "BEP 분석 기본 가정", "formula": "단가·단위당 변동비·고정비 총액 일정 | 이자비용 제외", "body": "모든 비용은 변동비와 고정비로 완벽히 구분 가능하다고 가정하며 영업비용만 포함합니다.", "tip": "이자비용 포함 여부가 단골 오답 함정입니다."}, {"domain": "BEP·레버리지", "title": "공헌이익 & 공헌이익률", "formula": "단위당 공헌이익 = P - V | 공헌이익률 = 1 - (V/P) = 공헌이익 ÷ 매출", "body": "고정비를 회수하고 이익 창출에 기여하는 금액·비율입니다.", "tip": "변동비율 + 공헌이익률 = 100%."}, {"domain": "BEP·레버리지", "title": "BEP 판매량", "formula": "Q_BEP = 고정비 ÷ (단위당 판매가 - 단위당 변동비)", "body": "영업이익이 0이 되는 최소 판매 수량입니다.", "tip": "단위당 공헌이익이 클수록 BEP 판매량은 낮아집니다."}, {"domain": "BEP·레버리지", "title": "BEP 매출액", "formula": "PQ_BEP = 고정비 ÷ 공헌이익률 = 고정비 ÷ (1 - 변동비율)", "body": "영업수익 = 영업비용이 되는 매출 규모입니다.", "tip": "변동비율 60%면 공헌이익률 40%(0.4)로 나눕니다."}, {"domain": "BEP·레버리지", "title": "목표이익 판매량", "formula": "Q_TP = (고정비 + 목표이익) ÷ 단위당 공헌이익", "body": "일정 영업이익(TP)을 달성하기 위해 필요한 판매 수량입니다.", "tip": "BEP 공식 분자에 목표이익만 더하면 됩니다."}, {"domain": "BEP·레버리지", "title": "목표이익 매출액", "formula": "PQ_TP = (고정비 + 목표이익) ÷ 공헌이익률", "body": "목표 영업이익 달성에 필요한 최소 매출액입니다.", "tip": "세후 목표이익이 주어지면 (1 - 법인세율)로 나눠 세전으로 환산."}, {"domain": "BEP·레버리지", "title": "손익분기점률", "formula": "손익분기점률 = BEP 매출액 ÷ 실제 매출액", "body": "1 미만이면 흑자, 1 초과면 적자 상태입니다. 낮아질수록 수익성이 개선됩니다.", "tip": "100% - 안전한계(MS)비율 = 손익분기점률."}, {"domain": "BEP·레버리지", "title": "안전한계(MS) 비율", "formula": "MS비율 = (실제매출 - BEP매출) ÷ 실제매출 = 1 - 손익분기점률", "body": "매출이 몇 % 감소해도 적자로 돌아서지 않는지 보여주는 안전 여력 지표입니다.", "tip": "적자기업의 MS비율은 음수(-)입니다."}, {"domain": "BEP·레버리지", "title": "MS비율과 DOL의 역수 관계", "formula": "DOL = 1 ÷ MS비율", "body": "안전한계비율이 낮을수록(BEP 근처) 영업레버리지도(DOL)는 급격히 높아집니다.", "tip": "검산용으로 매우 유용한 항등식입니다."}, {"domain": "BEP·레버리지", "title": "현금흐름분기점(CBEP) 개념", "formula": "고정비에서 비현금성 감가상각비 차감", "body": "현금지출 비용을 모두 회수할 수 있는 최소 매출 수준입니다.", "tip": "CBEP 매출액은 항상 BEP 매출액보다 작습니다."}, {"domain": "BEP·레버리지", "title": "현금흐름분기점(CBEP) 공식", "formula": "CBEP 매출액 = (고정비 - 감가상각비) ÷ 공헌이익률", "body": "단기 유동성 위기 시 최소한의 영업 생존 매출선을 추정할 때 씁니다.", "tip": "감가상각비 외 다른 비현금 고정비도 차감합니다."}, {"domain": "BEP·레버리지", "title": "자본조달분기점(FBEP) 의의", "formula": "자본구성과 무관하게 EPS가 같아지는 EBIT 수준", "body": "신규 투자자금을 주식으로 조달할지 차입으로 조달할지 비교하는 재무레버리지 응용 분석입니다.", "tip": "무차별점(Indifference Point)이라고도 합니다."}, {"domain": "BEP·레버리지", "title": "자본조달분기점 공식", "formula": "FBEP = (N1×I2 - N2×I1) ÷ (N1 - N2)", "body": "두 대안의 EPS 식을 같다고 놓고 영업이익(EBIT)에 대해 풀면 됩니다.", "tip": "법인세가 양변에 동일하면 약분되어 결과는 같습니다."}, {"domain": "BEP·레버리지", "title": "FBEP 의사결정 규칙", "formula": "예상 EBIT > FBEP → 부채 유리 | 예상 EBIT < FBEP → 주식 유리", "body": "예상 영업이익이 높으면 레버리지로 주주 몫(EPS)을 키우는 부채조달이 유리합니다.", "tip": "예상 EBIT가 FBEP와 같으면 두 대안의 EPS는 동일."}, {"domain": "BEP·레버리지", "title": "레버리지 핵심 요약 비교", "formula": "DOL(영업) → EBIT 민감도 | DFL(재무) → EPS 민감도 | DCL(결합)", "body": "장치·자본집약 산업(철강·자동차·반도체)은 고정비가 높아 DOL이 큽니다.", "tip": "불황기에 DOL과 DFL이 모두 높으면 신용위험이 급증합니다."}, {"domain": "현금흐름", "title": "직접법 vs 간접법", "formula": "영업: 직접법/간접법(실무 주류) | 투자·재무: 직접법", "body": "직접법은 현금 원천·용도를 총액 표시해 목적적합성이 높고, 간접법은 당기순이익과 CFO 차이 설명이 쉽습니다.", "tip": "간접법은 비현금손익·운전자본 변동 조정으로 작성 간편."}, {"domain": "현금흐름", "title": "영업활동 현금유입 항목", "formula": "제품 판매(매출채권 회수), 이자수익, 배당금수익", "body": "투자·재무활동에 속하지 않는 모든 영업 관련 현금유입이 포함됩니다.", "tip": "일반기업회계기준 기준 이자·배당수취는 영업활동입니다."}, {"domain": "현금흐름", "title": "영업활동 현금유출 항목", "formula": "원재료 구입(매입채무 결제), 급여, 법인세, 이자비용", "body": "토지 등 양도소득에 대한 법인세는 영업활동에서 제외됩니다.", "tip": "이자비용 지급도 영업활동 유출로 분류됩니다(일반기업 기준)."}, {"domain": "현금흐름", "title": "간접법 CFO 부호 공식", "formula": "CFO = 순이익 + 비현금비용 - 비현금수익 - 영업자산↑ + 영업부채↑", "body": "감가상각비·대손상각비는 가산(+), 유형자산처분이익은 차감(-), 매출채권·재고 증가는 차감(-), 매입채무 증가는 가산(+).", "tip": "자산↑ = 현금(-), 부채↑ = 현금(+)!"}, {"domain": "현금흐름", "title": "투자활동 현금흐름", "formula": "유형·무형·투자자산 취득(-)/처분(+), 대여금(-)/회수(+)", "body": "미래 수익 창출을 위한 장기성 자산의 취득과 처분 활동입니다.", "tip": "설비 처분이익 자체는 비현금항목이라 영업에서 빼고 실제 처분대금은 투자에 표시."}, {"domain": "현금흐름", "title": "재무활동 현금흐름", "formula": "유입: 차입·사채·신주발행 | 유출: 배당·상환·자사주·유상감자", "body": "부채 및 자본계정에 영향을 미치는 자금 조달·상환 거래입니다.", "tip": "리스부채 원금 상환액도 재무활동 현금유출입니다."}, {"domain": "현금흐름", "title": "순이익 vs CFO 괴리 원인", "formula": "순이익(+) & CFO(-) → 매출채권·재고자산 급증", "body": "외상매출·미판매 재고가 누적되면 장부상 흑자여도 현금 부족(흑자도산)에 직면할 수 있습니다.", "tip": "영업이익과 CFO의 동행 여부를 반드시 확인하세요."}, {"domain": "현금흐름", "title": "비현금 영업순운전자본(NWC)", "formula": "NWC = 매출채권 + 재고자산 - 매입채무", "body": "정상 영업활동에 묶여 있는 자금 규모를 뜻합니다. 매출 급증 시 NWC 증가가 현금 유출 압력으로 작용합니다.", "tip": "현금·단기차입금은 비현금 영업 NWC에서 제외합니다."}, {"domain": "현금흐름", "title": "1회전운전기간", "formula": "투입 → 생산·판매 → 현금 회수까지 소요 기간", "body": "매출채권 회수 지연, 매입처 신속 결제, 생산기간 장기화는 1회전운전기간을 늘립니다.", "tip": "재고자산회전율↑ → 운전기간↓."}, {"domain": "현금흐름", "title": "1회전운전자본", "formula": "(매출액 - 영업이익 - 감가상각비) × 1회전운전기간(년)", "body": "시설투자자금을 제외하고 정상 영업 1회전에 필요한 운영자금 규모입니다.", "tip": "운전기간이 개월 수로 나오면 반드시 ÷12 해서 연 단위로 바꿉니다."}, {"domain": "현금흐름", "title": "현금전환주기(CCC)", "formula": "CCC = DIO + DSO - DPO", "body": "재고보유일수(DIO) + 매출채권회수일수(DSO) - 매입채무지급일수(DPO). 짧거나 음수(-)면 우수.", "tip": "DPO는 지급을 미루는 기간이므로 차감(-)합니다."}, {"domain": "현금흐름", "title": "매출채권회전일수(DSO)", "formula": "DSO = 365 ÷ (매출액 ÷ 평균매출채권)", "body": "외상매출금이 현금으로 회수되는 데 걸리는 평균 일수입니다.", "tip": "기말 채권 급증으로 DSO가 튀면 분식·부실채권을 점검하세요."}, {"domain": "현금흐름", "title": "잉여현금흐름(FCF)", "formula": "FCF = CFO - CAPEX", "body": "설비투자까지 마친 뒤 채권자 상환·주주 배당에 자유롭게 쓸 수 있는 잉여현금입니다.", "tip": "FCF가 양수(+)로 꾸준히 유지돼야 차입금을 줄일 수 있습니다."}, {"domain": "현금흐름", "title": "부채상환비율(DSCR)", "formula": "DSCR = 상환가능 현금흐름 ÷ (연간 원금상환액 + 이자비용)", "body": "1.0배 미만이면 영업현금만으로 원리금 상환이 불가능해 차환(롤오버)이나 추가 차입이 필요합니다.", "tip": "분모에 원금상환액과 이자비용을 모두 합산하세요."}, {"domain": "현금흐름", "title": "현금흐름 항등식", "formula": "기말현금 - 기초현금 = CFO + CFI + CFF", "body": "영업·투자·재무 세 활동의 현금흐름 합계는 재무상태표상 현금및현금성자산 증감액과 일치합니다.", "tip": "누락된 활동 현금흐름 역산 문제에 유용합니다."}, {"domain": "현금흐름", "title": "배당금 지급능력 판단", "formula": "정상 배당 재원 = 충분한 영업활동현금흐름(CFO)", "body": "차입이나 설비 매각을 통해 배당금을 지급하는 것은 비정상적 기업 활동입니다.", "tip": "CFO < 배당금이면 재무안정성 훼손을 점검하세요."}, {"domain": "현금흐름", "title": "계속기업 존속능력 신호", "formula": "영업현금흐름 연속 (-) → 존속능력 의구심", "body": "신규 차입·유상증자로 원리금을 막는 것은 일시적으로만 가능하며 지속될 수 없습니다.", "tip": "신규투자능력 역시 CFO 창출력이 뒷받침돼야 합니다."}, {"domain": "현금흐름", "title": "장단기자금조달 균형 (헤징)", "formula": "순운전자본 ↔ 단기차입금 | 설비투자 ↔ 장기자금", "body": "자금 용도의 회수기간과 조달자금의 만기를 일치시켜 유동성 미스매치를 방지합니다.", "tip": "단기차입금으로 공장(비유동자산)을 짓는 것은 위험 신호."}, {"domain": "현금흐름", "title": "현금흐름표 8대 패턴 해석", "formula": "(+, -, -) 우량성숙 / (+, -, +) 고성장 / (-, -, +) 위험", "body": "영업(+)이면서 투자(-)·재무(-)로 차입금을 갚는 구조가 신용도 측면에서 가장 안정적입니다.", "tip": "영업(-)인데 재무(+)로 버티는 구간이 가장 취약합니다."}, {"domain": "현금흐름", "title": "내부금융 vs 외부금융 균형", "formula": "내부금융(영업CF) 우선 · 외부금융(차입/증자) 보완", "body": "영업활동현금흐름을 안정적으로 확보한 상태에서 성장투자를 위해 외부금융을 병행하는 것이 건전합니다.", "tip": "영업CF와 재무CF의 조화가 성장기 기업 분석 핵심입니다."}, {"domain": "시장·산업·신용", "title": "국민경제 순환 & 삼면등가", "formula": "생산국민소득 = 분배국민소득 = 지출국민소득", "body": "동일한 소득 흐름을 세 측면에서 측정하므로 총액이 일치합니다.", "tip": "가계(노동 제공·소비/저축) ↔ 기업(생산·판매) 순환 구조."}, {"domain": "시장·산업·신용", "title": "국민소득(GDP) 구성", "formula": "Y = C(소비) + I(투자) + G(정부지출) + (X - M)(순수출)", "body": "소득·실질자산↑ 시 소비↑, 금리·세금↑ 시 소비↓, 금리↑ 시 투자↓.", "tip": "해외소득↑ → 수출↑ / 국내소득↑ → 수입↑."}, {"domain": "시장·산업·신용", "title": "자산가격 상승과 국민소득", "formula": "주식↑ → 소비↑ (피구효과) | 부동산↑ → 부담↑·소비↓", "body": "자산 유형에 따라 국민소득 및 소비에 미치는 파급효과 방향이 다르게 나타납니다.", "tip": "부동산 가격 상승이 항상 소비를 늘린다는 오답 주의."}, {"domain": "시장·산업·신용", "title": "재정정책 & 구축효과", "formula": "확장 재정정책(정부지출↑·감세) → 민간투자 위축(구축효과)", "body": "고전학파는 구축효과 때문에 재정정책보다 통화정책을 지지합니다.", "tip": "확장 재정 시 금리 상승 압력이 민간투자를 밀어냅니다."}, {"domain": "시장·산업·신용", "title": "통화정책 & 유동성함정", "formula": "초저금리 → 화폐보유 선호 → 통화유통속도 저하", "body": "케인즈는 유동성함정 하에서 통화정책보다 재정정책이 유효하다고 주장합니다.", "tip": "긴축: 재할인율↑ · 지준율↑ · 국채 매도."}, {"domain": "시장·산업·신용", "title": "고용지표 & 실업률", "formula": "실업률 = 실업자 ÷ 경제활동인구 × 100 | 참가율 = 경제활동인구 ÷ 15세이상", "body": "노동가능인구(15세+) = 경제활동인구(취업자+실업자) + 비경제활동인구.", "tip": "취업자는 수입을 위해 1시간 이상 근무한 자입니다."}, {"domain": "시장·산업·신용", "title": "국제수지표 구성", "formula": "경상수지 = 상품 + 서비스 + 본원소득 + 이전소득", "body": "자본·금융계정은 자본수지, 투자계정(직접·증권·기타), 준비자산으로 나뉩니다.", "tip": "무상원조·기부금은 이전소득, 배당·임금은 본원소득."}, {"domain": "시장·산업·신용", "title": "통관통계 vs 상품수지", "formula": "인식 기준 차이 + 금액 평가 기준 차이", "body": "외환수급통계는 외국환은행을 통한 외환 수·지급 기준 집계입니다.", "tip": "두 통계 간 시차·평가 차이를 기억하세요."}, {"domain": "시장·산업·신용", "title": "경기순환 4국면", "formula": "회복기 → 확장기 → 후퇴기 → 수축기", "body": "후퇴기는 정점을 지나 둔화되나 추세 이상, 수축기는 추세 하회 후 최저점 도달 구간.", "tip": "확장기는 길고 완만, 수축기는 짧고 급격."}, {"domain": "시장·산업·신용", "title": "경기순응 vs 경기역행 지표", "formula": "순응: 물가·통화량·이윤·단기금리 | 역행: 실업·도산·어음부도율", "body": "내구재 생산 진폭이 비내구재보다 크며, 기업이윤은 일치성이 높고 진폭이 매우 큽니다.", "tip": "장기이자율은 단기보다 경기 순응성이 낮습니다."}, {"domain": "시장·산업·신용", "title": "우리나라 경기순환 특징", "formula": "성장순환 · 정책순환 · 설비투자/수출 주도 · 대외민감", "body": "수축기에도 플러스 성장세가 유지되는 성장순환적 성격이 강하며 국제수지-물가 대응이 약합니다.", "tip": "소비·지출은 상대적으로 경기변동에 안정적입니다."}, {"domain": "시장·산업·신용", "title": "통화의 4대 기능", "formula": "교환 매개 · 가치 저장 · 회계단위 · 이연지급 기준", "body": "이연지급의 기준은 외상거래·채권채무 정산 기능을 뜻합니다.", "tip": "재무제표 작성 단위가 되는 것은 회계단위 기능."}, {"domain": "시장·산업·신용", "title": "경기종합지수(CI)", "formula": "선행(재고순환·심리·코스피) / 동행(광공업·소매) / 후행(취업·재고)", "body": "경기 변동의 방향과 진폭·속도를 종합적으로 보여줍니다.", "tip": "생산자제품재고지수는 후행, 재고순환지표는 선행!"}, {"domain": "시장·산업·신용", "title": "DI · BSI · CSI 기준선", "formula": "DI > 50(확장) | BSI · CSI ≥ 100(긍정·확장)", "body": "DI는 진폭·속도는 재지 않고 변화 방향만 파악해 전환점 판단에 유용합니다.", "tip": "DI=50과 BSI=100 기준선을 헷갈리지 마세요."}, {"domain": "시장·산업·신용", "title": "경기국면별 금융기관 여건", "formula": "회복(안정·금리↓) → 확장(수요↑·금리↑) → 수축(수요↓·도산↑)", "body": "후퇴기에 기업도산이 증가하기 시작해 수축기에 본격 확대됩니다.", "tip": "자금수요는 확장기·후퇴기 지속 증가, 수축기 감소."}, {"domain": "시장·산업·신용", "title": "철강 · 석유화학 산업", "formula": "철강(성숙·고정비↑) / 석유화학(원재료·제품스프레드)", "body": "둘 다 자본집약적 장치산업으로 진입장벽이 높고 후방교섭력이 열위합니다.", "tip": "석유화학 영업이익 핵심은 제품스프레드입니다."}, {"domain": "시장·산업·신용", "title": "자동차 · 조선 산업", "formula": "자동차(환경규제·고정비↑) / 조선(선수금·부채비율↑·환율민감)", "body": "자동차는 후방(부품) 교섭력이 높고, 조선은 전방 교섭력이 열위하며 공급 비탄력성이 큽니다.", "tip": "조선업 높은 부채비율은 선수금(부채) 때문입니다."}, {"domain": "시장·산업·신용", "title": "반도체 · 식품가공 산업", "formula": "반도체(대규모투자·고진폭) / 식품(저변동·안정적)", "body": "반도체는 전·후방 교섭력 양호, 식품가공은 유통업 PL 확대가 주요 변수입니다.", "tip": "반도체는 영업이익률 진폭이 매우 큽니다."}, {"domain": "시장·산업·신용", "title": "통신서비스 · 건설 산업", "formula": "통신(규제·독과점·고안정성) / 건설(저진입장벽·고위험)", "body": "건설은 사후원가 투입에 따른 이익 변동과 운전자금 부담이 매우 큽니다.", "tip": "통신은 내수·마케팅비 영향, 경기민감도 낮음."}, {"domain": "시장·산업·신용", "title": "해상운송 · 소매유통 · 주류", "formula": "해상(용선료·유가) / 유통(낮은 운전자금) / 주류(높은 진입장벽)", "body": "해상운송은 2019년 개정 리스기준으로 용선료가 장부에 반영됩니다. 소매유통은 후방 교섭력이 우수.", "tip": "주류는 원가율은 낮으나 판관비·운전자금 부담이 큼."}, {"domain": "시장·산업·신용", "title": "경영진단 접근 & 조사법", "formula": "Top-Down(외부→내부) / Bottom-Up(내부→외부)", "body": "인터뷰법(질 우수·시간↑), 설문지법(신속·객관·오답 가능), 체크리스트법(신속·기업특성 반영 어려움).", "tip": "거시환경분석은 PEST(정치·경제·사회문화·기술)로 진행."}, {"domain": "시장·산업·신용", "title": "5 Forces 모형", "formula": "신규진입·대체재·구매자교섭력·공급자교섭력·경쟁강도", "body": "5가지 위협이 약할수록 산업의 매력도가 높아집니다.", "tip": "구매량↑·차별성↓ → 구매자 교섭력↑(매력↓)."}, {"domain": "시장·산업·신용", "title": "BCG · GE 매트릭스", "formula": "BCG: Star(고/고) · ?(고/저) · Cash Cow(저/고) · Dog(저/저)", "body": "GE 매트릭스는 산업매력도와 사업강도 축으로 승자·문제아·이윤창출자·패자를 구분합니다.", "tip": "Cash Cow의 현금으로 Star·Question Mark에 투자합니다."}, {"domain": "시장·산업·신용", "title": "9 Building Blocks & 7S", "formula": "7S 하드(전략·구조·시스템) / 소프트(가치관·기술·스타일·인재)", "body": "9 Building Blocks: 고객정의·가치제안·채널·수익모델·고객관계·핵심자원·핵심활동·파트너십·비용구조.", "tip": "생산관리 5S(정리·정돈·청소·청결·습관화), 3정(정위치·정량·정품)."}, {"domain": "시장·산업·신용", "title": "신용평가 5C & 등급 체계", "formula": "5C(Character·Capacity·Capital·Collateral·Conditions) | BBB-↑ 투자적격", "body": "AAA~BBB-는 투자적격, BB+~D는 투기등급(하이일드)입니다.", "tip": "Character=상환의지, Capacity=현금창출 상환능력."}, {"domain": "시장·산업·신용", "title": "근저당권 & LTV 추가대출 한도", "formula": "추가 한도 = (담보가치 × LTV) - 선순위 채권최고액", "body": "근저당 채권최고액은 통상 원금의 120~130%로 설정하며 계속적 거래의 불특정 채권을 담보합니다.", "tip": "실제 대출잔액이 아니라 선순위 '채권최고액'을 뺍니다."}];
+      var LEITNER_DAYS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+      var DAY_MS = 24 * 60 * 60 * 1000;
+      var STORAGE_KEY = 'credit_analyst_67_full_v3';
+      var storageAvailable = true;
+
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function defaultState() {
+        return {
+          version: 3,
+          totalSolved: 0,
+          totalCorrect: 0,
+          streak: 0,
+          lastStudyDate: '',
+          wrongNotes: {},
+          leitner: {},
+          customQuestions: [],
+          customConcepts: []
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          var p = JSON.parse(raw);
+          return {
+            version: 3,
+            totalSolved: typeof p.totalSolved === 'number' ? p.totalSolved : 0,
+            totalCorrect: typeof p.totalCorrect === 'number' ? p.totalCorrect : 0,
+            streak: typeof p.streak === 'number' ? p.streak : 0,
+            lastStudyDate: typeof p.lastStudyDate === 'string' ? p.lastStudyDate : '',
+            wrongNotes: (p.wrongNotes && typeof p.wrongNotes === 'object') ? p.wrongNotes : {},
+            leitner: (p.leitner && typeof p.leitner === 'object') ? p.leitner : {},
+            customQuestions: Array.isArray(p.customQuestions) ? p.customQuestions : [],
+            customConcepts: Array.isArray(p.customConcepts) ? p.customConcepts : []
+          };
+        } catch (err) {
+          storageAvailable = false;
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+        catch (err) { storageAvailable = false; updateStorageNotice(); }
+      }
+
+      var appState = loadState();
+      var uiState = {
+        activeTab: 'quiz',
+        selectedCount: 5,
+        selectedDomain: '전체',
+        conceptDomain: '전체',
+        conceptQuery: '',
+        conceptLimit: 15,
+        notesDomain: '전체',
+        notesLimit: 15
+      };
+      var quizSession = { active: false, questions: [], index: 0, answers: {}, modeLabel: '' };
+      var confirmCallback = null;
+      var toastTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+      function getAllQuestions() { return BASE_QUESTIONS.concat(appState.customQuestions || []); }
+      function getAllConcepts() { return BASE_CONCEPTS.concat(appState.customConcepts || []); }
+      function getAllDomains() {
+        var set = {}, list = [];
+        BASE_DOMAINS.forEach(function (d) { if (!set[d]) { set[d] = true; list.push(d); } });
+        getAllQuestions().forEach(function (q) { if (q.domain && !set[q.domain]) { set[q.domain] = true; list.push(q.domain); } });
+        getAllConcepts().forEach(function (c) { if (c.domain && !set[c.domain]) { set[c.domain] = true; list.push(c.domain); } });
+        return list;
+      }
+      function getQuestionById(id) {
+        var all = getAllQuestions();
+        for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+        return null;
+      }
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function showToast(msg) {
+        var el = $('toast'); el.textContent = msg; el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+      function openConfirm(title, desc, okText, onConfirm) {
+        $('confirmModalTitle').textContent = title;
+        $('confirmModalDesc').textContent = desc;
+        $('confirmOkBtn').textContent = okText || '확인';
+        confirmCallback = onConfirm;
+        $('confirmModal').classList.add('show');
+      }
+      function closeConfirm() { $('confirmModal').classList.remove('show'); confirmCallback = null; }
+      function updateStorageNotice() {
+        $('storageNotice').classList.toggle('show', !storageAvailable);
+        $('storageLabel').textContent = storageAvailable ? '기기 자동 저장' : '세션 임시 저장';
+      }
+      function touchStreak() {
+        var today = todayStr();
+        if (appState.lastStudyDate === today) return;
+        if (appState.lastStudyDate) {
+          var prev = new Date(appState.lastStudyDate + 'T00:00:00').getTime();
+          var curr = new Date(today + 'T00:00:00').getTime();
+          appState.streak = (Math.round((curr - prev) / DAY_MS) === 1) ? (appState.streak + 1) : 1;
+        } else appState.streak = 1;
+        appState.lastStudyDate = today;
+      }
+      function getWrongIds() {
+        return Object.keys(appState.wrongNotes).filter(function (id) {
+          return appState.wrongNotes[id] && appState.wrongNotes[id].count > 0 && getQuestionById(id);
+        });
+      }
+      function getDueQuestions() {
+        var now = Date.now(), due = [], unseen = [];
+        getAllQuestions().forEach(function (q) {
+          var rec = appState.leitner[q.id];
+          if (!rec) unseen.push(q);
+          else if ((rec.nextReviewAt || 0) <= now) due.push(q);
+        });
+        due.sort(function (a, b) {
+          var ra = appState.leitner[a.id], rb = appState.leitner[b.id];
+          return (ra.box - rb.box) || ((ra.nextReviewAt || 0) - (rb.nextReviewAt || 0));
+        });
+        return due.concat(shuffleArray(unseen));
+      }
+      function renderDomainSummary() {
+        var ul = $('domainSummaryList');
+        ul.innerHTML = '';
+        var allQ = getAllQuestions(), allC = getAllConcepts();
+        getAllDomains().forEach(function (d) {
+          var qc = allQ.filter(function (x) { return x.domain === d; }).length;
+          var cc = allC.filter(function (x) { return x.domain === d; }).length;
+          var li = document.createElement('li');
+          li.textContent = d + ': 개념 ' + cc + '장 / 퀴즈 ' + qc + '문항';
+          ul.appendChild(li);
+        });
+      }
+      function updateHeaderSubtitle() {
+        var qs = getAllQuestions().length, cs = getAllConcepts().length, ds = getAllDomains().length;
+        $('headerSubtitle').textContent = ds + '개 영역 ' + qs + '문항 · 공식·말문제 ' + cs + '장';
+        $('customPackCountLabel').textContent = '추가 ' + (appState.customQuestions || []).length + '문항 · ' + (appState.customConcepts || []).length + '카드';
+        renderDomainSummary();
+      }
+      function renderLeitnerGrid() {
+        var counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        getAllQuestions().forEach(function (q) {
+          var rec = appState.leitner[q.id];
+          if (rec && rec.box >= 1 && rec.box <= 5) counts[rec.box] += 1;
+        });
+        var grid = $('leitnerGrid'); grid.innerHTML = '';
+        for (var lv = 1; lv <= 5; lv++) {
+          (function (level) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'leitner-box' + (counts[level] > 0 && level === 1 ? ' active' : '');
+            btn.innerHTML = '<span class="leitner-box-lv">Box ' + level + '</span><span class="leitner-box-cnt">' + counts[level] + '</span><span class="leitner-box-days">' + LEITNER_DAYS[level] + '일 주기</span>';
+            btn.addEventListener('click', function () {
+              var pool = getAllQuestions().filter(function (q) { var r = appState.leitner[q.id]; return r && r.box === level; });
+              if (pool.length === 0) { showToast('Box ' + level + '에 아직 문제가 없습니다.'); return; }
+              startQuizWithPool(pool, 'Box ' + level + ' 복습');
+            });
+            grid.appendChild(btn);
+          })(lv);
+        }
+      }
+      function updateGlobalStats() {
+        updateHeaderSubtitle();
+        var wrongIds = getWrongIds();
+        $('heroDueBadge').textContent = 'Leitner 간격반복 · 오늘 복습 가능 ' + getDueQuestions().length + '문항';
+        $('statSolved').textContent = String(appState.totalSolved);
+        $('statWrongCount').textContent = String(wrongIds.length);
+        $('statStreak').textContent = (appState.streak || 0) + '일';
+        $('statAccuracy').textContent = appState.totalSolved > 0 ? Math.round((appState.totalCorrect / appState.totalSolved) * 100) + '%' : '-';
+        var badge = $('navWrongBadge');
+        if (wrongIds.length > 0) { badge.textContent = wrongIds.length > 99 ? '99+' : String(wrongIds.length); badge.classList.add('show'); }
+        else badge.classList.remove('show');
+        renderLeitnerGrid();
+      }
+      function switchTab(tabName) {
+        uiState.activeTab = tabName;
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+        $('tab-' + tabName).classList.add('active');
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var j = 0; j < navBtns.length; j++) {
+          var btn = navBtns[j], isAct = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('active', isAct);
+          if (isAct) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+        }
+        if (tabName === 'concepts') renderConcepts();
+        else if (tabName === 'notes') renderNotes();
+        else updateGlobalStats();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      function renderChipGroup(containerId, activeDomain, onSelect) {
+        var container = $(containerId); container.innerHTML = '';
+        ['전체'].concat(getAllDomains()).forEach(function (domain) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip' + (activeDomain === domain ? ' active' : '');
+          btn.textContent = domain;
+          btn.addEventListener('click', function () { onSelect(domain); });
+          container.appendChild(btn);
+        });
+      }
+      function renderQuizDomainChips() {
+        renderChipGroup('quizDomainChips', uiState.selectedDomain, function (domain) {
+          uiState.selectedDomain = domain; renderQuizDomainChips(); updateMatchedCountHint();
+        });
+      }
+      function updateMatchedCountHint() {
+        var all = getAllQuestions();
+        var pool = uiState.selectedDomain === '전체' ? all : all.filter(function (q) { return q.domain === uiState.selectedDomain; });
+        var eff = Math.min(uiState.selectedCount, pool.length);
+        var hint = '선택 가능: ' + pool.length + '문항';
+        if (uiState.selectedCount < 999 && uiState.selectedCount > pool.length) hint += ' (최대 ' + eff + ')';
+        $('matchedCountHint').textContent = hint;
+      }
+      function showQuizView(viewName) {
+        $('quizSetupView').classList.toggle('hidden', viewName !== 'setup');
+        $('quizActiveView').classList.toggle('hidden', viewName !== 'active');
+        $('quizResultView').classList.toggle('hidden', viewName !== 'result');
+      }
+      function startQuizWithPool(pool, modeLabel) {
+        if (!pool || pool.length === 0) { showToast('출제할 문제가 없습니다.'); return; }
+        quizSession.active = true; quizSession.questions = shuffleArray(pool);
+        quizSession.index = 0; quizSession.answers = {}; quizSession.modeLabel = modeLabel || '미니 퀴즈';
+        switchTab('quiz'); showQuizView('active'); renderCurrentQuestion();
+      }
+      function startLeitnerReview() {
+        var pool = getDueQuestions().slice(0, 10);
+        if (pool.length === 0) pool = shuffleArray(getAllQuestions()).slice(0, 10);
+        startQuizWithPool(pool, '오늘의 Leitner 복습');
+      }
+      function startToday5() {
+        var pool = getDueQuestions().slice(0, 5);
+        if (pool.length < 5) pool = shuffleArray(getAllQuestions()).slice(0, 5);
+        startQuizWithPool(pool, '빠른 5문제');
+      }
+      function startCustomQuiz() {
+        var all = getAllQuestions();
+        var pool = uiState.selectedDomain === '전체' ? all : all.filter(function (q) { return q.domain === uiState.selectedDomain; });
+        var limit = Math.min(uiState.selectedCount, pool.length);
+        startQuizWithPool(shuffleArray(pool).slice(0, limit), uiState.selectedDomain + ' ' + limit + '문제');
+      }
+      function renderCurrentQuestion() {
+        var total = quizSession.questions.length, idx = quizSession.index, q = quizSession.questions[idx];
+        var answered = quizSession.answers[q.id];
+        $('quizProgressFill').style.width = Math.round(((idx + (answered ? 1 : 0)) / total) * 100) + '%';
+        $('quizProgressText').textContent = (idx + 1) + ' / ' + total;
+        var rec = appState.leitner[q.id], boxLabel = rec ? 'Box ' + rec.box : '신규';
+        var prevWrong = appState.wrongNotes[q.id] ? appState.wrongNotes[q.id].count : 0;
+        var badges = '<span class="tag tag-domain">' + escapeHtml(q.domain) + '</span>' +
+          '<span class="tag ' + (q.type === '계산' ? 'tag-calc' : 'tag-concept') + '">' + escapeHtml(q.type || '개념') + '</span>' +
+          '<span class="tag tag-box">' + boxLabel + '</span>';
+        if (q.source) badges += '<span class="tag tag-src">' + escapeHtml(q.source) + '</span>';
+        if (prevWrong > 0) badges += '<span class="tag tag-wrong">오답 ' + prevWrong + '회</span>';
+        $('quizBadges').innerHTML = badges;
+        $('quizQuestionStem').textContent = q.question;
+        var choicesEl = $('quizChoicesList'); choicesEl.innerHTML = '';
+        q.choices.forEach(function (choiceText, choiceIdx) {
+          var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'choice-btn';
+          btn.innerHTML = '<span class="choice-num">' + (choiceIdx + 1) + '</span><span>' + escapeHtml(choiceText) + '</span>';
+          if (answered) {
+            btn.disabled = true;
+            if (choiceIdx === q.answer) btn.classList.add('correct');
+            else if (choiceIdx === answered.chosen && !answered.correct) btn.classList.add('wrong');
+            else btn.classList.add('dimmed');
+          } else btn.addEventListener('click', function () { handleChoiceSelect(q, choiceIdx); });
+          choicesEl.appendChild(btn);
+        });
+        var fb = $('quizFeedbackBox'), nw = $('quizNextWrap');
+        if (answered) {
+          fb.classList.remove('hidden', 'is-correct', 'is-wrong');
+          fb.classList.add(answered.correct ? 'is-correct' : 'is-wrong');
+          $('quizFeedbackTitle').textContent = answered.correct ? '정답입니다!' : '오답입니다 · 정답: ' + (q.answer + 1) + '번';
+          $('quizFeedbackLeitner').textContent = answered.leitnerNote || '';
+          $('quizFeedbackText').textContent = q.explanation || '';
+          $('quizFeedbackFormula').textContent = q.formula || '-';
+          nw.classList.remove('hidden');
+          $('btnNextQuestion').textContent = (idx + 1 >= total) ? '결과 보기' : '다음 문제';
+        } else { fb.classList.add('hidden'); nw.classList.add('hidden'); }
+      }
+      function handleChoiceSelect(q, chosenIdx) {
+        if (quizSession.answers[q.id]) return;
+        var isCorrect = (chosenIdx === q.answer), now = Date.now(), prevRec = appState.leitner[q.id];
+        var nextBox = isCorrect ? (prevRec ? Math.min(5, prevRec.box + 1) : 2) : 1;
+        appState.leitner[q.id] = { box: nextBox, nextReviewAt: now + (LEITNER_DAYS[nextBox] * DAY_MS), lastReviewedAt: now };
+        appState.totalSolved += 1; touchStreak();
+        if (isCorrect) appState.totalCorrect += 1;
+        else {
+          var pw = appState.wrongNotes[q.id];
+          appState.wrongNotes[q.id] = { count: pw ? pw.count + 1 : 1, lastWrongAt: now };
+        }
+        quizSession.answers[q.id] = {
+          chosen: chosenIdx, correct: isCorrect,
+          leitnerNote: isCorrect ? 'Leitner Box ' + nextBox + ' 이동 (' + LEITNER_DAYS[nextBox] + '일 뒤 복습)' : 'Leitner Box 1로 복귀 (오답 노트 등록)'
+        };
+        saveState(); updateGlobalStats(); renderCurrentQuestion();
+      }
+      function renderQuizResult() {
+        quizSession.active = false; showQuizView('result');
+        var total = quizSession.questions.length, correctCount = 0, wrongQuestions = [], byDomain = {};
+        quizSession.questions.forEach(function (q) {
+          var rec = quizSession.answers[q.id];
+          if (!byDomain[q.domain]) byDomain[q.domain] = { total: 0, correct: 0 };
+          byDomain[q.domain].total += 1;
+          if (rec && rec.correct) { correctCount += 1; byDomain[q.domain].correct += 1; }
+          else wrongQuestions.push(q);
+        });
+        var pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+        $('resultPct').textContent = pct + '%'; $('resultFrac').textContent = correctCount + ' / ' + total;
+        var circ = 2 * Math.PI * 50, ring = $('scoreRingFg');
+        ring.style.strokeDasharray = circ.toFixed(2);
+        ring.style.stroke = pct >= 80 ? '#15803D' : (pct >= 60 ? '#1D4ED8' : '#B91C1C');
+        requestAnimationFrame(function () { ring.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2); });
+        $('resultMsg').textContent = pct === 100 ? '완벽합니다!' : (pct >= 80 ? '합격권 안정 페이스!' : (pct >= 60 ? '좋은 흐름이에요!' : '공식 점검 타이밍!'));
+        $('resultSub').textContent = wrongQuestions.length > 0 ? '틀린 ' + wrongQuestions.length + '문제는 Box 1과 오답 노트에 저장되었습니다.' : '모든 문항이 다음 Leitner 상자로 승급되었습니다.';
+        var barsEl = $('resultDomainBars'); barsEl.innerHTML = '';
+        getAllDomains().forEach(function (domain) {
+          if (!byDomain[domain]) return;
+          var info = byDomain[domain], dPct = Math.round((info.correct / info.total) * 100);
+          var item = document.createElement('div'); item.className = 'domain-bar-item';
+          item.innerHTML = '<div class="domain-bar-head"><span>' + escapeHtml(domain) + '</span><span>' + info.correct + ' / ' + info.total + ' (' + dPct + '%)</span></div>' +
+            '<div class="domain-bar-track"><div class="domain-bar-fill" style="width:' + dPct + '%; background:' + (dPct >= 60 ? '#1D4ED8' : '#B91C1C') + ';"></div></div>';
+          barsEl.appendChild(item);
+        });
+        var retryBtn = $('btnRetryWrongSession');
+        if (wrongQuestions.length > 0) {
+          retryBtn.classList.remove('hidden');
+          retryBtn.textContent = '틀린 문제만 다시 풀기 (' + wrongQuestions.length + '문항)';
+          retryBtn.onclick = function () { startQuizWithPool(wrongQuestions, '틀린 문제 복습'); };
+        } else retryBtn.classList.add('hidden');
+      }
+
+      // Concepts Tab with pagination
+      function renderConcepts() {
+        renderChipGroup('conceptDomainChips', uiState.conceptDomain, function (domain) {
+          uiState.conceptDomain = domain; uiState.conceptLimit = 15; renderConcepts();
+        });
+        var q = uiState.conceptQuery.trim().toLowerCase();
+        var filtered = getAllConcepts().filter(function (item) {
+          if (uiState.conceptDomain !== '전체' && item.domain !== uiState.conceptDomain) return false;
+          if (!q) return true;
+          return (item.domain + ' ' + item.title + ' ' + item.formula + ' ' + item.body + ' ' + (item.tip || '')).toLowerCase().indexOf(q) !== -1;
+        });
+        var shown = filtered.slice(0, uiState.conceptLimit);
+        $('conceptMatchCount').textContent = '총 ' + filtered.length + '장';
+        $('conceptShownCount').textContent = shown.length + '장 표시 중';
+        var container = $('conceptsListContainer'); container.innerHTML = '';
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><h3 class="empty-title">일치하는 개념이 없습니다</h3><p class="empty-desc">다른 키워드로 검색하거나 필터를 전체로 바꿔보세요.</p></div>';
+          $('conceptLoadMoreWrap').classList.add('hidden');
+          return;
+        }
+        shown.forEach(function (card) {
+          var el = document.createElement('article'); el.className = 'concept-card';
+          var formulaHtml = escapeHtml(card.formula || '').replace(/\n/g, '<br>');
+          var tipHtml = card.tip ? '<p class="concept-tip">💡 ' + escapeHtml(card.tip) + '</p>' : '';
+          el.innerHTML = '<div class="concept-top"><h4 class="concept-name">' + escapeHtml(card.title) + '</h4><span class="tag tag-domain">' + escapeHtml(card.domain) + '</span></div>' +
+            '<div class="formula-box">' + formulaHtml + '</div>' +
+            '<p class="concept-body">' + escapeHtml(card.body || '') + '</p>' + tipHtml;
+          container.appendChild(el);
+        });
+        var moreWrap = $('conceptLoadMoreWrap');
+        if (filtered.length > shown.length) {
+          moreWrap.classList.remove('hidden');
+          var rem = filtered.length - shown.length;
+          $('btnLoadMoreConcepts').textContent = '더 보기 (+' + Math.min(20, rem) + '장 · 남은 ' + rem + '장)';
+        } else moreWrap.classList.add('hidden');
+      }
+
+      // Wrong Notes Tab with pagination
+      function renderNotes() {
+        var allWrongIds = getWrongIds(), toolbar = $('notesToolbarWrap'), container = $('notesListContainer');
+        if (allWrongIds.length === 0) {
+          toolbar.classList.add('hidden'); $('notesLoadMoreWrap').classList.add('hidden');
+          container.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div><h3 class="empty-title">아직 오답 노트가 비어 있습니다</h3><p class="empty-desc">퀴즈에서 틀린 문제는 이곳에 자동 등록되며 Box 1에서 집중 복습됩니다.</p><button type="button" class="btn btn-primary" id="btnEmptyStartQuiz">오늘의 복습 시작</button></div>';
+          var sb = $('btnEmptyStartQuiz'); if (sb) sb.addEventListener('click', startLeitnerReview);
+          return;
+        }
+        toolbar.classList.remove('hidden');
+        renderChipGroup('notesDomainChips', uiState.notesDomain, function (domain) {
+          uiState.notesDomain = domain; uiState.notesLimit = 15; renderNotes();
+        });
+        var items = allWrongIds
+          .map(function (id) { return { q: getQuestionById(id), meta: appState.wrongNotes[id], l: appState.leitner[id] }; })
+          .filter(function (e) { return e.q && (uiState.notesDomain === '전체' || e.q.domain === uiState.notesDomain); })
+          .sort(function (a, b) { return (b.meta.count - a.meta.count) || ((b.meta.lastWrongAt || 0) - (a.meta.lastWrongAt || 0)); });
+        var shown = items.slice(0, uiState.notesLimit);
+        $('btnQuizAllWrong').textContent = '오답만 다시 풀기 (' + items.length + ')';
+        $('btnQuizAllWrong').disabled = items.length === 0;
+        $('notesMatchCount').textContent = '총 ' + items.length + '문항';
+        $('notesShownCount').textContent = shown.length + '문항 표시 중';
+        container.innerHTML = '';
+        if (items.length === 0) {
+          container.innerHTML = '<div class="empty-state"><div class="empty-icon">✨</div><h3 class="empty-title">선택한 영역에 오답이 없습니다</h3></div>';
+          $('notesLoadMoreWrap').classList.add('hidden');
+          return;
+        }
+        shown.forEach(function (entry) {
+          var q = entry.q, meta = entry.meta, boxLabel = entry.l ? 'Box ' + entry.l.box : 'Box 1';
+          var card = document.createElement('article'); card.className = 'note-card';
+          card.innerHTML =
+            '<div class="note-head"><div class="badge-row" style="margin-bottom:0;"><span class="tag tag-domain">' + escapeHtml(q.domain) + '</span><span class="tag tag-box">' + boxLabel + '</span></div><span class="tag tag-wrong">오답 ' + meta.count + '회</span></div>' +
+            '<p class="note-q">' + escapeHtml(q.question) + '</p>' +
+            '<div class="note-ans">정답: ' + (q.answer + 1) + '번 · ' + escapeHtml(q.choices[q.answer]) + '</div>' +
+            '<p class="note-exp">' + escapeHtml(q.explanation) + '</p>' +
+            '<div class="formula-box"><span class="formula-label">핵심 공식 · 기준</span>' + escapeHtml(q.formula || '-') + '</div>' +
+            '<div class="note-actions"><button type="button" class="btn btn-secondary btn-sm btn-remove-note" data-id="' + escapeHtml(q.id) + '">마스터(삭제)</button></div>';
+          container.appendChild(card);
+        });
+        var rBtns = container.querySelectorAll('.btn-remove-note');
+        for (var i = 0; i < rBtns.length; i++) {
+          rBtns[i].addEventListener('click', function () {
+            delete appState.wrongNotes[this.getAttribute('data-id')];
+            saveState(); updateGlobalStats(); renderNotes(); showToast('오답 노트에서 삭제했습니다.');
+          });
+        }
+        var moreWrap = $('notesLoadMoreWrap');
+        if (items.length > shown.length) {
+          moreWrap.classList.remove('hidden');
+          $('btnLoadMoreNotes').textContent = '더 보기 (+' + Math.min(15, items.length - shown.length) + '문항)';
+        } else moreWrap.classList.add('hidden');
+      }
+
+      // Data Tab Export/Import
+      function buildExportPayload() { return { type: 'credit_analyst_67_backup_v3', exportedAt: new Date().toISOString(), state: appState }; }
+      function execCopy(text) {
+        try { var ta = $('jsonTextarea'); ta.value = text; ta.select(); return document.execCommand('copy'); }
+        catch (e) { return false; }
+      }
+      function copyTextFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return execCopy(text); });
+        }
+        return Promise.resolve(execCopy(text));
+      }
+      function applyImportedJson(rawText) {
+        var parsed;
+        try { parsed = JSON.parse(rawText); } catch (err) { showToast('JSON 형식이 올바르지 않습니다.'); return; }
+        if (parsed && parsed.state && typeof parsed.state === 'object') {
+          var s = parsed.state;
+          appState.totalSolved = typeof s.totalSolved === 'number' ? s.totalSolved : appState.totalSolved;
+          appState.totalCorrect = typeof s.totalCorrect === 'number' ? s.totalCorrect : appState.totalCorrect;
+          appState.streak = typeof s.streak === 'number' ? s.streak : appState.streak;
+          appState.lastStudyDate = typeof s.lastStudyDate === 'string' ? s.lastStudyDate : appState.lastStudyDate;
+          appState.wrongNotes = (s.wrongNotes && typeof s.wrongNotes === 'object') ? s.wrongNotes : appState.wrongNotes;
+          appState.leitner = (s.leitner && typeof s.leitner === 'object') ? s.leitner : appState.leitner;
+          if (Array.isArray(s.customQuestions)) appState.customQuestions = s.customQuestions;
+          if (Array.isArray(s.customConcepts)) appState.customConcepts = s.customConcepts;
+          saveState(); renderQuizDomainChips(); updateMatchedCountHint(); updateGlobalStats(); showToast('학습 기록 백업을 복원했습니다.');
+          return;
+        }
+        if (parsed && (Array.isArray(parsed.questions) || Array.isArray(parsed.concepts))) {
+          var addedQ = 0, addedC = 0, existingIds = {};
+          getAllQuestions().forEach(function (q) { existingIds[q.id] = true; });
+          if (Array.isArray(parsed.questions)) {
+            parsed.questions.forEach(function (q) {
+              if (!q || !q.id || !q.question || !Array.isArray(q.choices) || q.choices.length < 2 || typeof q.answer !== 'number') return;
+              if (existingIds[q.id]) return;
+              appState.customQuestions.push({
+                id: String(q.id), domain: String(q.domain || '기타'), type: String(q.type || '개념'),
+                source: String(q.source || '추가팩'), question: String(q.question), choices: q.choices.map(String),
+                answer: q.answer, explanation: String(q.explanation || ''), formula: String(q.formula || '')
+              });
+              existingIds[q.id] = true; addedQ += 1;
+            });
+          }
+          if (Array.isArray(parsed.concepts)) {
+            parsed.concepts.forEach(function (c) {
+              if (!c || !c.title) return;
+              appState.customConcepts.push({
+                domain: String(c.domain || '기타'), title: String(c.title),
+                formula: String(c.formula || ''), body: String(c.body || ''), tip: String(c.tip || '')
+              });
+              addedC += 1;
+            });
+          }
+          saveState(); renderQuizDomainChips(); updateMatchedCountHint(); updateGlobalStats();
+          showToast('문제 ' + addedQ + '개, 개념카드 ' + addedC + '장을 추가했습니다.');
+          return;
+        }
+        showToast('지원되는 백업 또는 문제팩 JSON 형식이 아닙니다.');
+      }
+
+      function initEvents() {
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < navBtns.length; i++) navBtns[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+        var segBtns = document.querySelectorAll('.seg-btn');
+        for (var j = 0; j < segBtns.length; j++) {
+          segBtns[j].addEventListener('click', function () {
+            for (var k = 0; k < segBtns.length; k++) segBtns[k].classList.remove('active');
+            this.classList.add('active'); uiState.selectedCount = parseInt(this.getAttribute('data-count'), 10); updateMatchedCountHint();
+          });
+        }
+        $('btnStartLeitner').addEventListener('click', startLeitnerReview);
+        $('btnStartToday5').addEventListener('click', startToday5);
+        $('btnStartCustom').addEventListener('click', startCustomQuiz);
+        $('btnExitQuiz').addEventListener('click', function () {
+          openConfirm('퀴즈를 종료할까요?', '지금까지 푼 기록과 Leitner 상자는 저장됩니다.', '나가기', function () {
+            quizSession.active = false; showQuizView('setup'); updateGlobalStats();
+          });
+        });
+        $('btnNextQuestion').addEventListener('click', function () {
+          if (quizSession.index + 1 >= quizSession.questions.length) renderQuizResult();
+          else { quizSession.index += 1; renderCurrentQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        });
+        $('btnBackToSetup').addEventListener('click', function () { showQuizView('setup'); updateGlobalStats(); });
+        $('btnGoWrongTab').addEventListener('click', function () { switchTab('notes'); });
+        var si = $('conceptSearchInput'), sc = $('conceptSearchClear');
+        si.addEventListener('input', function () { uiState.conceptQuery = si.value; uiState.conceptLimit = 15; sc.classList.toggle('show', si.value.length > 0); renderConcepts(); });
+        sc.addEventListener('click', function () { si.value = ''; uiState.conceptQuery = ''; uiState.conceptLimit = 15; sc.classList.remove('show'); renderConcepts(); si.focus(); });
+        $('btnLoadMoreConcepts').addEventListener('click', function () { uiState.conceptLimit += 20; renderConcepts(); });
+        $('btnLoadMoreNotes').addEventListener('click', function () { uiState.notesLimit += 15; renderNotes(); });
+        $('btnQuizAllWrong').addEventListener('click', function () {
+          var pool = getWrongIds().map(getQuestionById).filter(function (q) { return q && (uiState.notesDomain === '전체' || q.domain === uiState.notesDomain); });
+          startQuizWithPool(pool, '오답 노트 복습');
+        });
+        $('btnResetAllWrong').addEventListener('click', function () {
+          openConfirm('오답 노트를 초기화할까요?', '저장된 모든 오답 문항과 횟수가 삭제됩니다.', '초기화', function () {
+            appState.wrongNotes = {}; saveState(); updateGlobalStats(); renderNotes(); showToast('오답 노트를 초기화했습니다.');
+          });
+        });
+        $('btnExportJsonFile').addEventListener('click', function () {
+          var jsonStr = JSON.stringify(buildExportPayload(), null, 2); $('jsonTextarea').value = jsonStr;
+          try {
+            var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            var url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = 'credit_analyst_67_full_backup_' + todayStr() + '.json';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+            showToast('백업 JSON 파일을 생성했습니다.');
+          } catch (e) { showToast('다운로드가 제한되었습니다. JSON 복사를 이용하세요.'); }
+        });
+        $('btnCopyJson').addEventListener('click', function () {
+          var jsonStr = JSON.stringify(buildExportPayload(), null, 2); $('jsonTextarea').value = jsonStr;
+          copyTextFallback(jsonStr).then(function (ok) { showToast(ok ? '클립보드에 복사했습니다.' : '텍스트 창에서 직접 복사해 주세요.'); });
+        });
+        $('btnTriggerImportFile').addEventListener('click', function () { $('importFileInput').value = ''; $('importFileInput').click(); });
+        $('importFileInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0]; if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) { $('jsonTextarea').value = String(ev.target.result || ''); applyImportedJson(String(ev.target.result || '')); };
+          reader.readAsText(file, 'utf-8');
+        });
+        $('btnImportFromText').addEventListener('click', function () {
+          var text = $('jsonTextarea').value.trim(); if (!text) { showToast('JSON 내용을 입력해 주세요.'); return; }
+          applyImportedJson(text);
+        });
+        $('btnResetEverything').addEventListener('click', function () {
+          openConfirm('전체 데이터를 초기화할까요?', '누적 풀이, Leitner 상자, 오답 노트 및 추가 팩이 삭제됩니다.', '전체 초기화', function () {
+            appState = defaultState(); saveState(); renderQuizDomainChips(); updateMatchedCountHint(); updateGlobalStats(); showToast('모든 데이터를 초기화했습니다.');
+          });
+        });
+        $('confirmCancelBtn').addEventListener('click', closeConfirm);
+        $('confirmOkBtn').addEventListener('click', function () { var cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });
+        $('confirmModal').addEventListener('click', function (e) { if (e.target === this) closeConfirm(); });
+      }
+
+      function init() {
+        updateStorageNotice(); renderQuizDomainChips(); updateMatchedCountHint(); updateGlobalStats(); initEvents();
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
