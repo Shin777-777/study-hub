@@ -177,6 +177,9 @@
     .load-more-wrap { margin-top: 8px; margin-bottom: 4px; }
     .notes-toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
     .notes-toolbar .btn { flex: 1; }
+    .notes-export-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 9px 11px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+    .notes-export-label { font-size: 12.2px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+    .notes-export-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
     .note-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .note-q { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; line-height: 1.48; word-break: keep-all; }
@@ -359,6 +362,13 @@
           <div class="notes-toolbar">
             <button type="button" class="btn btn-primary btn-sm" id="btnQuizAllWrong">오답만 다시 풀기</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btnResetAllWrong">전체 초기화</button>
+          </div>
+          <div class="notes-export-bar" aria-label="wrong_notes.md 내보내기">
+            <span class="notes-export-label">wrong_notes.md 내보내기</span>
+            <div class="notes-export-btns">
+              <button type="button" class="btn btn-soft btn-sm" id="btnCopyWrongMd">복사</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnExportWrongMd">다운로드</button>
+            </div>
           </div>
           <div class="chip-row-scroll" id="notesDomainChips" role="group" aria-label="오답 영역 필터"></div>
           <div class="meta-bar">
@@ -889,6 +899,74 @@
         } else moreWrap.classList.add('hidden');
       }
 
+      // Wrong Notes Markdown Export (job_prep_auto / 03_신용분석사_오답퀴즈 parser format)
+      function toSingleLine(str) {
+        return String(str == null ? '' : str)
+          .replace(/\r?\n+/g, ' ')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+      function formatBoldTerm(text) {
+        var clean = toSingleLine(text);
+        if (!clean) return '';
+        return clean.indexOf('**') !== -1 ? clean : '**' + clean + '**';
+      }
+      function buildWrongNotesMarkdown() {
+        var items = getWrongIds()
+          .map(function (id) { return { q: getQuestionById(id), meta: appState.wrongNotes[id] }; })
+          .filter(function (e) { return Boolean(e.q); })
+          .sort(function (a, b) { return (b.meta.count - a.meta.count) || ((b.meta.lastWrongAt || 0) - (a.meta.lastWrongAt || 0)); });
+        if (items.length === 0) return '';
+        var blocks = items.map(function (entry) {
+          var q = entry.q, meta = entry.meta || {};
+          var title = toSingleLine(q.question) || toSingleLine(q.id);
+          var tag = toSingleLine(q.domain || '기타') + (q.type ? ', ' + toSingleLine(q.type) : '');
+          var ansText = (Array.isArray(q.choices) && typeof q.answer === 'number' && q.choices[q.answer] != null)
+            ? toSingleLine(q.choices[q.answer])
+            : '';
+          var expText = toSingleLine(q.explanation || '');
+          var conceptParts = [];
+          if (ansText) conceptParts.push('정답: ' + formatBoldTerm(ansText));
+          if (expText) conceptParts.push(expText);
+          var concept = toSingleLine(conceptParts.join(' — ')) || title;
+          var lines = [
+            '## ' + title,
+            '- 태그: ' + tag,
+            '- 개념: ' + concept
+          ];
+          var memo = toSingleLine(meta.memo || q.memo || '');
+          if (memo) lines.push('- 메모: ' + memo);
+          var source = toSingleLine(q.source || '');
+          if (source) lines.push('- 출처: ' + source);
+          var formula = toSingleLine(q.formula || '');
+          if (formula) lines.push('- 공식: ' + formula);
+          if (typeof meta.count === 'number' && meta.count > 0) lines.push('- 횟수: ' + meta.count);
+          return lines.join('\n');
+        });
+        return blocks.join('\n\n') + '\n';
+      }
+      function execCopyOffscreen(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+      function copyMarkdownText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return execCopyOffscreen(text); });
+        }
+        return Promise.resolve(execCopyOffscreen(text));
+      }
+
       // Data Tab Export/Import
       function buildExportPayload() { return { type: 'credit_analyst_67_backup_v3', exportedAt: new Date().toISOString(), state: appState }; }
       function execCopy(text) {
@@ -981,6 +1059,27 @@
         $('btnQuizAllWrong').addEventListener('click', function () {
           var pool = getWrongIds().map(getQuestionById).filter(function (q) { return q && (uiState.notesDomain === '전체' || q.domain === uiState.notesDomain); });
           startQuizWithPool(pool, '오답 노트 복습');
+        });
+        $('btnCopyWrongMd').addEventListener('click', function () {
+          var count = getWrongIds().length;
+          var md = buildWrongNotesMarkdown();
+          if (!md) { showToast('내보낼 오답이 없습니다.'); return; }
+          copyMarkdownText(md).then(function (ok) {
+            showToast(ok ? 'wrong_notes.md 복사 완료 (' + count + '문항)' : '복사에 실패했습니다. 다운로드를 이용해 주세요.');
+          });
+        });
+        $('btnExportWrongMd').addEventListener('click', function () {
+          var count = getWrongIds().length;
+          var md = buildWrongNotesMarkdown();
+          if (!md) { showToast('내보낼 오답이 없습니다.'); return; }
+          try {
+            var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+            var url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = 'wrong_notes.md';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+            showToast('wrong_notes.md 저장 완료 (' + count + '문항)');
+          } catch (e) { showToast('다운로드가 제한되었습니다. 복사를 이용해 주세요.'); }
         });
         $('btnResetAllWrong').addEventListener('click', function () {
           openConfirm('오답 노트를 초기화할까요?', '저장된 모든 오답 문항과 횟수가 삭제됩니다.', '초기화', function () {
