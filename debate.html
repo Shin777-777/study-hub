@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#1B4989" />
-  <title>금융권 토론면접 브리핑</title>
+  <meta name="theme-color" content="#163E76" />
+  <title>금융권 토론면접 브리핑 (심층 풀버전)</title>
   <style>
     :root {
       color-scheme: light;
@@ -17,8 +17,8 @@
       --text: #0F172A;
       --text-secondary: #334155;
       --text-muted: #64748B;
-      --primary: #1B4989;
-      --primary-hover: #153B70;
+      --primary: #163E76;
+      --primary-hover: #102F5B;
       --primary-soft: #EBF2FC;
       --accent: #2563EB;
       --pro: #0B7A5C;
@@ -27,15 +27,11 @@
       --con: #B43227;
       --con-bg: #FDF0EE;
       --con-border: #F5C7C2;
-      --cat-macro-text: #1B4989;
-      --cat-macro-bg: #EBF2FC;
-      --cat-risk-text: #9A4A0A;
-      --cat-risk-bg: #FEF3E6;
-      --cat-policy-text: #4B359E;
-      --cat-policy-bg: #F1EDFC;
+      --reb: #5B3FA0;
+      --reb-bg: #F3EEFC;
+      --reb-border: #D9CCF6;
       --warn: #D97706;
       --danger: #DC2626;
-      --success: #0B7A5C;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
       --radius-lg: 18px;
@@ -44,10 +40,7 @@
       --nav-h: 64px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -75,13 +68,13 @@
       touch-action: manipulation;
     }
 
-    button:focus-visible, textarea:focus-visible, select:focus-visible {
+    button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     .app-shell {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       min-height: 100vh;
       min-height: 100dvh;
@@ -95,11 +88,11 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      padding: 10px 15px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
     }
 
     .top-bar-inner {
@@ -110,28 +103,20 @@
       min-height: 44px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
+    .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
       margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
     .back-btn {
       display: inline-flex;
@@ -148,13 +133,9 @@
       flex-shrink: 0;
     }
 
-    .back-btn:active {
-      background: var(--border);
-    }
-
     .header-pill {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--primary);
       background: var(--primary-soft);
       padding: 6px 11px;
@@ -163,11 +144,7 @@
       flex-shrink: 0;
     }
 
-    /* Main Content */
-    .view-container {
-      padding: 14px 16px 8px;
-      animation: fadeIn 0.18s ease-out;
-    }
+    .view-container { padding: 13px 15px 8px; animation: fadeIn 0.16s ease-out; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -176,175 +153,122 @@
 
     /* Progress Banner */
     .progress-card {
-      background: linear-gradient(135deg, #1B4989 0%, #245BA8 100%);
+      background: linear-gradient(135deg, #163E76 0%, #2358A3 100%);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 15px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-md);
     }
 
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 8px; }
+    .progress-label { font-size: 13px; font-weight: 700; opacity: 0.94; }
+    .progress-stat { font-size: 14px; font-weight: 800; }
+    .progress-track { height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #FFFFFF; border-radius: 999px; transition: width 0.25s ease; }
+    .progress-meta { margin-top: 9px; font-size: 11.5px; opacity: 0.9; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-    .progress-label {
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0.92;
-    }
-
-    .progress-stat {
+    /* Search */
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 42px 0 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       font-size: 14px;
+      color: var(--text);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 38px;
+      min-height: 38px;
+      color: var(--text-muted);
       font-weight: 800;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: #FFFFFF;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-meta {
-      margin-top: 9px;
-      font-size: 12px;
-      opacity: 0.88;
+      font-size: 15px;
       display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Filter Chips */
+    .filter-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin: 2px 0 5px 2px; }
     .chips-scroll {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 2px 0 10px;
-      margin-bottom: 6px;
+      padding: 2px 0 8px;
       scrollbar-width: none;
     }
-
-    .chips-scroll::-webkit-scrollbar {
-      display: none;
-    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
 
     .chip {
-      min-height: 44px;
-      padding: 0 14px;
+      min-height: 40px;
+      padding: 0 13px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      gap: 4px;
     }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .chip.agency-chip.active { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
 
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
+    .list-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 4px 2px 9px;
     }
+    .reset-filter-btn { min-height: 32px; font-size: 12px; font-weight: 700; color: var(--primary); padding: 0 6px; }
 
     /* Topic Card */
-    .topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .topic-list { display: flex; flex-direction: column; gap: 11px; }
     .topic-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 15px 15px 12px;
+      padding: 14px 14px 10px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
+    .topic-card.is-done { border-color: var(--pro-border); background: #FCFEFD; }
+    .topic-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; }
+    .badge-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px; letter-spacing: -0.01em; }
+    .badge.agency { color: #0F766E; background: #E6F7F5; }
+    .badge.cat { color: #163E76; background: #EBF2FC; }
+    .badge.cat-risk { color: #9A4A0A; background: #FEF3E6; }
+    .badge.cat-cap { color: #1D4ED8; background: #EFF6FF; }
+    .badge.cat-dig { color: #5B3FA0; background: #F3EEFC; }
+    .badge.cat-pol { color: #166534; background: #ECFDF5; }
+    .badge-new { font-size: 11px; font-weight: 800; color: #B43227; background: #FDF0EE; padding: 3px 7px; border-radius: 7px; }
+    .badge-date { font-size: 11px; color: var(--text-muted); font-weight: 600; }
 
-    .topic-card.is-done {
-      border-color: #BFE8DA;
-      background: #FCFEFD;
-    }
-
-    .topic-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 7px;
-      letter-spacing: -0.01em;
-    }
-
-    .badge.macro { color: var(--cat-macro-text); background: var(--cat-macro-bg); }
-    .badge.risk { color: var(--cat-risk-text); background: var(--cat-risk-bg); }
-    .badge.policy { color: var(--cat-policy-text); background: var(--cat-policy-bg); }
-
-    .badge-new {
-      font-size: 11px;
-      font-weight: 800;
-      color: #B43227;
-      background: #FDF0EE;
-      padding: 4px 7px;
-      border-radius: 7px;
-    }
-
-    .badge-date {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .topic-open-btn {
-      width: 100%;
-      text-align: left;
-      display: block;
-      padding: 2px 0 6px;
-      min-height: 44px;
-    }
-
-    .topic-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin: 0 0 6px;
-      line-height: 1.38;
-    }
-
+    .topic-open-btn { width: 100%; text-align: left; display: block; padding: 2px 0 4px; min-height: 44px; }
+    .topic-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin: 0 0 5px; line-height: 1.38; }
     .topic-preview {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       margin: 0;
       line-height: 1.48;
@@ -358,164 +282,104 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 8px;
+      gap: 6px;
+      margin-top: 9px;
+      padding-top: 7px;
       border-top: 1px solid #F1F5F9;
     }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
+    .card-actions { display: flex; align-items: center; gap: 5px; }
     .icon-action {
       min-width: 44px;
-      min-height: 44px;
+      min-height: 40px;
       padding: 0 10px;
-      border-radius: 10px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 12.5px;
+      gap: 4px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--surface-soft);
       border: 1px solid transparent;
     }
+    .icon-action.active-done { color: var(--pro); background: var(--pro-bg); border-color: var(--pro-border); }
+    .icon-action.active-bm { color: #B45309; background: #FEF3C7; border-color: #FDE68A; }
+    .enter-hint { font-size: 12.5px; font-weight: 800; color: var(--primary); padding: 0 6px; min-height: 40px; display: inline-flex; align-items: center; }
 
-    .icon-action.active-done {
-      color: var(--pro);
-      background: var(--pro-bg);
-      border-color: var(--pro-border);
-    }
-
-    .icon-action.active-bm {
-      color: #B45309;
-      background: #FEF3C7;
-      border-color: #FDE68A;
-    }
-
-    .enter-hint {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      min-height: 44px;
-      padding: 0 6px;
-    }
-
-    /* Detail View Sections */
+    /* Sections */
     .section-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 13px;
+      padding: 15px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
-
     .section-title {
       font-size: 15px;
       font-weight: 800;
       color: var(--text);
-      margin: 0 0 11px;
+      margin: 0 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       letter-spacing: -0.015em;
     }
-
-    .section-title-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .summary-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .summary-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .summary-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
+    .source-line {
       font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 11px;
     }
 
-    /* Pro vs Con */
-    .debate-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+    .summary-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .summary-item { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+    .summary-num {
+      flex-shrink: 0; width: 21px; height: 21px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
     }
 
-    .debate-box {
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      border: 1px solid;
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 400px) { .stats-grid { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
     }
+    .stat-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 4px; }
+    .stat-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+    .stat-type { font-size: 10px; font-weight: 800; padding: 2px 5px; border-radius: 5px; white-space: nowrap; }
+    .stat-type.verified { color: #0B7A5C; background: #ECF8F4; }
+    .stat-type.context { color: #64748B; background: #E2E8F0; }
+    .stat-value { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.35; }
 
-    .debate-box.pro {
-      background: var(--pro-bg);
-      border-color: var(--pro-border);
-    }
-
-    .debate-box.con {
-      background: var(--con-bg);
-      border-color: var(--con-border);
-    }
-
-    .debate-label {
-      font-size: 13px;
-      font-weight: 800;
-      margin: 0 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    /* Debate Boxes */
+    .debate-grid { display: flex; flex-direction: column; gap: 10px; }
+    .debate-box { border-radius: var(--radius-md); padding: 12px 13px; border: 1px solid; }
+    .debate-box.pro { background: var(--pro-bg); border-color: var(--pro-border); }
+    .debate-box.con { background: var(--con-bg); border-color: var(--con-border); }
+    .debate-box.reb { background: var(--reb-bg); border-color: var(--reb-border); }
+    .debate-label { font-size: 13px; font-weight: 800; margin: 0 0 7px; }
     .debate-box.pro .debate-label { color: var(--pro); }
     .debate-box.con .debate-label { color: var(--con); }
+    .debate-box.reb .debate-label { color: var(--reb); }
+    .debate-points { margin: 0; padding-left: 17px; font-size: 13.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
+    .debate-text { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.58; }
 
-    .debate-points {
-      margin: 0;
-      padding-left: 17px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    /* Segmented toggle */
+    .seg-toggle { display: inline-flex; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .seg-btn { min-height: 36px; padding: 0 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .seg-btn.active { background: var(--primary); color: #FFFFFF; }
 
-    /* Speech Script & Timer */
     .script-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -525,457 +389,168 @@
       color: var(--text);
       line-height: 1.72;
       word-break: keep-all;
-      margin-bottom: 12px;
+      margin: 10px 0 12px;
     }
 
-    .char-pill {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .char-pill { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
 
+    /* Timer Widget */
     .timer-widget {
-      background: #F8FAFE;
-      border: 1px solid #D7E3F7;
+      background: #F7FAFF;
+      border: 1px solid #D5E2F6;
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
-
-    .timer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .timer-ring-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .timer-svg-box {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      flex-shrink: 0;
-    }
-
-    .timer-svg-box svg {
-      width: 68px;
-      height: 68px;
-      transform: rotate(-90deg);
-    }
-
+    .timer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .timer-ring-wrap { display: flex; align-items: center; gap: 11px; }
+    .timer-svg-box { position: relative; width: 66px; height: 66px; flex-shrink: 0; }
+    .timer-svg-box svg { width: 66px; height: 66px; transform: rotate(-90deg); }
     .timer-num {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--primary);
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary);
     }
-
     .timer-num.warn { color: var(--warn); }
     .timer-num.danger { color: var(--danger); }
+    .timer-info { display: flex; flex-direction: column; gap: 2px; }
+    .timer-status { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .timer-sub { font-size: 12px; color: var(--text-muted); }
 
-    .timer-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .timer-status {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .timer-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .preset-group {
-      display: flex;
-      gap: 6px;
-    }
-
+    .preset-group { display: flex; gap: 5px; }
     .preset-btn {
-      min-height: 44px;
-      min-width: 54px;
-      padding: 0 11px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
+      min-height: 40px; min-width: 48px; padding: 0 9px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-secondary);
     }
+    .preset-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
-    .preset-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .timer-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .timer-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-primary {
-      min-height: 44px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 0 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      min-height: 44px; border-radius: 11px; background: var(--primary); color: #FFFFFF;
+      font-size: 14px; font-weight: 800; padding: 0 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-
-    .btn-primary:active {
-      background: var(--primary-hover);
-    }
-
+    .btn-primary:active { background: var(--primary-hover); }
     .btn-secondary {
-      min-height: 44px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 0 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      min-height: 44px; border-radius: 11px; background: var(--surface);
+      border: 1px solid var(--border-strong); color: var(--text-secondary);
+      font-size: 13.5px; font-weight: 700; padding: 0 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-danger-outline {
+      min-height: 44px; border-radius: 11px; background: var(--con-bg);
+      border: 1px solid var(--con-border); color: var(--con);
+      font-size: 13.5px; font-weight: 700; padding: 0 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
 
-    .btn-secondary:active {
-      background: var(--surface-soft);
-    }
-
-    /* Follow-up Questions */
-    .qa-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .qa-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: var(--surface);
-    }
-
+    /* Follow-up Q&A */
+    .qa-list { display: flex; flex-direction: column; gap: 8px; }
+    .qa-item { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
     .qa-toggle {
-      width: 100%;
-      text-align: left;
-      padding: 12px 13px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 48px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.45;
+      width: 100%; text-align: left; padding: 11px 12px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      min-height: 46px; font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.45;
     }
-
-    .qa-q-text {
-      display: flex;
-      gap: 7px;
-      align-items: flex-start;
-    }
-
-    .qa-q-badge {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 800;
-      color: #B43227;
-      background: #FDF0EE;
-      padding: 2px 6px;
-      border-radius: 6px;
-      margin-top: 2px;
-    }
-
-    .qa-chevron {
-      flex-shrink: 0;
-      color: var(--text-muted);
-      transition: transform 0.18s ease;
-      margin-top: 2px;
-    }
-
-    .qa-item.open .qa-chevron {
-      transform: rotate(180deg);
-    }
-
+    .qa-q-text { display: flex; gap: 7px; align-items: flex-start; }
+    .qa-q-badge { flex-shrink: 0; font-size: 11px; font-weight: 800; color: var(--con); background: var(--con-bg); padding: 2px 6px; border-radius: 6px; margin-top: 2px; }
+    .qa-chevron { flex-shrink: 0; color: var(--text-muted); transition: transform 0.16s ease; margin-top: 2px; }
+    .qa-item.open .qa-chevron { transform: rotate(180deg); }
     .qa-answer {
-      display: none;
-      padding: 11px 13px 13px;
-      border-top: 1px dashed var(--border);
-      background: var(--surface-soft);
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.58;
+      display: none; padding: 10px 12px 12px; border-top: 1px dashed var(--border);
+      background: var(--surface-soft); font-size: 13px; color: var(--text-secondary); line-height: 1.56;
     }
+    .qa-item.open .qa-answer { display: block; }
 
-    .qa-item.open .qa-answer {
-      display: block;
-    }
+    /* Concepts */
+    .concept-grid { display: flex; flex-direction: column; gap: 8px; }
+    .concept-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+    .concept-tag { display: inline-block; font-size: 12px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 3px 8px; border-radius: 6px; margin-bottom: 4px; }
+    .concept-def { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.46; }
 
-    /* Concept Tags */
-    .concept-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .concept-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-    }
-
-    .concept-tag {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 4px;
-    }
-
-    .concept-def {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.48;
-    }
-
-    /* Detail Bottom Action Bar */
-    .detail-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    /* Speech Tab */
-    .picker-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .topic-select {
-      width: 100%;
-      min-height: 46px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
+    /* Memo */
     .memo-area {
-      width: 100%;
-      min-height: 148px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      padding: 12px 13px;
-      font-size: 14.5px;
-      line-height: 1.65;
-      resize: vertical;
-      color: var(--text);
+      width: 100%; min-height: 130px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      padding: 11px 12px; font-size: 14px; line-height: 1.6; resize: vertical;
     }
-
-    .memo-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      gap: 8px;
-    }
-
-    .range-badge {
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-
+    .memo-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; font-size: 12px; color: var(--text-muted); gap: 8px; flex-wrap: wrap; }
+    .range-badge { font-weight: 700; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; }
     .range-badge.good { color: var(--pro); background: var(--pro-bg); }
     .range-badge.short { color: #9A4A0A; background: #FEF3E6; }
     .range-badge.long { color: var(--con); background: var(--con-bg); }
 
-    .memo-toolbar {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px; }
+
+    .topic-select {
+      width: 100%; min-height: 46px; padding: 0 11px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      font-size: 14px; font-weight: 700; margin-bottom: 11px;
     }
 
-    /* Guide Tab */
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* Guide */
+    .step-list { display: flex; flex-direction: column; gap: 9px; }
+    .step-card { display: flex; gap: 11px; align-items: flex-start; padding: 12px; border-radius: var(--radius-md); background: var(--surface-soft); border: 1px solid var(--border); }
+    .step-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px; background: var(--primary); color: #FFFFFF; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .step-body h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+    .step-time { font-size: 11.5px; font-weight: 700; color: var(--primary); margin-left: 5px; }
+    .step-body p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
 
-    .step-card {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 13px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
+    .pitfall-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .pitfall-item { background: var(--con-bg); border: 1px solid var(--con-border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; color: var(--text-secondary); }
+    .pitfall-item strong { color: var(--con); display: block; margin-bottom: 2px; }
 
-    .step-num {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .step-body h4 {
-      margin: 0 0 3px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .step-time {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-left: 5px;
-    }
-
-    .step-body p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .pitfall-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pitfall-item {
-      background: var(--con-bg);
-      border: 1px solid var(--con-border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    .pitfall-item strong {
-      color: var(--con);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
     .check-btn {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
+      width: 100%; text-align: left; display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface); font-size: 13px; font-weight: 600; color: var(--text-secondary); min-height: 46px;
+    }
+    .check-btn.done { background: var(--pro-bg); border-color: var(--pro-border); color: var(--pro); }
+    .check-box { width: 21px; height: 21px; border-radius: 6px; border: 2px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #FFFFFF; }
+    .check-btn.done .check-box { background: var(--pro); border-color: var(--pro); color: #FFFFFF; }
+
+    /* Data tab */
+    .kv-list { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+    .kv-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #F1F5F9; }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-k { color: var(--text-muted); font-weight: 600; }
+    .kv-v { color: var(--text); font-weight: 800; text-align: right; }
+
+    .status-banner {
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 11px;
+      border: 1px solid;
+    }
+    .status-banner.ok { background: var(--pro-bg); border-color: var(--pro-border); color: var(--pro); }
+    .status-banner.seed { background: var(--primary-soft); border-color: #C7DBF7; color: var(--primary); }
+    .status-banner.custom { background: #FEF3C7; border-color: #FDE68A; color: #92400E; }
+
+    .code-preview {
+      background: #0F172A;
+      color: #E2E8F0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 210px;
+      margin: 8px 0;
     }
 
-    .check-btn.done {
-      background: var(--pro-bg);
-      border-color: var(--pro-border);
-      color: var(--pro);
-    }
-
-    .check-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: #FFFFFF;
-    }
-
-    .check-btn.done .check-box {
-      background: var(--pro);
-      border-color: var(--pro);
-      color: #FFFFFF;
-    }
-
-    /* Empty State */
+    .file-input-hidden { display: none; }
     .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--text-muted);
-      font-size: 14px;
+      text-align: center; padding: 34px 18px; background: var(--surface);
+      border: 1px dashed var(--border-strong); border-radius: var(--radius-lg);
+      color: var(--text-muted); font-size: 14px;
     }
 
     /* Bottom Navigation */
@@ -985,16 +560,15 @@
       transform: translateX(-50%);
       bottom: 0;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(4, 1fr);
+      padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
     }
-
     .nav-btn {
       min-height: 54px;
       display: flex;
@@ -1002,54 +576,26 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-      border-radius: 12px;
+      border-radius: 11px;
     }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
 
     /* Toast */
     .toast {
-      position: fixed;
-      left: 50%;
+      position: fixed; left: 50%;
       bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 8px) + 14px);
       transform: translateX(-50%) translateY(12px);
-      background: rgba(15, 23, 42, 0.92);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 60;
-      max-width: 90vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      background: rgba(15, 23, 42, 0.93); color: #FFFFFF;
+      font-size: 13px; font-weight: 600; padding: 10px 15px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60; max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .source-note {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: var(--surface-soft);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      line-height: 1.5;
-    }
+    .detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -1058,26 +604,34 @@
     <main class="view-container" id="mainView"></main>
 
     <nav class="bottom-nav" aria-label="주요 메뉴">
-      <button type="button" class="nav-btn active" data-tab="briefing" id="nav-briefing">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" class="nav-btn active" data-tab="briefing">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
         </svg>
-        <span>주제 브리핑</span>
+        <span>브리핑</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="speech" id="nav-speech">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" class="nav-btn" data-tab="speech">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
           <polyline points="12 7 12 12 15.5 14"></polyline>
         </svg>
-        <span>1분 스피치</span>
+        <span>스피치</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="guide" id="nav-guide">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" class="nav-btn" data-tab="guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 11l3 3L22 4"></path>
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
         </svg>
-        <span>면접 구조</span>
+        <span>구조</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="data">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+        </svg>
+        <span>데이터</span>
       </button>
     </nav>
   </div>
@@ -1088,366 +642,162 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'fin_debate_state_v1';
+      var STATE_KEY = 'fin_debate_progress_v2';
+      var PACK_KEY = 'fin_debate_custom_pack_v2';
 
-      var TOPICS = [
-        {
-          id: 'bok-2027',
-          category: '통화·거시',
-          catClass: 'macro',
-          isNew: true,
-          dateLabel: '2026-12-27 발표',
-          title: '한국은행 2027년 통화신용정책 운영방향',
-          summary: [
-            '한국은행은 2026년 11월 기준금리를 연 3.00%에서 3.25%로 인상한 뒤, 12월 27일 공개한 2027년 운영방향에서 5월 이후 처음으로 ‘추가 인상’ 문구를 제외하고 물가·성장·금융안정·대내외 리스크의 종합 고려를 명시했습니다.',
-            '11월 전망상 2027년 경제성장률 4.1%, 소비자물가 상승률 2.4%(목표치 2.0% 상회)로 물가 압력이 남아 있어, 조기 인하 기대와 추가 긴축 여지가 공존합니다.',
-            '자영업자 대출 잔액 1,097조 원(취약 자영업자 연체율 12.54%) 등 취약부문 상환부담이 누적되면서 물가안정과 금융안정 간 상충관계가 핵심 쟁점입니다.'
-          ],
-          proLabel: '찬성 · 신중·유연한 긴축 기조 유지',
-          pro: [
-            '소비자물가 전망치(2.4%)가 목표(2.0%)를 웃돌고 누적 비용 압력이 남아 있어 기대인플레이션 안정을 위해 선제적 완화 신호를 경계해야 합니다.',
-            '수도권 집값 상승 기대와 외환 쏠림 등 금융불균형 재확대를 막으려면 기준금리의 하방을 섣불리 열어두지 않는 것이 바람직합니다.',
-            '‘추가 인상’ 문구 삭제는 데이터 의존적(data-dependent) 커뮤니케이션으로의 전환이지 정책 피벗 선언이 아니므로 시장 기대를 정교하게 관리할 수 있습니다.'
-          ],
-          conLabel: '반대 · 조기 완화·취약부문 배려 필요',
-          con: [
-            '취약 자영업자 연체율이 12.54%로 비취약층(0.76%)의 16배를 넘고 비은행권 부실 위험이 커 추가 긴축은 실물경기 경착륙을 촉발할 수 있습니다.',
-            '통화정책 파급시차를 고려하면 2026년 세 차례(2.50%→3.25%) 인상 효과가 내년에 집중 반영되므로 과잉 긴축(over-tightening) 위험을 줄여야 합니다.',
-            '대기업 중심 성장과 중소·내수 부진의 양극화가 뚜렷한 상황에서 거시건전성 정책으로 부동산·가계부채를 잡고 금리 부담은 점진적으로 완화해야 합니다.'
-          ],
-          script: '저는 한국은행이 2027년 통화신용정책에서 ‘추가 인상’ 문구를 뺀 것은 긴축 종료가 아니라 물가와 금융안정 사이의 정교한 균형 잡기라고 봅니다. 현재 2027년 물가 전망치가 2.4%로 목표를 웃돌고 수도권 집값 상승 기대와 외환 변동성도 여전하기 때문에 조기 인하 기대를 경계할 필요가 있습니다. 다만 취약 자영업자 연체율이 12.5%를 넘는 만큼, 일률적 추가 긴축보다는 지표를 확인하며 결정하는 유연한 기조를 유지하고 취약부문은 선별적 채무조정과 거시건전성 규제로 병행 대응하는 것이 가장 타당합니다.',
-          questions: [
-            {
-              q: '물가 전망이 2.4%인데도 금통위가 ‘추가 인상’ 문구를 뺀 이유는 무엇이라고 보나요?',
-              a: '핵심 포인트: ① 2026년 하반기 세 차례(0.75%p) 인상 효과의 파급시차 점검 ② 취약차주·비은행권 연체율 상승 등 금융안정 부담 ③ 시장에 경직된 포워드 가이던스를 주기보다 데이터 의존적 유연성을 확보하려는 커뮤니케이션 전략입니다.'
-            },
-            {
-              q: '물가안정과 금융안정이 충돌할 때 중앙은행은 무엇을 우선해야 하나요?',
-              a: '핵심 포인트: 중기적 물가안정은 중앙은행의 법정 최우선 책무이므로 기준금리는 물가 경로에 맞추되, 부동산·가계부채 등 부문별 금융불균형은 DSR·LTV 같은 거시건전성 수단으로 분리 대응하는 ‘폴리시 믹스(정책 조합)’를 강조하세요.'
-            },
-            {
-              q: '외국환 시장 변동성(환율)이 커지면 한은의 금리 결정 제약은 어떻게 달라지나요?',
-              a: '핵심 포인트: 내외금리차 확대에 따른 자본유출 및 수입물가 상승 압력이 커집니다. 단, 환율 방어만을 위해 금리를 결정하기보다 경상수지·외화유동성 점검과 함께 물가에 미치는 전이 경로를 중심으로 판단한다는 점을 짚으세요.'
-            }
-          ],
-          concepts: [
-            { term: '테일러 준칙 (Taylor Rule)', def: '인플레이션 갭과 GDP 갭을 조합해 적정 명목기준금리를 산출하는 통화정책 준칙.' },
-            { term: '물가안정 vs 금융안정', def: '물가를 잡기 위한 금리 인상이 취약차주 부실·자산가격 급락을 유발할 수 있는 정책 상충관계.' },
-            { term: '포워드 가이던스', def: '중앙은행이 향후 통화정책 방향을 사전 소통해 시장의 장기금리와 기대를 유도하는 수단.' }
-          ]
-        },
-        {
-          id: 'stress-dsr',
-          category: '건전성·리스크',
-          catClass: 'risk',
-          isNew: false,
-          dateLabel: '가계부채 · 2026.12',
-          title: '가계부채 관리와 스트레스 DSR 강화',
-          summary: [
-            '2026년 3분기 말 가계신용은 2,030.5조 원(+3.3%)으로 집단대출을 중심으로 증가세가 재확대되며 10~11월 두 달간 12.2조 원 늘었습니다.',
-            '2025년 7월 시행된 스트레스 DSR 3단계는 기본 스트레스 금리 1.5%를 전 금융권에 반영하되, 수도권·규제지역 주담대는 하한 3.0%, 1주택자 수도권 전세대출 이자상환분도 DSR에 포함합니다.',
-            '비수도권(지방) 주담대에 대한 2단계 유예는 2027년 6월 30일까지 재연장되면서, 부채 총량 관리와 실수요자·지역경기 보호 간 균형이 쟁점입니다.'
-          ],
-          proLabel: '찬성 · DSR 예외 축소 및 엄격한 강화',
-          pro: [
-            '소득 대비 원리금 상환능력을 기준으로 한도를 산정해 향후 금리 재조정 시 연체 전이와 소비 위축을 예방하는 가장 직접적인 거시건전성 수단입니다.',
-            '전세대출·정책모기지 등 예외가 넓으면 규제의 풍선효과가 발생하므로, 단계적 포괄 범위 확대를 통해 가계부채의 구조적 디레버리징을 유도해야 합니다.',
-            '변동금리보다 혼합형·주기형·고정금리에 낮은 적용비율을 부여해 금융시스템 전반의 금리리스크를 낮추는 유인 구조가 작동합니다.'
-          ],
-          conLabel: '반대 · 실수요·지방시장 고려한 탄력 운영',
-          con: [
-            '현금 자산이 부족한 청년·신혼부부 등 무주택 실수요자의 주거 사다리가 약화되고 자산 격차가 고착화될 우려가 있습니다.',
-            '비수도권은 미분양과 부동산 침체가 지속되는 만큼 수도권과 동일한 강도로 규제를 적용하면 지역 건설·내수 경기가 더 위축됩니다.',
-            '은행권 문턱이 높아질 경우 비은행권·고금리 신용대출로 수요가 이동해 취약차주의 이자 부담이 오히려 커질 수 있습니다.'
-          ],
-          script: '저는 스트레스 DSR 강화가 가계부채의 질적 개선을 위해 반드시 필요하지만, 지역과 실수요 여건을 반영한 차등 운영이 병행돼야 한다고 생각합니다. 현재 가계신용이 2,030조 원을 넘고 집단대출을 중심으로 증가세가 다시 커진 만큼, 미래 금리 상승 위험을 미리 반영해 상환능력 내 대출을 유도하는 원칙은 흔들리지 않아야 합니다. 다만 비수도권 주택시장 유예 연장처럼 지역별 경기 온도 차를 고려하고, 무주택 청년층의 생애최초 수요에는 고정금리 인센티브를 정교하게 설계하는 것이 현실적 해법입니다.',
-          questions: [
-            {
-              q: '스트레스 DSR에서 지방 주담대 유예를 2027년 상반기까지 연장한 것은 원칙 훼손 아닌가요?',
-              a: '핵심 포인트: 거시건전성 정책은 일률적 처방보다 부문별 리스크에 비례해야 합니다. 수도권은 집값 상승 기대·가계대출 집중이 크지만 비수도권은 PF·미분양 부진 위험이 커, 한시적 차등 적용 후 출구 전략(단계적 정상화 기준)을 미리 제시하면 원칙을 지킬 수 있습니다.'
-            },
-            {
-              q: '전세대출을 DSR에 전면 포함하면 서민 주거비가 급등하지 않을까요?',
-              a: '핵심 포인트: 무주택 서민의 급격한 충격을 피하기 위해 1주택자·수도권 고액 전세 등 갭투자 유인이 큰 구간부터 우선 적용하고, 보증비율 하향과 월세·전세 전환 지원책을 병행하는 단계적 접근을 제시하세요.'
-            },
-            {
-              q: '가계부채의 절대 규모는 늘었는데 GDP 대비 비율이 내려간 현상을 어떻게 해석하나요?',
-              a: '핵심 포인트: 분모(명목 GDP·소득)가 분자(부채)보다 빠르게 증가해 거시적 건전성은 개선된 측면이 있습니다. 그러나 취약차주·비은행권 연체율처럼 분포의 꼬리 위험(tail risk)이 여전히 높으므로 평균 지표만 보고 규제를 풀 수 없다는 논리가 핵심입니다.'
-            }
-          ],
-          concepts: [
-            { term: 'DSR / 스트레스 DSR', def: '연소득 대비 모든 대출의 연간 원리금 상환액 비율에 미래 금리 상승분(가산금리)을 반영해 한도를 산정하는 규제.' },
-            { term: '풍선효과', def: '특정 업권·상품에 규제를 강화할 때 자금 수요가 규제가 느슨한 비은행권이나 다른 대출로 이동하는 현상.' },
-            { term: '경기대응 완충자본(CCyB)', def: '신용 팽창기에 자본을 더 쌓아두고 침체기에 완화해 금융시스템의 경기순응성을 완화하는 제도.' }
-          ]
-        },
-        {
-          id: 'nim-cut',
-          category: '통화·거시',
-          catClass: 'macro',
-          isNew: false,
-          dateLabel: '은행권 수익·건전성',
-          title: '금리 인하 국면에서의 은행권 순이자마진(NIM)·건전성 대응',
-          summary: [
-            '금리 인하 국면에서는 변동금리 비중이 높은 대출금리가 예금금리보다 빠르게 내려가 은행권 순이자마진(NIM) 축소 압력이 커집니다.',
-            '은행권 연체율(0.41%)은 상대적으로 낮지만 기업대출 전체 연체율은 2.61%로 장기평균(1.65%)을 웃돌며, 대기업(이자보상배율 18.3배)과 중소기업(-0.1배) 양극화가 심화됐습니다.',
-            '이자이익 의존도가 높은 수익 구조를 비이자이익·자산관리·IB 중심으로 다변화하면서 대손충당금 적립과 자본비율 관리를 병행하는 전략이 요구됩니다.'
-          ],
-          proLabel: '찬성 · 비이자·WM 확장으로 수익구조 전환',
-          pro: [
-            '저금리·인하 국면에서 예대금리차에 기댄 영업은 지속 가능성이 낮으므로 자산관리(WM), 퇴직연금, 신탁, 외환·IB 수수료 기반을 키워야 합니다.',
-            '금리 하락으로 차주의 이자부담이 낮아지는 시기에 기업 밸류업 및 신성장 분야 금융을 확대하면 장기 우량 고객 기반을 확보할 수 있습니다.',
-            '디지털·AI 활용으로 영업점·심사 비용(CIR)을 낮추면 마진 축소 압력을 구조적으로 상쇄할 수 있습니다.'
-          ],
-          conLabel: '반대 · 과도한 위험자산 확대 경계·건전성 최우선',
-          con: [
-            '마진 하락을 만회하려 중저신용·고위험 기업대출이나 해외 대체투자를 급격히 늘리면 경기 둔화 시 대규모 대손비용으로 이어집니다.',
-            '수수료 이익 확대를 위한 고난도 상품 판매 경쟁은 불완전판매와 평판리스크, 소비자보호 분쟁을 초래할 수 있습니다.',
-            'CET1(보통주자본비율) 관리와 충분한 대손충당금 적립, 핵심 저원가성 예금(Core Deposit) 확보가 수익성 추구보다 선행돼야 합니다.'
-          ],
-          script: '금리 인하 국면에서 은행권은 단기 마진 방어에 매달리기보다 수익원 다변화와 건전성 관리의 균형을 맞춰야 합니다. 대출금리가 예금금리보다 먼저 반응해 순이자마진이 축소되면 이자이익 의존도가 높은 국내 은행의 수익성이 흔들릴 수밖에 없습니다. 하지만 수익을 메우려 고위험 자산을 급격히 키우면 중소기업 연체 상승 국면에서 대규모 대손부담이 커집니다. 따라서 자산관리와 퇴직연금 등 안정적 비이자이익을 꾸준히 늘리면서, 핵심예금 확대와 선제적 충당금 적립으로 손실흡수력을 지키는 전략이 가장 바람직합니다.',
-          questions: [
-            {
-              q: '금리 인하 시 왜 보통 예금보다 대출금리가 먼저 떨어져 NIM이 줄어드나요?',
-              a: '핵심 포인트: 국내 은행 대출은 변동금리 비중과 단기 준거금리(COFIX·금융채) 연동성이 높은 반면, 정기예금은 만기(6개월~1년)까지 기존 고금리가 고정되는 ‘재조정 시차(repricing gap)’가 발생하기 때문입니다.'
-            },
-            {
-              q: '대기업 이자보상배율은 18.3배인데 중소기업은 -0.1배입니다. 은행의 여신 전략은?',
-              a: '핵심 포인트: 담보 위주의 일괄 여신에서 벗어나 현금흐름·기술력 기반의 정교한 신용평가를 강화하고, 일시적 유동성 위기 기업에는 채무조정·컨설팅을, 한계기업에는 선제적 구조조정과 충당금 적립을 적용하는 이원화 전략을 제시하세요.'
-            },
-            {
-              q: '은행이 이자이익 축소 시 ‘이자장사’ 비판을 피하면서 수익성을 높이는 방법은?',
-              a: '핵심 포인트: 단순 수수료 인상이 아니라 고객의 실질 수익과 연계된 퇴직연금·WM·글로벌 무역금융·ESG/전환금융 자문 등 부가가치형 비이자 수익을 확대하고, 디지털화로 판관비를 낮추는 구조적 접근이 핵심입니다.'
-            }
-          ],
-          concepts: [
-            { term: '순이자마진 (NIM)', def: '금융기관의 이자수익에서 이자비용을 뺀 순이자이익을 총수익자산으로 나눈 핵심 수익성 지표.' },
-            { term: '이자보상배율', def: '영업이익을 이자비용으로 나눈 값으로, 1 미만이면 영업이익으로 이자조차 갚기 어려운 상태.' },
-            { term: '보통주자본비율 (CET1)', def: '위험가중자산(RWA) 대비 손실흡수력이 가장 높은 보통주자본의 비율로 은행 건전성·주주환원의 핵심 기준.' }
-          ]
-        },
-        {
-          id: 'pf-restructuring',
-          category: '건전성·리스크',
-          catClass: 'risk',
-          isNew: false,
-          dateLabel: '2026.06 PF 연체율 4.6%',
-          title: '부동산 PF 부실 정리 및 시장안정 vs 모럴해저드',
-          summary: [
-            '부동산 PF 익스포저는 2023년 말 231.1조 원에서 2026년 6월 말 168.8조 원으로 27% 줄었지만, PF 대출 연체율은 3.6%에서 4.6%로 오히려 상승했습니다.',
-            '특히 증권사 PF 연체율이 29.7%에 달하고 비수도권 연체율(4%대)이 수도권(2.3%)보다 높으며, 채무보증 규모도 29.3조 원(2010년 이후 최대)을 기록했습니다.',
-            '정상 사업장 유동성 공급을 통한 질서 있는 연착륙과, 부실 사업장 경·공매 정리를 통한 도덕적 해이 차단 사이의 균형이 핵심 쟁점입니다.'
-          ],
-          proLabel: '찬성 · 적극적 정책지원·시장안정 우선',
-          pro: [
-            'PF 부실이 건설사·시행사 도산과 제2금융권 뱅크런·신용경색으로 전이되면 시스템 리스크의 사회적 비용이 구제 비용을 훨씬 초과합니다.',
-            '일시적 자금경색을 겪는 사업성 양호 사업장까지 무너뜨리면 향후 주택공급 절벽과 전월세 불안이라는 실물 부작용이 발생합니다.',
-            '캠코·주택금융공사 등의 선별적 보증·인수는 민간 자본의 재진입을 유도해 급매물 쏠림과 가격 폭락을 막는 마중물 역할을 합니다.'
-          ],
-          conLabel: '반대 · 엄격한 손실분담·모럴해저드 차단',
-          con: [
-            '고수익·저자기자본 구조로 위험을 키운 시행사·시공사·대주단을 공적 자금으로 떠받치면 다음 호황기에도 과잉 레버리지가 재발합니다.',
-            '만기연장·재구조화로 부실을 이연하면 좀비 사업장이 자원을 묶어 두고 정상 사업장으로 자금이 흐르는 시장의 자정 기능을 저해합니다.',
-            '사업성 평가 기준을 엄격히 적용해 옥석을 가리고, 대주주 감자·대손상각 등 철저한 자기책임 원칙을 먼저 세워야 납세자 수용성이 확보됩니다.'
-          ],
-          script: '부동산 PF 부실 정리는 시장안정을 명분으로 구조를 미루는 것도, 충격 관리를 포기하는 것도 모두 위험합니다. 전체 익스포저는 줄었지만 연체율이 4.6%로 오르고 비수도권과 증권사 부실이 두드러진 만큼, 이제는 ‘질서 있는 옥석 가리기’가 핵심입니다. 사업성이 충분하지만 일시적 유동성이 막힌 정상 사업장에는 선별적으로 자금을 공급하되, 회생이 어려운 부실 사업장은 경·공매와 대주주 손실분담으로 과감히 정리해야 도덕적 해이를 막고 향후 주택공급의 연속성도 안정적으로 지킬 수 있습니다.',
-          questions: [
-            {
-              q: '‘대마불사’ 비판을 피하면서 공적 자금이나 정책금융을 투입하는 원칙은 무엇인가요?',
-              a: '핵심 포인트: ‘시스템은 지키되 부실 주체는 책임진다’는 원칙입니다. 선순위·후순위별 명확한 손실분담, 경영진·대주주 책임 추궁, 시장가격(할인율) 기반 매입, 그리고 명확한 회수·출구 계획을 조건으로 달아야 합니다.'
-            },
-            {
-              q: '국내 PF가 유독 금융위기에 취약한 구조적 원인과 근본 개선책은?',
-              a: '핵심 포인트: 시행사의 낮은 자기자본비율(통상 3~5% 수준), 시공사 책임준공·채무보증 의존, 단기 브릿지론 차환 구조가 원인입니다. 자기자본비율 상향과 리츠·에쿼티 투자 활성화로 위험을 분산하는 구조 개편이 필요합니다.'
-            },
-            {
-              q: '비수도권·제2금융권(증권·저축은행 등) PF 연체율이 높은데 예보·금감원의 역할은?',
-              a: '핵심 포인트: 금감원은 엄격한 사업성 평가·충당금 적립 지도와 증권사 채무보증 유동성 점검을, 예보는 부실 확대 시 신속한 정리체계 및 예금자보호 신뢰 유지를 통해 금융시장 전이 경로를 차단해야 합니다.'
-            }
-          ],
-          concepts: [
-            { term: '도덕적 해이 (Moral Hazard)', def: '손실을 공적 부문이 떠안을 것이라는 기대 때문에 민간이 과도한 위험을 추구하는 비대칭 정보 문제.' },
-            { term: '브릿지론 vs 본 PF', def: '토지 매입·인허가 단계의 고금리 단기대출(브릿지론)과 착공·분양 시점의 장기 건설대출(본 PF).' },
-            { term: '시스템 리스크', def: '개별 금융회사나 사업장의 부실이 상호연계성을 통해 금융시스템 전반의 기능 마비로 확산되는 위험.' }
-          ]
-        },
-        {
-          id: 'network-ai',
-          category: '디지털·정책',
-          catClass: 'policy',
-          isNew: false,
-          dateLabel: '망분리 · 2026.11 혁신방안',
-          title: '금융권 망분리 완화·AI 도입과 금융보안 균형',
-          summary: [
-            '2024년 망분리 개선 로드맵 이후 2026년 4월 SaaS 망분리 예외 시행, 생성형 AI 단순 모델 변경 절차 간소화가 추진되며 활용 문턱이 크게 낮아졌습니다.',
-            '보안 목적 AI 망분리 한시 완화가 49개사에서 75개사로 확대됐고, 11월에는 대체통제를 전제로 한 상시 제도화 및 망분리 전면해제 TF 구성이 발표됐습니다.',
-            '반면 한국은행 하반기 금융안정보고서는 AI 투자 불확실성과 AI를 악용한 해킹·사이버 위협을 새로운 시스템 리스크 요인으로 지목했습니다.'
-          ],
-          proLabel: '찬성 · 망분리 규제 혁신·자율보안 전환',
-          pro: [
-            '획일적 물리적 망분리는 글로벌 클라우드·생성형 AI 활용을 막아 국내 금융사의 디지털 경쟁력과 소비자 편익을 저해해 왔습니다.',
-            '경계 중심 방어(망분리)에서 제로 트러스트(Zero Trust)와 AI 기반 이상탐지·대체통제로 옮겨야 고도화되는 사이버 공격에 기민하게 대응할 수 있습니다.',
-            '단순 모델 변경 간소화처럼 위험 수준에 비례한 규제를 적용해야 업무 효율화와 금융혁신 속도를 높일 수 있습니다.'
-          ],
-          conLabel: '반대 · 개인신용정보 보호·신중한 단계적 완화',
-          con: [
-            '외부 LLM·클라우드 연계 구간이 넓어지면 프롬프트 인젝션이나 데이터 유출, 공급망 해킹으로 대규모 개인신용정보 사고가 발생할 수 있습니다.',
-            'AI 모델의 환각(hallucination)과 설명가능성 부족은 신용평가·상담·투자 자문에서 불공정 차별과 금융소비자 피해로 직결됩니다.',
-            '보안 인력과 투자 여력이 부족한 중소형 금융사는 자율보안 전환 과정에서 사각지대가 커질 수 있어 감독 기준과 책임 소재를 먼저 정립해야 합니다.'
-          ],
-          script: '저는 금융권 망분리 규제를 경직된 사전 금지에서 책임 기반의 자율보안으로 전환하되, 개인신용정보 구간은 엄격히 통제하는 단계적 완화가 맞다고 봅니다. 글로벌 금융환경에서 생성형 AI와 클라우드 활용을 막으면 국내 금융산업의 경쟁력이 떨어지고 소비자 편익도 크게 제약됩니다. 다만 AI를 악용한 사이버 위협과 모델 오류 위험이 커진 만큼, 외부 연동은 대체통제와 제로 트러스트 검증을 통과한 업무부터 허용하고 중소 금융사의 보안 역량 격차를 메우는 공동 대응체계를 반드시 병행해야 합니다.',
-          questions: [
-            {
-              q: '물리적 망분리를 완화하면 과거 같은 대규모 해킹 사고가 재발하지 않을까요?',
-              a: '핵심 포인트: ‘망만 끊어두면 안전하다’는 경계 보안은 내부자 위협·업데이트 공급망 공격에 취약합니다. 다중인증(MFA), 최소권한 부여, 데이터 암호화·비식별화, 실시간 로그 모니터링 같은 다층적 대체통제가 핵심 보완책입니다.'
-            },
-            {
-              q: '생성형 AI가 대출 심사나 투자 권유에서 잘못된 판단을 하면 법적 책임은 누구에게 있나요?',
-              a: '핵심 포인트: AI는 도구일 뿐 최종 책임은 서비스를 제공하는 금융회사에 귀속돼야 합니다. 내부 AI 거버넌스(모델 위험관리, 설명가능성 검증, 인간 최종 승인 절차)를 의무화하고 소비자 피해 구제 절차를 명확히 해야 합니다.'
-            },
-            {
-              q: '대형 시중은행과 중소형 금융사 간 AI·보안 역량 격차는 어떻게 줄여야 하나요?',
-              a: '핵심 포인트: 금융보안원 등 공공 인프라 중심의 공동 보안평가·위협정보 공유, 표준 오픈소스·내부망 AI 가이드라인 제공, 그리고 규모·위험도에 따른 비례적 규제(proportionality) 적용을 제시하세요.'
-            }
-          ],
-          concepts: [
-            { term: '제로 트러스트 (Zero Trust)', def: '내부망 접속이라도 무조건 신뢰하지 않고 모든 사용자·기기·데이터 요청을 지속 검증하는 보안 패러다임.' },
-            { term: '비대칭 정보 / 설명가능성', def: 'AI 판단 근거가 불투명하면 소비자와 감독당국이 위험을 검증하기 어려워지는 정보 비대칭 문제.' },
-            { term: '금융규제 샌드박스', def: '혁신금융서비스에 대해 일정 기간·조건 하에 기존 규제를 면제·유예해 안전성을 실증하는 제도.' }
-          ]
-        },
-        {
-          id: 'policy-finance-aging',
-          category: '디지털·정책',
-          catClass: 'policy',
-          isNew: false,
-          dateLabel: '구조변화 · 산은·기은·예보',
-          title: '저출산·고령화 시대 정책금융의 역할',
-          summary: [
-            '생산연령인구 감소와 고령화로 잠재성장률이 낮아지면서, 첨단전략산업 육성·중소기업 전환·고령층 금융안전망 구축이 정책금융의 핵심 과제로 부상했습니다.',
-            'KDB산업은행(대규모·장기 모험자본), IBK기업은행(중소·혁신기업 자금공급), 예금보험공사(금융안정망·부실정리) 등 기관별 역할 재정립이 요구됩니다.',
-            '민간금융 시장을 잠식하는 구축효과와 재정부담을 줄이면서, 시장 실패 영역에 집중하는 선택과 집중이 핵심 쟁점입니다.'
-          ],
-          proLabel: '찬성 · 미래성장·전환 대응을 위한 적극적 역할',
-          pro: [
-            '반도체·AI·바이오·저탄소 전환처럼 투자 회수 기간이 길고 불확실성이 큰 분야는 민간은행만으로 자금 공급이 부족한 전형적 시장 실패 영역입니다.',
-            '고령화·내수 둔화 국면에서 기술력은 있으나 담보가 부족한 중소·벤처기업을 지원하는 정책금융은 고용과 산업 생태계를 지탱합니다.',
-            '인구 감소로 지방·저축은행 등 취약 권역의 영업 기반이 약화될 때 예금보험 등 금융안정망의 선제적 리스크 관리가 필수적입니다.'
-          ],
-          conLabel: '반대 · 민간 침범(구축효과) 경계·출구전략 필요',
-          con: [
-            '정책금융이 우량 기업이나 일반 대출까지 확대되면 민간 금융회사의 영업 기반을 잠식하는 구축효과(crowding out)가 발생합니다.',
-            '관행적 만기연장과 보증 연장은 한계기업 퇴출을 늦춰 경제 전반의 자원배분 효율성과 생산성 개선을 저해합니다.',
-            '정책금융기관의 재원 한도와 정부 보증 부담이 커지는 만큼, 일정 성장 단계에 도달한 기업은 민간·자본시장으로 넘기는 졸업 기준이 명확해야 합니다.'
-          ],
-          script: '저출산·고령화로 잠재성장률이 낮아질수록 정책금융은 규모를 무작정 키우기보다 민간이 감당하기 어려운 시장 실패 영역에 집중해야 합니다. 산업은행은 첨단전략산업의 장기 모험자본을 공급하고, 기업은행은 기술 기반 중소기업의 스케일업과 구조전환을 돕는 본연의 역할에 충실해야 합니다. 반대로 우량 차주에 대한 일반 대출은 민간금융에 맡겨 구축효과를 막고, 한계기업에는 엄격한 옥석 가리기를 적용해 한정된 자본이 미래 신성장 분야로 흐르도록 설계하는 것이 지속 가능한 방향입니다.',
-          questions: [
-            {
-              q: '정책금융이 민간금융을 침범하는 ‘구축효과’를 방지하기 위한 구체적 기준은?',
-              a: '핵심 포인트: ① 추가성(민간이 공급하기 어려운 만기·리스크 영역만 지원) ② 금리·수수료의 시장 왜곡 최소화 ③ 성장 단계별 ‘민간 이관(졸업제)’ 및 정기적 성과평가·일몰제 도입을 제시하세요.'
-            },
-            {
-              q: '고령화로 예금·연금 자산이 늘어날 때 예금보험공사의 역할은 어떻게 달라져야 하나요?',
-              a: '핵심 포인트: 고령층의 노후자산 보호 신뢰를 지키기 위한 적정 예금보호한도·보험료율 체계 점검, 그리고 비은행권·디지털 금융 리스크의 조기경보 및 신속한 정리(resolution) 역량 강화가 핵심입니다.'
-            },
-            {
-              q: '재정건전성 제약 하에서 정책금융이 대규모 첨단산업 자금을 조달하는 현실적 방안은?',
-              a: '핵심 포인트: 직접 대출·정부 출연 의존도를 낮추고, 정책금융이 후순위·보증으로 위험을 먼저 떠안아 민간 연기금·글로벌 자본의 공동 투자를 끌어내는 ‘블렌디드 파이낸스(혼합금융)’와 모펀드 방식이 효과적입니다.'
-            }
-          ],
-          concepts: [
-            { term: '구축효과 (Crowding Out)', def: '정부나 정책금융의 자금 공급이 민간금융의 시장과 투자 여력을 오히려 위축시키는 현상.' },
-            { term: '시장 실패 (Market Failure)', def: '정보 비대칭, 외부효과, 장기·고위험 특성 때문에 민간 시장만으로 최적 자원배분이 이뤄지지 않는 상태.' },
-            { term: '유동성 함정 (Liquidity Trap)', def: '저금리·수요부진 국면에서 통화공급을 늘려도 소비·투자로 이어지지 않고 현금으로 퇴장되는 현상.' }
-          ]
-        }
-      ];
+      // Embedded seed pack (fallback for offline / local file / Canvas preview)
+      var SEED_PACK = {"schemaVersion": "2.0.0", "updatedAt": "2026-12-30", "title": "금융권 토론면접 브리핑 데이터 팩", "description": "한국은행·금융위·금감원·예보·산은·기은·KRX·KSD 8개 기관의 보도자료·정책 현안 기반 심층 토론면접 18선", "sourcePolicy": "확인된 수치(verified)와 일반 논거·정책 평가(context)를 구분해 표기합니다. 허위 수치 생성 금지.", "topics": [{"id": "bok-2027", "agency": "한국은행", "relatedAgencies": ["금융위원회", "금융감독원"], "category": "통화·거시", "dateLabel": "2026-12-27 발표", "isNew": true, "sourceRef": "한국은행 「2027년 통화신용정책 운영방향」(2026.12.27)", "title": "한국은행 2027년 통화신용정책 운영방향: '추가 인상' 삭제와 균형", "summary": ["한국은행은 2026년 7·8·11월 세 차례에 걸쳐 기준금리를 연 2.50%에서 3.25%로 인상한 뒤, 12월 27일 공개한 2027년 운영방향에서 5월 이후 처음으로 ‘추가 인상’ 문구를 제외했습니다.", "보고서는 물가상승률이 중기적 시계에서 목표(2.0%)에 안정적으로 수렴하도록 물가·성장·금융안정·대내외 리스크를 종합 고려해 결정하겠다고 명시했습니다.", "11월 전망 기준 2027년 성장률은 4.1%, 소비자물가 상승률은 2.4%로 목표치를 웃돌아 조기 인하 기대와 추가 긴축 여지가 맞서고 있습니다.", "취약 자영업자 연체율이 12.54%에 달하는 등 취약부문 상환부담이 커지면서 통화정책과 거시건전성 정책 간 역할 분담이 핵심 쟁점입니다."], "stats": [{"label": "기준금리(2026.11 인상)", "value": "연 3.25% (직전 3.00%)", "type": "verified"}, {"label": "2027년 물가·성장 전망", "value": "물가 2.4% / 성장률 4.1%", "type": "verified"}, {"label": "자영업자 대출 잔액", "value": "1,097.4조 원 (다중채무 약 643조 원)", "type": "verified"}, {"label": "취약 vs 비취약 자영업 연체율", "value": "12.54% vs 0.76%", "type": "verified"}], "proLabel": "신중·유연한 긴축 기조 유지 (조기 인하 경계)", "pro": ["2027년 소비자물가 전망치(2.4%)가 목표(2.0%)를 상회하고 누적 비용 압력이 잔존해, 섣부른 완화 신호는 기대인플레이션을 재자극할 수 있습니다.", "수도권 주택가격 상승 기대와 외환시장 변동성·쏠림 현상이 완전히 진정되지 않아 금융불균형 재축적을 억제해야 합니다.", "‘추가 인상’ 문구 삭제는 긴축 종료 선언이 아니라 데이터 의존적(data-dependent) 커뮤니케이션으로 유연성을 확보한 조치로 해석해야 합니다."], "conLabel": "완화 전환 여지·취약부문 배려 필요", "con": ["취약 자영업자 연체율(12.54%)과 비은행권 연체율 급등은 고금리 누적에 따른 실물·신용 충격 위험을 뚜렷이 보여줍니다.", "통화정책 파급시차를 감안하면 2026년 0.75%p 인상 효과가 2027년에 집중 반영되므로 과잉 긴축(over-tightening)을 경계해야 합니다.", "대기업 호조와 중소·내수 부진의 양극화가 심해 부동산·부채는 거시건전성 규제로 제어하고 금리 부담은 점진적으로 낮추는 폴리시 믹스가 효율적입니다."], "rebuttal": "취약부문 보호를 위해 기준금리를 조기 인하하자는 주장은 물가 불안과 수도권 자산가격 재상승이라는 더 큰 거시 비용을 부를 수 있습니다. 반대로 물가만 보고 기계적 추가 인상을 단행하기보다, 지표를 점검하며 금리는 중립적 긴축 수준에서 유연하게 운용하고 취약차주는 채무조정·선별적 정책금융으로 분리 대응하는 것이 최적 해법입니다.", "script1m": "저는 한국은행이 2027년 통화신용정책에서 ‘추가 인상’ 문구를 뺀 것은 긴축 종료가 아니라 물가와 금융안정 사이의 정교한 균형 잡기라고 봅니다. 현재 2027년 물가 전망치가 2.4%로 목표를 웃돌고 수도권 집값 상승 기대와 외환 변동성도 여전하기 때문에 조기 인하 기대를 경계할 필요가 있습니다. 다만 취약 자영업자 연체율이 12.5%를 넘는 만큼, 일률적 추가 긴축보다는 지표를 확인하며 결정하는 유연한 기조를 유지하고 취약부문은 선별적 채무조정과 거시건전성 규제로 병행 대응하는 것이 가장 타당합니다.", "script2m": "저는 한국은행이 2026년 12월 27일 발표한 2027년 통화신용정책 운영방향에서 ‘추가 인상’ 문구를 제외한 것을 두고, 긴축의 성급한 종료가 아니라 데이터 의존적 균형 전략으로의 전환이라고 평가합니다. 첫째, 물가와 기대인플레이션 측면에서 2027년 물가 전망치가 2.4%로 목표치인 2.0%를 웃돌고 있습니다. 누적된 비용 압력이 남아 있는 국면에서 조기 인하 신호를 주면 기대인플레이션이 다시 흔들리고 수도권 주택시장과 외환시장의 쏠림도 커질 수 있습니다. 둘째, 금융안정과 실물경제 양극화를 함께 봐야 합니다. 2026년 하반기 세 차례 금리 인상의 파급효과가 내년 실물에 시차를 두고 반영될 예정이며, 취약 자영업자 연체율은 12.54%로 비취약층의 16배를 넘었습니다. 물론 물가 안정을 위해 추가 인상이 필요하다는 반론도 설득력이 있습니다. 다만 중앙은행은 단일 지표에 기계적으로 반응하기보다 금리 수단은 물가 경로에 맞추고, 자산가격과 가계부채는 DSR 등 거시건전성 정책으로, 취약차주는 채무조정과 선별적 금융지원으로 분리 대응하는 폴리시 믹스를 강화해야 합니다. 결국 2027년 통화정책의 성패는 긴축이냐 완화냐의 이분법이 아니라 정교한 데이터 점검과 시장과의 일관된 소통에 달려 있습니다.", "questions": [{"q": "물가 전망이 2.4%인데 금통위가 ‘추가 인상’ 문구를 뺀 진짜 이유는 무엇이라 보나요?", "a": "키워드: 파급시차 점검(0.75%p 인상분 반영), 취약차주·비은행권 연체 부담, 경직된 포워드 가이던스 지양 및 데이터 의존적 유연성 확보."}, {"q": "물가안정과 금융안정이 충돌할 때 중앙은행의 우선순위 원칙은?", "a": "키워드: 중기 물가안정은 법정 핵심 책무 → 기준금리는 물가 경로 중심, 부문별 금융불균형은 DSR·LTV·경기대응완충자본(CCyB) 등 거시건전성 수단으로 분리 대응(폴리시 믹스)."}, {"q": "환율 변동성이 확대되면 기준금리 결정에 어떤 제약이 생기나요?", "a": "키워드: 내외금리차→자본유출·수입물가 전이 경로. 단, 환율 수준 자체의 방어보다 물가 및 금융안정에 미치는 파급효과를 중심으로 판단."}, {"q": "2027년 경제성장률 4.1% 전망에도 내수 체감이 약한 이유와 시사점은?", "a": "키워드: 수출·첨단산업·대기업 중심 성장 vs 중소기업·자영업 내수 부진의 K자 양극화. 평균 지표만으로 긴축 강도를 일괄 결정해서는 안 됨."}, {"q": "데이터 의존적 소통의 부작용은 무엇이며 어떻게 보완할 수 있나요?", "a": "키워드: 시장의 단기 지표 과민반응·금리 변동성 확대 우려. 보완책으로 조건부 시나리오 제시와 중장기 물가 목표 수렴 경로 설명 강화."}], "concepts": [{"term": "테일러 준칙 (Taylor Rule)", "def": "인플레이션 갭과 GDP 갭을 결합해 적정 명목기준금리를 산출하는 통화정책 준칙."}, {"term": "물가안정 vs 금융안정", "def": "물가 억제를 위한 금리 인상이 취약차주 부실·자산가격 급락을 부를 수 있는 상충관계."}, {"term": "포워드 가이던스", "def": "중앙은행이 향후 정책 방향을 미리 소통해 시장의 기대와 장기금리를 유도하는 수단."}, {"term": "폴리시 믹스 (Policy Mix)", "def": "통화정책(금리)·거시건전성 규제·재정정책을 역할별로 조합해 상충관계를 줄이는 전략."}]}, {"id": "stress-dsr", "agency": "금융위원회", "relatedAgencies": ["금융감독원", "한국은행"], "category": "건전성·리스크", "dateLabel": "2026-12 운영방향", "isNew": false, "sourceRef": "금융위원회 가계부채 점검회의·스트레스 DSR 3단계 행정지도(2026)", "title": "가계부채 관리와 스트레스 DSR 3단계 강화·지방 유예 연장", "summary": ["2026년 3분기 말 가계신용은 2,030.5조 원(+3.3%)으로, 10~11월 두 달간 집단대출을 중심으로 12.2조 원 재증가했습니다.", "2025년 7월 시행된 3단계 스트레스 DSR은 기본 스트레스 금리 1.5%를 반영하되, 수도권·규제지역 주담대는 하한 3.0%를 적용하고 1주택자 수도권 전세대출 이자상환분도 DSR에 포함합니다.", "비수도권(지방) 주담대에 대한 2단계 적용 유예는 2026년 12월 발표로 2027년 6월 30일까지 재연장되었습니다.", "부채 총량 억제라는 원칙과 무주택 실수요자 주거 사다리·지방 부동산 경기 방어 사이의 균형이 핵심 논점입니다."], "stats": [{"label": "가계신용 잔액(2026.3Q)", "value": "2,030.5조 원 (전년비 +3.3%)", "type": "verified"}, {"label": "10~11월 가계대출 증가액", "value": "두 달간 +12.2조 원 (집단대출 주도)", "type": "verified"}, {"label": "스트레스 금리 하한·기본", "value": "기본 1.5% / 수도권·규제지역 주담대 3.0%", "type": "verified"}, {"label": "지방 주담대 2단계 유예", "value": "2027년 6월 30일까지 연장", "type": "verified"}], "proLabel": "DSR 예외 축소 및 엄격한 상환능력 규제 강화", "pro": ["미래 금리 상승 위험을 사전에 반영해 차주의 상환능력을 보수적으로 평가하므로 연체 전이와 소비 위축을 예방하는 가장 실효적인 수단입니다.", "전세대출·정책모기지·온라인투자연계금융업 등 예외 구간을 넓히면 규제의 풍선효과로 가계부채 총량 관리가 무력화됩니다.", "변동금리보다 혼합·주기·고정금리에 낮은 적용비율을 부과해 금융시스템 전체의 금리리스크 구조를 개선하는 유인이 작동합니다."], "conLabel": "실수요·지방경기 고려한 탄력적 차등 운영", "con": ["자기자본이 부족한 2030 청년·신혼부부의 주택 구입 문턱이 지나치게 높아져 자산 격차가 고착화될 수 있습니다.", "미분양과 가격 침체가 이어지는 비수도권에 수도권과 동일한 강도의 규제를 적용하면 지역 건설·내수 경기가 위축됩니다.", "은행권 한도 축소 시 비은행권·고금리 신용대출이나 사적 금융으로 수요가 이동해 취약차주의 이자 부담이 오히려 커질 수 있습니다."], "rebuttal": "실수요자 보호가 필요하다고 해서 DSR 원칙 자체를 완화하면 장기적으로 차주가 감당하기 어려운 부채를 떠안게 됩니다. 대신 수도권 고가·다주택·갭투자 구간에는 엄격한 총량·이자상환 기준을 유지하고, 지방의 한시적 유예에는 명확한 종료·정상화 로드맵을 달며 무주택 청년층에는 장기 고정금리 상품으로 예측 가능성을 높이는 것이 균형 잡힌 접근입니다.", "script1m": "저는 스트레스 DSR 강화가 가계부채의 질적 개선을 위해 반드시 필요하지만, 지역과 실수요 여건을 반영한 차등 운영이 병행돼야 한다고 생각합니다. 현재 가계신용이 2,030조 원을 넘고 집단대출을 중심으로 증가세가 다시 커진 만큼, 미래 금리 상승 위험을 미리 반영해 상환능력 내 대출을 유도하는 원칙은 흔들리지 않아야 합니다. 다만 비수도권 주택시장 유예 연장처럼 지역별 경기 온도 차를 고려하고, 무주택 청년층의 생애최초 수요에는 고정금리 인센티브를 정교하게 설계하는 것이 현실적 해법입니다.", "script2m": "가계부채 관리에서 스트레스 DSR 3단계는 단순한 대출 억제가 아니라 미래 금리 변동 위험을 현재 한도에 내재화하는 핵심 거시건전성 안전장치입니다. 2026년 3분기 가계신용은 2,030조 원을 넘어섰고, 10~11월 두 달 사이에도 집단대출을 중심으로 12.2조 원이 늘어나며 관리의 고삐를 늦추기 어려운 상황입니다. 특히 변동금리보다 혼합형·주기형·고정금리 대출의 스트레스 금리 반영 비율을 낮춤으로써 가계부채의 금리 구조를 안정화하는 효과도 큽니다. 물론 현금이 부족한 청년 실수요자의 주거 사다리가 약화되고 비수도권 시장의 침체가 심화된다는 우려도 타당합니다. 그래서 금융당국이 수도권·규제지역 주담대에는 3.0% 하한을 적용하면서 비수도권에는 2027년 상반기까지 2단계 유예를 연장한 차등 전략이 의미가 있습니다. 다만 유예가 반복되면 정책 신뢰도와 예측 가능성이 떨어지므로, 미분양 추이와 거래량 등 객관적 지표를 기준으로 단계적 정상화 일정을 미리 공유해야 합니다. 핵심은 예외를 무분별하게 넓히지 않으면서 고정금리 전환과 실수요 지원으로 풍선효과를 차단하는 것입니다.", "questions": [{"q": "지방 주담대 유예를 2027년 6월까지 재연장한 것은 정책 일관성 훼손 아닌가요?", "a": "키워드: 부문별·지역별 리스크 비례 대응(수도권 과열 vs 지방 침체). 단, 유예 반복에 따른 도덕적 해이를 막기 위해 객관적 종료 기준(출구 전략) 명시 필요."}, {"q": "전세대출을 DSR에 전면 편입하면 서민 주거비가 급등하지 않을까요?", "a": "키워드: 갭투자·고가 전세 등 1주택자 수도권 구간부터 단계 적용 + 보증비율 정상화 + 취약 무주택자 주거바우처·월세 지원 병행."}, {"q": "GDP 대비 가계신용 비율이 내려갔는데(2026.2Q 81.1%) 왜 계속 규제해야 하나요?", "a": "키워드: 명목GDP 성장으로 비율은 개선됐으나 절대 규모 증가와 비은행·취약차주 연체율 등 분포의 꼬리 위험(tail risk) 여전."}, {"q": "온투업·2금융권으로 대출 수요가 이동하는 풍선효과 대책은?", "a": "키워드: 전 금융권 동일 LTV·한도 규제 적용, 사업자대출 용도 외 유용 전수 점검 강화, 차주별 통합 모니터링."}, {"q": "변동금리에서 고정금리로 유도할 때 은행이 부담하는 금리리스크는 어떻게 관리하나요?", "a": "키워드: 커버드본드·MBS 발행 확대, 주금공 연계 장기 고정금리 구조, 금리스왑 등 자산부채종합관리(ALM) 고도화."}], "concepts": [{"term": "스트레스 DSR", "def": "연소득 대비 모든 대출의 원리금 상환액 비율에 미래 금리 상승분(가산금리)을 반영해 한도를 계산하는 규제."}, {"term": "풍선효과", "def": "특정 업권·상품 규제 강화 시 자금 수요가 규제가 느슨한 비은행권이나 우회 대출로 이동하는 현상."}, {"term": "디레버리징 (Deleveraging)", "def": "과도하게 누적된 부채 비중을 점진적으로 축소해 재무 건전성을 회복하는 과정."}, {"term": "자산부채종합관리 (ALM)", "def": "자산과 부채의 만기·금리 구조 불일치를 관리해 금리 변동·유동성 위험을 통제하는 기법."}]}, {"id": "nim-cut", "agency": "금융감독원", "relatedAgencies": ["한국은행", "금융위원회"], "category": "건전성·리스크", "dateLabel": "2026-12 금안보고서", "isNew": false, "sourceRef": "한국은행 「2026년 하반기 금융안정보고서」(2026.12.23)", "title": "금리 변동 국면의 은행권 순이자마진(NIM)·기업대출 건전성 대응", "summary": ["금리 변동성이 큰 국면에서 변동금리 비중이 높은 대출금리가 예금금리보다 빠르게 움직여 은행권 순이자마진(NIM) 관리가 어려워집니다.", "2026년 3분기 가계대출 연체율은 은행(0.41%)이 낮지만 비은행(2.28%)이 높고, 기업대출 연체율은 2.61%로 장기평균(1.65%)을 크게 웃돕니다.", "상장 대기업 이자보상배율은 18.3배인 반면 상장 중소기업은 -0.1배(영업적자)로 기업 규모 간 극심한 양극화가 확인됐습니다.", "은행권이 이자이익 의존도를 줄이고 비이자이익을 늘리되, 무리한 위험자산 확대 없이 손실흡수력을 유지하는 것이 핵심 과제입니다."], "stats": [{"label": "가계대출 연체율(은행/비은행)", "value": "은행 0.41% vs 비은행 2.28%", "type": "verified"}, {"label": "기업대출 연체율(2026.3Q)", "value": "2.61% (장기평균 1.65%, 비은행 6.73%)", "type": "verified"}, {"label": "이자보상배율(대기업/중소기업)", "value": "대기업 18.3배 vs 중소기업 -0.1배", "type": "verified"}, {"label": "이자보상배율 1배 미만 상장사", "value": "43.7% (직전 41.6%)", "type": "verified"}], "proLabel": "비이자·WM·글로벌 수익원 다변화 적극 추진", "pro": ["금리 하락이나 규제 강화 시 예대마진에 과도하게 의존하는 수익 구조는 변동성이 크므로 자산관리(WM)·퇴직연금·외환·IB 수수료를 키워야 합니다.", "초고령화·자본시장 확대 흐름에 맞춰 퇴직연금 운용 수익률 경쟁력과 자산배분 자문 역량을 강화하면 안정적 기반을 확보할 수 있습니다.", "디지털·AI 심사 자동화를 통해 영업비용(CIR)을 낮추면 마진 축소 압력을 구조적으로 흡수할 수 있습니다."], "conLabel": "위험자산 확대 경계·자본비율 및 충당금 최우선", "con": ["마진 방어를 위해 중저신용·해외 대체투자 등 고위험 자산을 급격히 늘리면 경기 둔화 시 대규모 대손비용으로 직결됩니다.", "단기 수수료 실적을 위한 고난도 상품 판매 압박은 불완전판매와 소비자 신뢰 훼손(평판리스크)을 재발시킬 수 있습니다.", "보통주자본비율(CET1)과 대손충당금 적립률, 저원가성 핵심예금 확보가 공격적 외형 성장보다 선행돼야 합니다."], "rebuttal": "비이자이익 확대가 곧 고위험 상품 판매를 뜻하는 것은 아닙니다. 고난도 파생상품 수수료가 아니라 고객의 장기 자산 형성과 연계된 퇴직연금·신탁·외환·기업 자문 중심의 건전한 비이자 수익을 키우는 동시에, 현금흐름 기반 여신 심사와 선제적 충당금 적립으로 건전성 방파제를 높여야 합니다.", "script1m": "금리 인하 국면에서 은행권은 단기 마진 방어에 매달리기보다 수익원 다변화와 건전성 관리의 균형을 맞춰야 합니다. 대출금리가 예금금리보다 먼저 반응해 순이자마진이 축소되면 이자이익 의존도가 높은 국내 은행의 수익성이 흔들릴 수밖에 없습니다. 하지만 수익을 메우려 고위험 자산을 급격히 키우면 중소기업 연체 상승 국면에서 대규모 대손부담이 커집니다. 따라서 자산관리와 퇴직연금 등 안정적 비이자이익을 꾸준히 늘리면서, 핵심예금 확대와 선제적 충당금 적립으로 손실흡수력을 지키는 전략이 가장 바람직합니다.", "script2m": "은행권은 지금 수익성 다변화와 자산건전성 방어라는 두 가지 시험대에 동시에 올라 있습니다. 금리가 내려가는 국면에서는 변동금리 비중이 높은 대출금리가 만기가 고정된 정기예금보다 먼저 재조정돼 순이자마진 축소 압력이 불가피합니다. 동시에 2026년 3분기 기업대출 연체율은 2.61%로 장기평균을 크게 웃돌고 있으며, 상장 대기업의 이자보상배율이 18.3배인 반면 중소기업은 마이너스 0.1배로 양극화가 극심합니다. 따라서 이자이익 축소를 메우려고 위험가중자산을 무리하게 늘리는 대응은 위험합니다. 저는 은행권이 두 축으로 나아가야 한다고 봅니다. 첫째, 고난도 상품 위주가 아닌 퇴직연금·자산관리·글로벌 무역금융·전환금융 자문 같은 부가가치형 비이자이익을 확대하고 디지털화로 비용효율성을 높여야 합니다. 둘째, 여신에서는 담보 위주 관행을 벗어나 현금흐름과 기술력을 정밀 평가하고, 대손충당금과 보통주자본비율을 선제적으로 관리해 경기 충격에 대비해야 합니다.", "questions": [{"q": "금리 인하기에 왜 통상 대출금리가 예금금리보다 먼저 떨어지나요?", "a": "키워드: 재조정 시차(repricing gap). 변동금리·단기 준거금리(COFIX·금융채) 연동 대출 vs 6~12개월 만기 고정 정기예금 구조."}, {"q": "이자보상배율 1배 미만 상장사가 43.7%인데 은행 여신 심사는 어떻게 바뀌어야 하나요?", "a": "키워드: 일시적 유동성 위기 기업(선별적 유동성·채무조정) vs 구조적 한계기업(선제적 구조조정·충당금 적립)의 이원화 접근."}, {"q": "비은행권 연체율(기업 6.73%, 가계 2.28%) 급등이 시중은행에 전이되는 경로는?", "a": "키워드: 한도대출·신용공여·PF 채무보증, 도매자금 조달 위축, 그룹 내 계열사 평판 및 유동성 지원 부담."}, {"q": "은행의 ‘이자장사’ 비판을 줄이면서 수익성을 유지하는 전략은?", "a": "키워드: 예대금리차 투명 공시, 고객 수익 연동형 WM·연금 수수료 확대, 생산적 기업금융·디지털 비용절감(CIR 개선)."}, {"q": "CET1 비율 관리와 기업대출 확대가 충돌할 때 우선순위는?", "a": "키워드: 위험가중자산(RWA) 대비 수익성(RORWA) 높은 부문으로 자원 재배분, 비핵심 자산 매각·유동화 활용."}], "concepts": [{"term": "순이자마진 (NIM)", "def": "이자수익에서 이자비용을 뺀 순이자이익을 총수익자산으로 나눈 은행의 핵심 수익성 지표."}, {"term": "이자보상배율", "def": "영업이익을 이자비용으로 나눈 비율로, 1 미만이면 영업이익으로 이자조차 감당하기 어려운 상태."}, {"term": "보통주자본비율 (CET1)", "def": "위험가중자산(RWA) 대비 손실흡수력이 가장 높은 보통주자본의 비율."}, {"term": "RORWA", "def": "위험가중자산 대비 수익률로, 자본효율성 기반의 여신·투자 배분 기준."}]}, {"id": "pf-restructuring", "agency": "금융감독원", "relatedAgencies": ["예금보험공사", "한국은행"], "category": "건전성·리스크", "dateLabel": "2026-12 금안보고서", "isNew": false, "sourceRef": "한국은행 「2026년 하반기 금융안정보고서」(2026.12.23)", "title": "부동산 PF 부실 정리 및 시장안정 vs 도덕적 해이", "summary": ["금융권 부동산 PF 위험노출액(익스포저)은 2023년 말 231.1조 원에서 2026년 6월 말 168.8조 원으로 27% 축소됐습니다.", "그러나 PF 대출 연체율은 2024년 6월 3.6%에서 2026년 6월 4.6%로 상승했고, 특히 증권사 PF 연체율은 29.7%에 달했습니다.", "비수도권 연체율(4%대)이 수도권(2.3%)보다 높고 채무보증 규모는 29.3조 원으로 2010년 이후 최대치를 기록했습니다.", "연쇄 부도·신용경색을 막는 유동성 공급과 부실 사업장 경·공매 정리를 통한 모럴해저드 차단 사이의 균형이 핵심입니다."], "stats": [{"label": "PF 익스포저(2026.06 말)", "value": "168.8조 원 (2023년 말 대비 -27%)", "type": "verified"}, {"label": "전체 PF 대출 연체율", "value": "4.6% (2년 전 3.6%)", "type": "verified"}, {"label": "증권사 PF 연체율", "value": "29.7% (비수도권 4%대 vs 수도권 2.3%)", "type": "verified"}, {"label": "PF 채무보증 규모", "value": "29.3조 원 (2010년 이후 최대)", "type": "verified"}], "proLabel": "적극적 정책지원·질서 있는 연착륙 우선", "pro": ["PF 부실이 건설사 도산과 제2금융권 신용경색으로 전이되면 시스템 리스크의 사회적 비용이 공적 지원 비용을 훨씬 상회합니다.", "일시적 유동성 경색을 겪는 사업성 양호 사업장까지 무너지면 향후 주택공급 절벽과 전월세 시장 불안으로 이어집니다.", "정책금융기관의 보증·선별 매입은 민간 자본이 재진입할 수 있는 가격 발견과 시장 신뢰의 마중물 역할을 합니다."], "conLabel": "엄격한 손실분담·도덕적 해이 차단 우선", "con": ["저자기자본·고레버리지 구조로 이익을 취한 시행사·시공사·대주단을 공적 자금으로 구제하면 다음 호황기에 같은 위험 추구가 반복됩니다.", "만기연장으로 부실을 미루면 좀비 사업장이 자본을 잠식해 정상 사업장으로 자금이 흐르는 시장의 자정 기능을 해칩니다.", "엄격한 사업성 평가와 대주주 감자·대손상각 등 자기책임 원칙이 선행돼야 납세자 수용성과 시장 규율이 유지됩니다."], "rebuttal": "시장안정은 곧 ‘무조건 구제’가 아닙니다. 핵심 원칙은 ‘시스템은 지키되 부실 주체는 책임진다’는 것입니다. 정상 사업장에는 선별적 유동성을 공급하되, 회생 불가능한 사업장은 할인된 시장가격으로 경·공매 정리하고 시행사 자기자본비율 상향 등 구조 개편을 병행해야 반복되는 PF 위기를 끊을 수 있습니다.", "script1m": "부동산 PF 부실 정리는 시장안정을 명분으로 구조를 미루는 것도, 충격 관리를 포기하는 것도 모두 위험합니다. 전체 익스포저는 줄었지만 연체율이 4.6%로 오르고 비수도권과 증권사 부실이 두드러진 만큼, 이제는 ‘질서 있는 옥석 가리기’가 핵심입니다. 사업성이 충분하지만 일시적 유동성이 막힌 정상 사업장에는 선별적으로 자금을 공급하되, 회생이 어려운 부실 사업장은 경·공매와 대주주 손실분담으로 과감히 정리해야 도덕적 해이를 막고 향후 주택공급의 연속성도 안정적으로 지킬 수 있습니다.", "script2m": "한국 부동산 PF 문제는 양적 축소가 이뤄졌음에도 질적 취약성이 남아 있다는 점이 핵심입니다. 2026년 6월 말 기준 전체 PF 익스포저는 168.8조 원으로 2023년 말보다 27% 줄었지만, 연체율은 오히려 4.6%로 올랐고 증권사 연체율은 29.7%, 채무보증 규모는 29.3조 원으로 2010년 이후 최대를 기록했습니다. 저는 이 상황에서 시장안정과 모럴해저드 방지 중 어느 한쪽만 택하는 것은 해법이 아니라고 봅니다. 첫째, 사업성이 양호하지만 일시적 자금경색을 겪는 사업장에는 금융지원과 보증을 통해 주택공급 절벽을 막아야 합니다. 둘째, 회생 가능성이 낮은 부실 사업장은 만기연장으로 시간을 끌지 말고 경·공매와 재구조화로 신속히 정리하며, 대주단과 시공사의 명확한 손실분담을 전제로 해야 합니다. 장기적으로는 시행사의 낮은 자기자본비율 관행을 고치고 리츠 등 에쿼티 투자 중심 구조로 전환해야 위기 재발을 근본적으로 차단할 수 있습니다.", "questions": [{"q": "‘대마불사’ 비판을 피하며 정책금융을 투입하는 구체적 조건은?", "a": "키워드: 선순위·후순위 명확한 손실분담, 경영진 책임 추궁, 시장가격(할인) 매입, 회수·출구 계획 사전 확정."}, {"q": "한국 PF가 유독 위기에 취약한 구조적 원인은 무엇인가요?", "a": "키워드: 시행사 초저자기자본(보통 3~5%), 시공사 책임준공·채무보증 쏠림, 단기 브릿지론 차환 구조. 해법은 자기자본비율 상향·에쿼티 활성화."}, {"q": "증권사 PF 연체율 29.7%의 원인과 감독상 대응 방안은?", "a": "키워드: 후순위·중순위 브릿지론 및 비수도권 비중 높음. 대응은 충당금 적립 지도, 유동성 비율(NCR) 정밀 점검, 채무보증 총량 관리."}, {"q": "비수도권 사업장 정리 시 지역 건설사 연쇄 도산 우려는?", "a": "키워드: 공실·미분양 해소를 위한 임대주택·공공매입 연계, 고용·하도급 보호 장치 병행, 정상 사업장 보증 지원 집중."}, {"q": "PF 익스포저 감소에도 연체율이 오르는 ‘분모 효과’를 어떻게 설명하나요?", "a": "키워드: 우량 사업장은 상환·본PF 전환으로 빠져나가고 부실·장기 지연 사업장만 남아 연체율이 상승하는 잔존효과."}], "concepts": [{"term": "도덕적 해이 (Moral Hazard)", "def": "손실을 공적 부문이 떠안을 것이라는 기대 때문에 민간이 과도한 위험을 추구하는 현상."}, {"term": "브릿지론 vs 본 PF", "def": "토지 매입·인허가 단계의 고금리 단기대출과 착공·분양 이후 장기 건설금융."}, {"term": "시스템 리스크", "def": "개별 금융사·사업장 부실이 상호연계성을 타고 금융시스템 전반의 기능 마비로 전이되는 위험."}, {"term": "책임준공·채무보증", "def": "시공사가 기한 내 완공을 약속하고 미이행 시 채무인수 등을 부담하는 한국형 PF 신용보강 관행."}]}, {"id": "network-ai", "agency": "금융위원회", "relatedAgencies": ["금융감독원", "한국은행"], "category": "디지털·정책", "dateLabel": "2026-11-05 혁신방안", "isNew": false, "sourceRef": "금융위원회 「전 금융권 보안체계 혁신방안」(2026.11.05)", "title": "금융권 망분리 완화·생성형 AI 도입과 금융보안 균형", "summary": ["2024년 망분리 개선 로드맵 이후 2026년 4월 SaaS 망분리 예외가 시행됐고, 단순 생성형 AI 모델 변경 시 혁신금융서비스 절차가 간소화됐습니다.", "보안 목적 AI 망분리 한시 완화는 49개사에서 75개사로 확대됐으며, 11월에는 대체통제 전제 상시 제도화 및 전면해제 TF 구성이 발표됐습니다.", "반면 한국은행 하반기 금융안정보고서는 AI 투자 불확실성과 AI를 악용한 해킹·사이버 위협을 새로운 금융안정 리스크로 지목했습니다.", "디지털 혁신 속도와 개인신용정보 보호·사이버 복원력 사이의 균형 설계가 핵심 쟁점입니다."], "stats": [{"label": "SaaS 망분리 예외 시행", "value": "2026년 4월 20일 (개인신용정보 제외)", "type": "verified"}, {"label": "보안 목적 AI 완화 대상", "value": "49개사 → 75개사 확대 (1년 한시→상시 추진)", "type": "verified"}, {"label": "전면해제 TF 발표", "value": "2026년 11월 5일 전 금융권 보안체계 혁신방안", "type": "verified"}, {"label": "주요 리스크 경고", "value": "AI 악용 해킹·공급망 위협 (한은 금안보고서)", "type": "verified"}], "proLabel": "망분리 규제 혁신·자율보안 체계 전환", "pro": ["획일적 물리적 망분리는 글로벌 클라우드·최신 생성형 AI 도입을 지연시켜 국내 금융산업의 경쟁력과 소비자 편익을 저해합니다.", "경계 중심 방어에서 제로 트러스트(Zero Trust)와 AI 기반 이상탐지 등 다층적 대체통제로 옮겨야 고도화된 해킹에 능동 대응할 수 있습니다.", "위험도가 낮은 단순 모델 변경을 즉시 허용하는 비례적 규제(risk-based regulation)가 혁신 생태계에 필수적입니다."], "conLabel": "개인신용정보 보호·단계적 신중한 완화", "con": ["외부 클라우드·LLM 연동 구간이 넓어지면 프롬프트 인젝션, 데이터 유출, 공급망 침해로 대규모 금융사고가 발생할 수 있습니다.", "생성형 AI의 환각(hallucination)과 설명가능성 부족은 신용평가·상담·자문에서 소비자 피해와 불공정 차별로 이어집니다.", "보안 인력·예산이 취약한 중소 금융사는 자율보안 전환 과정에서 사각지대가 확대될 수 있습니다."], "rebuttal": "망을 물리적으로 끊어두는 것만으로 안전한 시대는 지났습니다. 다만 개인신용정보 처리 구간까지 한꺼번에 개방하기보다는, 대체통제·최소권한·실시간 모니터링 검증을 통과한 업무부터 단계적으로 허용하고 대형사와 중소 금융사 간 공동 보안 인프라로 격차를 메워야 합니다.", "script1m": "저는 금융권 망분리 규제를 경직된 사전 금지에서 책임 기반의 자율보안으로 전환하되, 개인신용정보 구간은 엄격히 통제하는 단계적 완화가 맞다고 봅니다. 글로벌 금융환경에서 생성형 AI와 클라우드 활용을 막으면 국내 금융산업의 경쟁력이 떨어지고 소비자 편익도 크게 제약됩니다. 다만 AI를 악용한 사이버 위협과 모델 오류 위험이 커진 만큼, 외부 연동은 대체통제와 제로 트러스트 검증을 통과한 업무부터 허용하고 중소 금융사의 보안 역량 격차를 메우는 공동 대응체계를 반드시 병행해야 합니다.", "script2m": "금융권 망분리 규제는 그동안 외부 해킹을 막는 방파제 역할을 해왔지만, 생성형 AI와 클라우드 기반 서비스가 금융 경쟁력의 핵심이 된 지금은 패러다임 전환이 필요합니다. 금융위원회 역시 2026년 4월 SaaS 예외 시행과 AI 모델 변경 간소화에 이어 11월에는 대체통제를 전제로 한 상시 제도화와 망분리 전면해제 TF 구성을 발표했습니다. 저는 이 방향에 찬성하되 철저한 단계별 안전장치를 강조하고 싶습니다. 첫째, 경계 중심 보안에서 벗어나 제로 트러스트, 암호화, 최소권한 부여, 실시간 유출 모니터링을 갖춘 업무부터 선별적으로 개방해야 합니다. 둘째, 고유식별정보와 개인신용정보 처리 구간은 사고 시 피해가 회복 불가능하므로 엄격한 통제를 유지해야 합니다. 셋째, AI 모델의 환각이나 편향으로 소비자 피해가 발생할 경우 최종 법적 책임은 금융회사에 귀속된다는 거버넌스 원칙을 확립하고, 중소형 금융사의 보안 격차를 메우는 공동 보안평가 체계가 뒷받침돼야 합니다.", "questions": [{"q": "망분리를 완화했을 때 과거 대형 해킹 사고가 재발하지 않는다고 볼 수 있나요?", "a": "키워드: 내부자·공급망 공격엔 경계 보안도 한계. 다중인증(MFA), 데이터 비식별화, 이상거래 실시간 탐지, 모의해킹 등 다층 대체통제 필수."}, {"q": "생성형 AI의 오안내나 신용평가 오류에 대한 법적 책임 주체는?", "a": "키워드: AI는 보조 도구일 뿐 최종 책임은 금융회사. 모델 위험관리(MRM), 설명가능성 검증, 인간 최종 승인(Human-in-the-loop) 의무화."}, {"q": "중소 금융회사와 대형 시중은행 간 보안 역량 격차 해법은?", "a": "키워드: 금융보안원 등 공동 인프라 기반 표준 평가·위협정보 공유, 내부망 오픈소스 AI 가이드라인 보급, 비례적 규제 적용."}, {"q": "온프레미스(내부 설치형) AI와 외부 상용 AI의 장단점은?", "a": "키워드: 온프레미스(보안·데이터 주권 강점, 비용·성능 한계) vs 외부 상용 AI(최신 성능·확장성, 외부 통신·유출 리스크) → 업무별 하이브리드 구성."}, {"q": "보안 목적 AI 망분리 완화가 일반 업무 AI 완화보다 먼저 추진된 이유는?", "a": "키워드: 공격자의 AI 활용에 맞선 방어 역량 확보가 시급하며, 개인신용정보보다 시스템 로그 등 민감도가 상대적으로 낮은 영역에서 실증 가능."}], "concepts": [{"term": "제로 트러스트 (Zero Trust)", "def": "내부망 접속도 무조건 신뢰하지 않고 모든 사용자·기기·데이터 요청을 지속 검증하는 보안 모델."}, {"term": "프롬프트 인젝션", "def": "AI에 악의적 지시문을 삽입해 비인가 정보 유출이나 오동작을 유도하는 사이버 공격."}, {"term": "비대칭 정보·설명가능성", "def": "AI 판단 근거가 불투명하면 소비자와 감독당국이 위험을 검증하기 어려워지는 문제."}, {"term": "금융규제 샌드박스", "def": "혁신금융서비스에 대해 일정 조건·기간 하에 기존 규제를 유예해 안전성을 검증하는 제도."}]}, {"id": "kdic-100m", "agency": "예금보험공사", "relatedAgencies": ["금융위원회", "한국은행"], "category": "건전성·리스크", "dateLabel": "2025-09 시행·2026 점검", "isNew": false, "sourceRef": "금융위원회·예금보험공사 예금보호한도 1억 원 상향(2025.09.01 시행)", "title": "예금자보호한도 1억 원 상향 효과와 2028년 예금보험료율 개편", "summary": ["2025년 9월 1일부터 2001년 이후 24년 만에 예금자보호한도가 금융회사별 1인당 5천만 원에서 1억 원으로 상향 시행됐습니다.", "은행·저축은행·보험·금투업권 및 퇴직연금(DC·IRP)·연금저축·사고보험금(별도 한도 1억 원) 등이 보호 대상에 포함됩니다.", "새로운 예금보험료율은 외환위기 공적자금 상환용 특별기여금 납부(2027년 말 종료) 등을 감안해 2028년 납입분부터 적용할 방침입니다.", "디지털 뱅크런 억제 효과와 저축은행 등으로의 자금 쏠림·보험료 부담 전가 우려가 동시에 논의되고 있습니다."], "stats": [{"label": "예금자보호한도 상향", "value": "5천만 원 → 1억 원 (2025.09.01, 24년 만)", "type": "verified"}, {"label": "적용 기준", "value": "금융회사별·1인당 원리금 합산 1억 원", "type": "verified"}, {"label": "별도 보호 한도", "value": "퇴직연금(DC·IRP)·연금저축·사고보험금 각 1억 원", "type": "verified"}, {"label": "신규 예금보험료율 적용", "value": "2028년 납입분부터 (특별기여금 2027년 말 종료)", "type": "verified"}], "proLabel": "금융안정 신뢰 제고·디지털 뱅크런 완화", "pro": ["24년간 고정됐던 5천만 원 한도는 1인당 소득·물가·예금 규모 증가를 반영하지 못해 현실화가 불가피했습니다.", "모바일 뱅킹으로 수초 만에 자금이 이탈하는 디지털 뱅크런 위험을 낮춰 위기 시 금융시스템 전반의 신뢰를 강화합니다.", "국민이 예금을 여러 은행에 쪼개어 관리하는 번거로움을 줄이고, 노후 대비 퇴직연금 보호 안정성을 높입니다."], "conLabel": "자금 쏠림·모럴해저드·비용 전가 우려", "con": ["고금리 저축은행 등 상대적으로 위험이 높은 업권으로 예금이 쏠려 부동산 PF 등 고위험 자산 팽창을 부추길 수 있습니다.", "예금자들이 금융회사의 건전성을 감시할 유인(시장규율)이 약화돼 도덕적 해이가 커질 위험이 있습니다.", "2028년 예금보험료율이 인상되면 금융회사가 이를 대출금리 상승·예금금리 인하로 소비자에게 전가할 우려가 있습니다."], "rebuttal": "보호한도 상향이 곧 부실 금융회사의 면죄부가 되어서는 안 됩니다. 2028년 개편되는 예금보험료율에 위험도를 더욱 정교하게 반영하는 차등보험료제를 강화해 건전성이 낮은 곳일수록 더 높은 보험료를 부담하게 만들고, 상호금융 등 업권 간 규제 차익도 함께 줄여야 합니다.", "script1m": "예금자보호한도 1억 원 상향은 24년 만의 현실화로서 디지털 뱅크런 위험을 낮추고 금융소비자의 신뢰를 높이는 긍정적 조치입니다. 다만 보호 범위가 넓어진 만큼 예금자의 시장규율이 약해지고 고금리 업권으로 자금이 쏠려 건전성 리스크가 커질 우려도 분명합니다. 따라서 2028년 적용 예정인 새 예금보험료율 체계에서는 차등보험료제를 더욱 정교화해 위험 추구가 큰 금융회사에 상응하는 비용을 부과하고, 소비자에게 비용이 전가되지 않도록 투명한 공시를 병행해야 합니다.", "script2m": "2025년 9월부터 시행된 예금자보호한도 1억 원 상향은 2001년 이후 24년 만에 이뤄진 굵직한 금융안전망 개편입니다. 저는 이 정책이 거시적 금융안정에 크게 기여한다고 보지만, 2028년 예금보험료율 개편까지 세밀한 보완이 필수적이라고 생각합니다. 긍정적 측면에서 스마트폰 하나로 자금이 순식간에 빠져나가는 디지털 뱅크런 시대에 1억 원 보호는 예금자의 불안을 잠재우고 시스템 전이 위험을 낮추는 데 효과적입니다. 퇴직연금과 연금저축을 별도 1억 원으로 보호하는 점도 고령화 시대 노후자산 안정에 부합합니다. 반면 우려도 있습니다. 보호한도 확대는 저축은행 등 고금리 업권으로의 머니무브를 자극하고, 예금자가 금융사의 부실을 경계하는 시장규율을 약화시킬 수 있습니다. 따라서 예금보험공사는 2028년 새 보험료율 산정 시 자산건전성과 리스크 수준을 반영한 차등보험료제 폭을 넓혀 도덕적 해이를 제어해야 합니다. 아울러 보험료 부담이 대출금리 인상으로 소비자에게 전가되지 않도록 상시 모니터링이 뒤따라야 합니다.", "questions": [{"q": "보호한도 상향 이후 저축은행으로의 자금 쏠림을 억제할 수단은?", "a": "키워드: 고위험 자산 확대 억제(PF·부동산 규제), 유동성·건전성 감독 강화, 리스크 연동 차등보험료율 확대."}, {"q": "예금보험료율 인상이 소비자에게 전가될 가능성과 대응책은?", "a": "키워드: 금리 전가 여부 공시·점검, 업권별 손익과 목표기금 규모 적정성 재산정으로 과도한 요율 인상 방지."}, {"q": "우체국 예금은 전액 보호되는데 시중은행과 형평성 문제는 없나요?", "a": "키워드: 우체국 예금은 국가 직접 보증이나 운용 범위 제한 존재. 대신 민간 금융권과 동일한 리스크 기준의 투명한 정보 제공이 중요."}, {"q": "차등보험료제란 무엇이며 어떻게 개선해야 하나요?", "a": "키워드: 금융사의 재무건전성·위험도에 따라 예금보험료를 차등 부과하는 제도. 등급 간 요율 차이를 현실화해 건전 경영 유인 강화."}, {"q": "1인당 1억 원 기준인데 원금과 이자는 어떻게 합산되나요?", "a": "키워드: 동일 금융사 내 모든 보호상품 원금+소정 이자(약정이율과 예보 공시이율 중 낮은 이율) 합산. 별도 한도 상품(퇴직연금·연금저축·사고보험금)은 각각 별도 1억 원."}], "concepts": [{"term": "뱅크런 (Bank Run)", "def": "금융회사 지급불능 우려로 예금자들이 동시에 예금을 인출해 유동성 위기를 초래하는 현상."}, {"term": "차등보험료제", "def": "금융회사의 경영상태와 위험 수준에 따라 예금보험료율을 다르게 부과해 도덕적 해이를 줄이는 제도."}, {"term": "시장규율 (Market Discipline)", "def": "예금자·투자자가 금융회사의 건전성을 평가해 자금을 배분함으로써 건전 경영을 유도하는 기능."}, {"term": "역선택 (Adverse Selection)", "def": "보호한도가 높을수록 위험도가 큰 금융회사가 고금리로 예금을 더 쉽게 유치할 수 있는 문제."}]}, {"id": "kdic-digital-bankrun", "agency": "예금보험공사", "relatedAgencies": ["금융위원회", "한국은행"], "category": "디지털·정책", "dateLabel": "2026 금융안정망", "isNew": false, "sourceRef": "예금보험공사 디지털 금융 리스크 및 신속정리체계 논의(2025~2026)", "title": "디지털 뱅크런·SNS 루머 확산 시 신속정리체계와 예금보험 대응", "summary": ["모바일 앱과 SNS를 통한 정보 확산 속도가 빨라지면서, 전통적 점포 대기형과 달리 수시간~수일 만에 대규모 예금이 빠져나가는 디지털 뱅크런 위험이 부각됐습니다.", "국내에서도 비은행권 PF 부실이나 사이버 장애·가짜뉴스가 겹칠 경우 단기 유동성 경색이 급격히 전이될 가능성이 제기됩니다.", "예금보험공사의 조기경보 강화, 신속한 예금보험금 지급 인프라(디지털 전환), 부실 정리계획(RRP)의 실효성이 핵심 쟁점입니다.", "사전 개입 강화 시의 시장 불안 자극 우려와, 사후 대응 시의 시스템 비용 증가 사이에서 정교한 판단 기준이 요구됩니다."], "stats": [{"label": "위기 전파 특성", "value": "모바일 24시간 이체·SNS 루머 결합", "type": "context"}, {"label": "예금보험 핵심 장치", "value": "RRP(자체정상화·부실정리계획)·신속지급체계", "type": "verified"}, {"label": "보호한도 기반", "value": "금융회사별 1인당 1억 원 (2025.09~)", "type": "verified"}, {"label": "비은행권 연체(참고)", "value": "기업 6.73% / 가계 2.28% (2026.3Q)", "type": "verified"}], "proLabel": "신속정리체계·실시간 유동성 모니터링 대폭 강화", "pro": ["디지털 뱅크런은 전통적 정기검사 주기로 포착하기 어렵기 때문에 실시간 자금유출·SNS 리스크 지표를 활용한 조기경보가 필수적입니다.", "부실 발생 시 영업정지부터 보험금 가지급·계약이전까지의 시간을 획기적으로 단축해야 예금자 공황과 타 금융사 전이를 막을 수 있습니다.", "대형·복합 금융그룹뿐만 아니라 중견·비은행권까지 정리계획(RRP) 실효성을 높이면 공적 자금 투입 가능성을 줄일 수 있습니다."], "conLabel": "과도한 사전 개입·낙인효과 및 비용 부담 우려", "con": ["당국의 조기경보·특별점검이 외부에 노출되면 오히려 ‘부실 금융사’라는 낙인효과(stigma effect)를 낳아 뱅크런을 촉발할 수 있습니다.", "비핵심·중소형사까지 과도한 유동성 규제와 정리계획 의무를 부과하면 영업비용 상승과 자금공급 위축으로 이어집니다.", "중앙은행의 최종대부자 기능(긴급유동성)과 예금보험공사의 정리 기능 간 역할 경계가 모호해지면 책임 회피와 지연이 생깁니다."], "rebuttal": "디지털 위기는 ‘속도’가 곧 비용입니다. 따라서 당국의 조기 점검은 철저히 비공개·데이터 기반으로 운영해 낙인효과를 최소화하되, 일단 임계점을 넘으면 한국은행의 긴급유동성 지원과 예금보험공사의 신속정리(P&A·가교금융)가 지체 없이 연계되는 매뉴얼을 평시에 훈련해 두어야 합니다.", "script1m": "모바일 뱅킹과 SNS가 일상화된 시대에는 사소한 루머도 수시간 만에 디지털 뱅크런으로 번질 수 있어, 예금보험공사의 역할이 사후 지급에서 실시간 예방과 신속정리로 확장돼야 합니다. 물론 과도한 사전 개입이 시장에 낙인효과를 줄 우려는 경계해야 합니다. 따라서 평소에는 비공개 데이터 기반 조기경보와 신속 지급 시스템으로 조용히 대비하고, 위기 시에는 중앙은행 유동성 지원과 부실 정리계획이 지체 없이 연계되도록 기관 간 공조 체계를 고도화하는 것이 핵심입니다.", "script2m": "디지털 금융 환경에서 뱅크런은 과거처럼 은행 창구 앞에 줄을 서는 모습이 아니라, 스마트폰 터치 몇 번과 SNS 루머로 순식간에 대규모 자금이 이탈하는 형태로 바뀝니다. 이런 환경에서 예금보험공사는 두 가지 핵심 과제를 안고 있습니다. 첫째, 부실이 터진 뒤 보험금을 지급하는 사후적 안전망을 넘어, 실시간 예금 이탈률과 채권·SNS 이상징후를 포착하는 조기경보 역량을 강화해야 합니다. 둘째, 만일의 영업정지 시 예금보험금 지급과 계약이전이 지체 없이 이뤄지도록 디지털 정산 인프라와 부실정리계획을 상시 점검해야 합니다. 물론 당국이 지나치게 일찍 개입하면 시장에 해당 금융사가 위험하다는 낙인효과를 유발해 오히려 위기를 앞당길 수 있다는 반론도 타당합니다. 이를 피하려면 평시 모니터링은 철저히 비공개·객관적 지표로 운영하고, 일시적 유동성 위기는 한국은행이 담보 기반으로 지원하되 지급불능이 명확한 경우 예보가 신속히 정리하는 명확한 역할 분담이 필요합니다.", "questions": [{"q": "디지털 뱅크런에서 ‘낙인효과’를 최소화하는 조기 대응 방식은?", "a": "키워드: 비공개 데이터 모니터링, 유동성 비율(LCR) 평시 상시 관리, 명확한 중앙은행 담보대출 절차로 ‘위기 낙인’ 완화."}, {"q": "한은(최종대부자)과 예보(부실정리)의 역할을 어떻게 구분해야 하나요?", "a": "키워드: 일시적 유동성 부족(Solvent but Illiquid)은 한은 긴급유동성 지원, 지급불능(Insolvent)은 예보의 신속정리(P&A·가교금융)."}, {"q": "가교금융회사(Bridge Bank)와 자산부채이전(P&A)의 장점은?", "a": "키워드: 영업 중단 최소화, 정상 예금·대출의 신속한 우량 금융사 이전으로 시스템 전이 차단 및 정리 비용 절감."}, {"q": "SNS 가짜뉴스로 특정 은행이 공격받을 때 금융당국의 1차 대응은?", "a": "키워드: 사실관계에 기반한 신속·투명한 공식 브리핑, 허위사실 유포자 수사 연계, 충분한 현금·유동성 버퍼 즉각 확인."}, {"q": "금융안정계정의 도입·활용 시 도덕적 해이 방지 원칙은?", "a": "키워드: 엄격한 상환 가능성 심사, 지원 시 대주주·경영진 책임 및 자구노력 부과, 시장금리 이상 징벌적 조건(배저호트 원칙)."}], "concepts": [{"term": "최종대부자 (Lender of Last Resort)", "def": "위기 시 중앙은행이 유동성이 부족하지만 지급능력 있는 금융기관에 긴급 자금을 공급하는 기능."}, {"term": "RRP (회복·정리계획)", "def": "금융사 스스로 작성하는 자체정상화계획과 당국이 수립하는 부실정리계획."}, {"term": "낙인효과 (Stigma Effect)", "def": "당국의 지원이나 점검을 받는다는 사실 자체가 부실 신호로 인식돼 시장 신뢰가 급락하는 현상."}, {"term": "P&A (자산부채이전)", "def": "부실 금융회사의 우량 자산과 예금 등 부채를 건전 금융사로 이전해 정리하는 방식."}]}, {"id": "valueup-commercial-law", "agency": "한국거래소", "relatedAgencies": ["금융위원회", "한국예탁결제원"], "category": "자본시장·지배구조", "dateLabel": "2026 정기주총·개정 상법", "isNew": false, "sourceRef": "개정 상법 제382조의3·KRX 기업 밸류업 프로그램(2025~2026)", "title": "기업 밸류업 프로그램과 개정 상법(이사 충실의무 확대)의 실효성", "summary": ["상법 개정으로 이사의 충실의무 대상이 기존 ‘회사’에서 ‘회사 및 주주’로 확대되고, 감사위원 선임 시 최대주주 의결권 3% 제한 등이 추진·강화됐습니다.", "한국거래소 주도의 기업 밸류업 프로그램은 기업가치 제고 계획 공시, 자사주 소각, 배당 절차 개선을 통해 코리아 디스카운트 해소를 목표로 합니다.", "2026년 정기주주총회 시즌을 거치며 소액주주 보호와 기업 자율성·경영권 방어 간 갈등이 핵심 쟁점으로 부상했습니다.", "법적 강제력 강화가 자본시장 신뢰 회복으로 이어질지, 과도한 소송·단기주의를 부를지 평가가 엇갈립니다."], "stats": [{"label": "핵심 법 개정", "value": "상법 제382조의3(이사 충실의무: 회사 및 주주)", "type": "verified"}, {"label": "지배구조 강화 장치", "value": "감사위원 분리선출·3%룰·전자주주총회 확대", "type": "verified"}, {"label": "밸류업 핵심 지표", "value": "자사주 소각·배당성향·ROE·PBR 제고 공시", "type": "verified"}, {"label": "정책 목표", "value": "코리아 디스카운트 해소·장기 자본 유입", "type": "context"}], "proLabel": "지배구조 개혁·주주환원 강제력 확보 찬성", "pro": ["물적분할·쪼개기 상장·자사주 악용 등 소액주주 이익을 침해해 온 관행을 법적으로 제어해야 글로벌 투자자의 신뢰가 돌아옵니다.", "자율 공시만으로는 대주주 중심 기업이 참여를 미루기 쉬우므로 개정 상법이 밸류업의 실효적 제도적 뒷받침이 됩니다.", "자본비용(COE)이 낮아지면 기업 입장에서도 장기 성장 투자와 자금 조달이 더 유리해지는 선순환이 형성됩니다."], "conLabel": "경영판단 위축·소송 남발 및 단기주의 우려", "con": ["이사가 모든 주주의 상충하는 단기 이익을 동시에 만족시켜야 해 과감한 M&A·장기 설비투자가 소송 리스크로 위축될 수 있습니다.", "행동주의 펀드 등이 배당·자사주 소각을 무리하게 요구해 미래 연구개발(R&D) 재원이 줄어드는 단기주의 부작용이 생길 수 있습니다.", "한국 특유의 상속세 부담 등 세제 요인을 함께 풀지 않으면 지배구조 규제만으로 저평가를 해소하기 어렵습니다."], "rebuttal": "이사 충실의무 확대는 경영진의 합리적 도전을 막는 법이 아니라, 지배주주와 일반주주의 이해충돌 거래를 공정하게 심판하라는 원칙입니다. 정상적 장기 투자는 ‘경영판단의 원칙(Business Judgment Rule)’을 명확히 인정해 소송 남발을 줄이고, 공시·인센티브와 세제 합리화를 병행하면 균형을 잡을 수 있습니다.", "script1m": "저는 코리아 디스카운트 해소를 위해 밸류업 자율 공시와 개정 상법의 지배구조 개선이 함께 가야 한다고 봅니다. 그동안 물적분할이나 자사주 관행에서 소액주주 권익이 충분히 보호받지 못했기에 이사의 충실의무를 주주로 확대한 변화는 자본시장 신뢰 회복의 출발점입니다. 다만 소송 남발로 장기 투자가 위축될 수 있다는 우려도 타당한 만큼, 합리적 경영판단의 원칙을 법리적으로 보호하면서 자사주 소각·배당 개선 같은 실질적 주주환원을 유도하는 세제·인센티브를 병행하는 것이 가장 바람직합니다.", "script2m": "한국 증시의 저평가는 단순히 기업 실적이 나빠서가 아니라 지배구조와 주주환원에 대한 시장 신뢰가 낮았기 때문입니다. 그래서 한국거래소의 기업 밸류업 프로그램과 함께 이사의 충실의무 대상을 회사 및 주주로 확대한 상법 개정은 매우 중요한 전환점입니다. 찬성하는 입장에서는 자율 공시만으로 행동 변화를 기대하기 어렵고, 지배주주와 소액주주의 이해가 충돌하는 거래에서 최소한의 법적 보호 장치가 있어야 글로벌 장기 자본이 유입된다고 봅니다. 반면 기업과 재계에서는 과도한 손해배상 소송 우려와 행동주의 펀드의 단기 환원 요구로 미래 성장 투자가 위축될 수 있다고 반발합니다. 저는 이 갈등을 풀 열쇠가 두 가지라고 생각합니다. 첫째, 이사회가 충분한 정보와 절차를 거쳐 내린 장기 투자는 보호하는 경영판단의 원칙을 명확히 정립해 소송 남발을 막아야 합니다. 둘째, 단순 지분 보유가 아닌 실질적 자사주 소각과 배당 확대에 세제 혜택을 연계해 기업이 자발적으로 밸류업에 참여할 유인을 키워야 합니다.", "questions": [{"q": "상법 개정 시 ‘경영판단의 원칙’을 명문화해야 하는 이유는?", "a": "키워드: 합리적 절차·정보를 거친 장기 투자·M&A가 사후 결과만으로 형사·민사 책임으로 이어지는 ‘위축효과’ 방지."}, {"q": "물적분할 후 자회사 상장(쪼개기 상장)의 문제점과 개선안은?", "a": "키워드: 모회사 일반주주 가치 희석·더블카운팅. 대안으로 주식매수청구권 강화, 신주 우선배정, 사전 주주총회 승인 강화."}, {"q": "자사주 매입과 ‘자사주 소각’이 주가·주주가치에 미치는 차이는?", "a": "키워드: 단순 매입·보유는 경영권 방어나 재매각 우려 잔존. 소각해야 발행주식수가 영구 감소해 EPS·BPS가 실질 상승."}, {"q": "한국거래소(KRX)가 밸류업 확산을 위해 추가로 할 수 있는 역할은?", "a": "키워드: 우수 기업 편입 코리아 밸류업 지수·ETF 활성화, 미참여 저PBR 기업 공시 투명성 제고, 기관투자자 스튜어드십 코드 연계."}, {"q": "세제 개편(상속세·배당소득 분리과세 등) 논의가 왜 함께 나오나요?", "a": "키워드: 지배주주 입장에서 주가 상승이 곧 세금 부담 증가로 이어지는 역유인 완화, 장기 배당투자 유인 제고."}], "concepts": [{"term": "코리아 디스카운트", "def": "기업 실적·자산가치 대비 한국 상장주식이 해외 주요국보다 낮은 PBR·PER로 평가되는 현상."}, {"term": "대리인 문제 (Agency Problem)", "def": "경영진·지배주주의 이익과 일반 소액주주의 이익이 어긋나 발생하는 지배구조 비용."}, {"term": "경영판단의 원칙", "def": "이사가 선의와 합리적 주의를 다해 내린 경영 결정에 대해서는 사후 손실 책임을 면제하는 법리."}, {"term": "PBR (주가순자산비율)", "def": "주가를 주당순자산으로 나눈 지표로, 1 미만이면 시장가치가 청산가치보다 낮게 평가됨을 의미."}]}, {"id": "short-selling-nsds", "agency": "한국거래소", "relatedAgencies": ["금융감독원", "금융위원회"], "category": "자본시장·지배구조", "dateLabel": "2025-03 재개·2026 운영", "isNew": false, "sourceRef": "금융위·한국거래소 공매도 제도개선 및 NSDS 가동(2025.03.31~)", "title": "공매도 전면 재개와 중앙점검시스템(NSDS)의 실효성 논쟁", "summary": ["2025년 3월 31일 공매도 전면 재개와 함께 한국거래소 시장감시위원회의 중앙점검시스템(NSDS)이 본격 가동됐습니다.", "기관투자자는 무차입공매도 방지를 위한 자체 잔고관리 시스템과 공매도 등록번호(ID) 발급·제출이 의무화됐습니다.", "매 영업일 종목별 잔고 및 대차거래 정보를 2영업일 이내에 거래소에 제출해 시간대별 잔고 산출로 불법 공매도를 점검합니다.", "가격 발견·유동성 기능 회복 및 MSCI 선진국 지수 편입 기대와, 개인·기관 간 정보·조건 비대칭 논란이 지속되고 있습니다."], "stats": [{"label": "제도 시행일", "value": "2025년 3월 31일 공매도 전면 재개·NSDS 가동", "type": "verified"}, {"label": "핵심 의무", "value": "기관 자체 잔고관리 + 공매도 등록번호(ID)", "type": "verified"}, {"label": "사후 점검 주기", "value": "잔고·대차거래 정보 2영업일 내 거래소 제출", "type": "verified"}, {"label": "완충 장치", "value": "공매도 과열종목 지정제도 확대 운영", "type": "verified"}], "proLabel": "제도화·NSDS 기반 정상 운영 지지", "pro": ["공매도는 과열된 주가의 거품을 제어하는 가격 발견 기능과 시장 유동성 공급을 통해 자본시장의 효율성을 높입니다.", "장기간 전면 금지 시 해외 패시브 자금 이탈과 MSCI 선진국 지수 편입 지연이라는 거시적 비용이 큽니다.", "등록번호(ID)와 NSDS의 시간대별 잔고 대조는 과거 사후 제재 중심에서 시스템적 상시 감시로 한 단계 진전한 체계입니다."], "conLabel": "사전 차단 한계·개인투자자 기울어진 운동장 우려", "con": ["NSDS는 결제·제출 시차를 둔 사후 점검 시스템이므로 주문 순간의 무차입공매도를 100% 실시간 원천 차단하지 못한다는 한계가 있습니다.", "대차 상환기간·담보비율 개선에도 불구하고 정보력·알고리즘·자금력 면에서 개인과 외국인·기관 간 격차는 여전합니다.", "특정 테마주나 실적 부진 종목에 공매도가 집중될 때 개인투자자의 패닉 셀링과 변동성 확대가 커질 수 있습니다."], "rebuttal": "완벽한 사전 차단을 목표로 거래 속도 자체를 지연시키면 시장 유동성이 마비됩니다. 따라서 현실적 대안은 1차적으로 기관 내부 전산통제로 주문 전 잔고를 확인하게 하고, 2차로 NSDS가 모든 주문을 전수 대조해 적발 즉시 엄벌·과징금으로 억지력을 높이는 이중 방어 체계를 고도화하는 것입니다.", "script1m": "저는 한국거래소의 NSDS를 중심으로 한 공매도 제도 개선이 시장 효율성과 투자자 신뢰를 동시에 잡기 위한 현실적 해법이라고 봅니다. 공매도를 장기간 금지하면 가격 발견 기능이 약화되고 글로벌 지수 편입에도 불리하지만, 무차입공매도 방치 역시 개인투자자 이탈을 부릅니다. 따라서 기관의 자체 잔고관리와 NSDS의 시간대별 전수 대조를 결합하고, 불법 적발 시 강력한 금전 제재와 공매도 과열종목 제도를 일관되게 운영해 제도의 실효성을 높여가는 것이 바람직합니다.", "script2m": "공매도 재개 이후 핵심 질문은 ‘공매도가 필요한가’가 아니라 ‘불법 공매도를 시스템으로 통제할 수 있는가’로 옮겨갔습니다. 한국거래소가 2025년 3월부터 가동한 중앙점검시스템(NSDS)은 기관의 공매도 등록번호와 잔고·대차 정보를 받아 시간대별 잔고를 대조함으로써 과거 수작업 감시의 한계를 크게 줄였습니다. 찬성 측은 공매도가 과열 자산의 가격 거품을 조정하고 유동성을 공급하며, MSCI 선진국 지수 편입 같은 자본시장 국제화의 필수 조건이라고 강조합니다. 반면 비판 측은 NSDS가 주문 시점의 실시간 차단이 아닌 사후 점검 구조라 완전한 예방이 어렵고, 정보력과 자금력에서 앞선 기관에 여전히 유리하다고 지적합니다. 저는 이 간극을 줄이는 해법이 이중 통제와 엄정 제재라고 생각합니다. 기관의 자체 전산시스템이 1차로 무차입 주문을 걸러내고 NSDS가 2차로 전수 검증하되, 점검 주기를 점진적으로 단축하고 적발 시 부당이득을 넘어서는 제재를 집행해 불법의 기대수익을 0으로 만들어야 합니다.", "questions": [{"q": "NSDS가 ‘실시간 사전 차단’이 아닌 ‘사후 점검’ 방식을 택한 기술적 이유는?", "a": "키워드: 초당 수만 건 호가·외국계 장외대차·시간대 차이 등으로 실시간 중앙 차단 시 주문 지연·전산장애·유동성 저하 우려."}, {"q": "공매도가 주가 하락을 부추긴다는 비판에 대한 경제학적 반론은?", "a": "키워드: 버블 억제·가격 발견 효율성 제고, 시장조성자·ETF 유동성 공급 기능, 하락장에서도 차입 상환(숏커버링) 매수 수요 발생."}, {"q": "개인·기관 간 ‘기울어진 운동장’ 논란의 핵심 개선 사항과 남은 과제는?", "a": "키워드: 상환기간·담보비율 통일은 진전됐으나 공매도 리포트·정보 접근성, 대주 물량 확충, 차입 수수료 투명성 개선 필요."}, {"q": "MSCI 선진국 지수 편입과 공매도 재개의 관계는?", "a": "키워드: 글로벌 기관투자자의 헤지·차익거래 필수 수단. 단, 외환시장 개방·영문 공시·결제 접근성 등 복합 요건 동시 충족 필요."}, {"q": "무차입공매도 적발 시 처벌이 강해야 하는 이유는?", "a": "키워드: 적발 확률이 100%가 아니므로 억지력을 위해 기대이익보다 훨씬 큰 과징금·형사처벌·거래제한(부당이득 환수)이 필수."}], "concepts": [{"term": "무차입공매도 (Naked Short Selling)", "def": "주식을 빌리거나 보유하지 않은 상태에서 매도 주문을 내는 불법 거래."}, {"term": "가격 발견 기능", "def": "호재뿐 아니라 악재 정보도 시장가격에 신속히 반영돼 적정 가치가 형성되는 메커니즘."}, {"term": "숏커버링 (Short Covering)", "def": "공매도한 주식을 상환하기 위해 시장에서 다시 사들이는 거래로 주가 급반등을 유발하기도 함."}, {"term": "NSDS", "def": "한국거래소가 시간대별 잔고·대차 정보를 대조해 불법 공매도를 적발하는 중앙점검시스템."}]}, {"id": "sto-ksd", "agency": "한국예탁결제원", "relatedAgencies": ["금융위원회", "한국거래소"], "category": "디지털·정책", "dateLabel": "2026-10 입법예고", "isNew": true, "sourceRef": "전자증권법·자본시장법 개정안 통과(2026.01) 및 하위법규 입법예고(2026.10)", "title": "토큰증권(STO) 법제화·분산원장 표준과 자본시장 디지털 전환", "summary": ["2026년 1월 전자증권법·자본시장법 개정안이 국회를 통과해 2027년 2월 4일 시행을 앞두고 있으며, ‘분산원장등록주식등’이 공식 제도화됐습니다.", "한국예탁결제원은 2026년 7월 「토큰증권 분산원장 표준요건 가이드라인」을 공개했고, 금융위는 10월 하위법규 시행령 개정안을 입법예고했습니다.", "발행인계좌관리기관 등록요건, 분산원장 기술 요건, 일반투자자 장외거래 한도 등이 하위법규의 핵심 쟁점입니다.", "비정형 자산의 유동화·자본조달 혁신 기대와, 유동성 부족·투자자 보호·기존 증권 결제인프라 안정성 간 균형이 중요합니다."], "stats": [{"label": "개정 법률 시행 예정일", "value": "2027년 2월 4일 (2026.01.15 국회 통과)", "type": "verified"}, {"label": "예탁결제원 가이드라인", "value": "2026년 7월 분산원장 표준요건 공개", "type": "verified"}, {"label": "하위법규 입법예고", "value": "2026년 10월 2일 ~ 11월 11일", "type": "verified"}, {"label": "법률상 공식 명칭", "value": "분산원장등록주식등", "type": "verified"}], "proLabel": "신속한 생태계 개방·토큰화 범위 확대", "pro": ["부동산·미술품·IP·탄소배출권 등 유동성이 낮던 실물·비정형 자산을 소액 조각투자로 전환해 새로운 자본조달 통로를 엽니다.", "스마트컨트랙트를 활용하면 배당·이자 지급과 권리 이전을 자동화해 결제 비용과 행정 오류를 줄일 수 있습니다.", "미국·유럽·홍콩 등 글로벌 정형증권 토큰화 경쟁에서 국내 예탁·결제 인프라의 경쟁력을 선점할 수 있습니다."], "conLabel": "투자자 보호·표준화·유동성 검증 우선", "con": ["기초자산의 객관적 가치평가가 어려운 비정형 자산은 가격 왜곡과 정보 비대칭으로 개인투자자 손실이 커질 수 있습니다.", "유통시장 거래량이 충분하지 않으면 투자자가 필요할 때 현금화하지 못하는 유동성 리스크가 발생합니다.", "서로 다른 분산원장 간 상호운용성과 해킹·권리이중사용 방지 검증이 완벽하지 않으면 예탁·결제 신뢰가 흔들립니다."], "rebuttal": "STO는 ‘무엇이든 쪼개 파는 시장’이 아니라 기존 자본시장의 신뢰를 블록체인 장부로 확장하는 인프라 혁신입니다. 한국예탁결제원의 분산원장 표준요건과 총량관리 기능을 튼튼히 세우고, 일반투자자 거래 한도와 공시 규율로 초기 부작용을 통제한 뒤 주식·채권 등 정형증권까지 단계적으로 넓히는 것이 안전합니다.", "script1m": "저는 토큰증권 법제화가 자본시장의 디지털 전환과 실물자산 유동화를 여는 의미 있는 도약이지만, 신뢰의 핵심은 기술보다 인프라 표준과 투자자 보호에 있다고 봅니다. 2027년 2월 법 시행을 앞두고 예탁결제원이 분산원장 표준을 마련한 만큼, 권리 진위와 총량을 이중 검증하는 체계를 철저히 세워야 합니다. 초기에는 기초자산 가치평가와 공시를 엄격히 적용하고 장외거래 한도를 통해 개인투자자 과열을 방지하면서, 정형증권 토큰화로 단계적 확장하는 것이 가장 바람직합니다.", "script2m": "2026년 1월 전자증권법·자본시장법 개정안 통과로 토큰증권이 ‘분산원장등록주식등’이라는 이름으로 제도권에 편입됐고, 2027년 2월 4일 시행을 눈앞에 두고 있습니다. 이 변화의 핵심은 단순히 미술품이나 부동산을 소액 투자하는 데 그치지 않고, 장부 기재와 권리 이전을 디지털화해 자본시장의 결제 효율을 높이는 데 있습니다. 긍정적 측면에서 비정형 자산의 자금조달 문턱을 낮추고 스마트컨트랙트로 배당·결제 비용을 줄일 수 있으며, 글로벌 토큰화 경쟁에서도 뒤처지지 않게 됩니다. 다만 우려도 분명합니다. 기초자산 가치평가가 불투명하면 개인투자자 피해가 발생할 수 있고, 유동성이 부족한 장외시장에서 가격 왜곡이 나타날 수 있습니다. 따라서 한국예탁결제원은 2026년 공개한 분산원장 표준요건을 바탕으로 발행 총량 관리와 상호운용성 검증을 엄격히 수행해야 하며, 당국은 공시·거래한도 등 안전장치를 안착시킨 뒤 정형증권까지 단계적으로 확대해야 합니다.", "questions": [{"q": "토큰증권(STO)이 일반 가상자산(코인)과 법적으로 다른 핵심 차이는?", "a": "키워드: 실물·금융자산의 권리를 표창하는 ‘증권’으로서 자본시장법·전자증권법 규율, 공시·발행인 책임·예탁결제원 총량관리 적용."}, {"q": "한국예탁결제원의 핵심 역할(총량관리·분산원장 표준)이 중요한 이유는?", "a": "키워드: 분산원장 오류나 중복 발행(이중사용) 방지, 서로 다른 증권사·플랫폼 장부 간 상호운용성·결제 안정성 담보."}, {"q": "발행과 유통의 분리 원칙이 왜 강조되나요?", "a": "키워드: 발행사가 스스로 거래소를 운영하며 자사 발행 증권의 가격을 조작·과장 홍보하는 이해상충 방지."}, {"q": "조각투자 플랫폼의 유동성 부족 문제를 완화할 방안은?", "a": "키워드: 다자간 거래 장외거래소 인프라 집중, 적정 시장조성 기능 검토, 발행 규모·상품 다양성 확보 및 위험 고지 강화."}, {"q": "정형증권(주식·채권·펀드)까지 토큰화가 확장될 때 기대효과는?", "a": "키워드: 결제주기 단축(T+0/T+1 지향), 24시간 글로벌 거래 가능성, 프로그래밍 가능한 자동 배당·담보 관리."}], "concepts": [{"term": "토큰증권 (STO)", "def": "분산원장(블록체인) 기술을 활용해 발행·유통되는 자본시장법상 증권."}, {"term": "스마트컨트랙트", "def": "사전 조건이 충족되면 배당·결제·권리 이전을 자동으로 실행하는 디지털 계약 코드."}, {"term": "발행·유통 분리", "def": "이해상충과 시세조종을 막기 위해 증권의 발행 주체와 유통 거래소 주체를 분리하는 원칙."}, {"term": "상호운용성", "def": "서로 다른 분산원장·플랫폼 간에 데이터와 권리 기록이 오류 없이 연계·이전되는 특성."}]}, {"id": "ksd-egm-dividend", "agency": "한국예탁결제원", "relatedAgencies": ["한국거래소", "금융위원회"], "category": "자본시장·지배구조", "dateLabel": "2026 정기주총 제도", "isNew": false, "sourceRef": "전자주주총회 의무화(자산 2조 원 이상)·배당절차 개선(2026)", "title": "전자주주총회 의무화·배당절차 개선과 소액주주 의결권 인프라", "summary": ["개정 상법에 따라 자산 2조 원 이상 상장사에 대한 전자주주총회 도입이 의무화되며, 주주총회 참여의 디지털 전환이 가속화됐습니다.", "‘선(先) 배당액 확정, 후(後) 배당기준일 설정’ 방식이 확산되며 투자자가 배당금을 알고 투자할 수 있는 예측 가능성이 높아졌습니다.", "한국예탁결제원은 전자투표·전자위임장·배당지급·의결권 행사 인프라의 안정성과 보안성을 책임지는 핵심 기관입니다.", "소액주주 참여 확대 효과와, 시스템 장애·위임장 경쟁 과열·중소 상장사 비용 부담이 주요 쟁점입니다."], "stats": [{"label": "전자주주총회 의무화", "value": "자산 2조 원 이상 상장사 우선 적용", "type": "verified"}, {"label": "배당절차 개선 방향", "value": "선 배당액 확정 → 후 배당기준일 설정", "type": "verified"}, {"label": "주요 주주권 인프라", "value": "전자투표·전자위임장·의결권 대리행사", "type": "context"}, {"label": "정책 효과", "value": "소액주주 접근성 제고·코리아 디스카운트 완화", "type": "context"}], "proLabel": "디지털 의결권 인프라 확대·주주 민주주의 강화", "pro": ["시공간 제약을 없애 ‘주총 몰림 데이’에도 개인·해외 투자자가 활발히 의결권을 행사할 수 있어 지배구조 투명성이 높아집니다.", "배당액을 먼저 확인하고 투자 여부를 결정하는 관행은 글로벌 표준에 부합해 장기 배당투자와 해외 자금 유입을 촉진합니다.", "종이 통지서·현장 행사 비용을 줄이고 정확한 집계로 절차적 분쟁을 예방합니다."], "conLabel": "보안·장애 리스크 및 기업 실무 부담 우려", "con": ["수만 명이 동시 접속하는 전자주총에서 본인인증 오류나 시스템 장애가 발생하면 주총 결의 취소 소송 등 법적 분쟁으로 이어질 수 있습니다.", "중소 상장사에는 전자주총 시스템 구축과 상시 대응 인력 비용이 부담이 될 수 있습니다.", "온라인 여론전과 단기 행동주의 캠페인이 과열되면 경영진이 본업보다 표 대결에 과도한 자원을 소모할 우려가 있습니다."], "rebuttal": "전자주주총회 의무화는 기술 부담보다 ‘정당한 주주권 행사 보장’이라는 자본시장 신뢰의 문제입니다. 한국예탁결제원 같은 공공 인프라가 표준화된 클라우드·보안 플랫폼을 제공하면 개별 기업의 비용과 장애 위험을 크게 줄일 수 있으며, 현장 병행형으로 운영해 고령 주주의 디지털 소외도 보완해야 합니다.", "script1m": "자산 2조 원 이상 상장사의 전자주주총회 의무화와 선 배당액 확정 절차는 소액주주의 실질적 권리 행사를 가로막던 물리적 장벽을 허무는 변화입니다. 개인과 해외 투자자 모두 투명한 정보 아래 의결권을 행사할 수 있어 지배구조 신뢰를 높이는 데 큰 도움이 됩니다. 다만 시스템 장애 시 법적 분쟁과 고령 주주 소외 우려가 있는 만큼, 예탁결제원 중심의 안정적 표준 플랫폼과 현장 병행 운영을 통해 신뢰성과 접근성을 함께 확보해야 합니다.", "script2m": "그동안 국내 상장사의 주주총회는 특정 날짜에 몰리고 현장 참석만 사실상 중시돼 소액주주와 해외 투자자의 참여가 크게 제한됐습니다. 또한 배당금이 얼마인지도 모른 채 연말에 주식을 보유해야 하는 관행 역시 예측 가능성을 떨어뜨렸습니다. 저는 개정 상법으로 자산 2조 원 이상 상장사의 전자주주총회가 의무화되고 선 배당액 확정, 후 배당기준일 제도가 확산되는 방향을 적극 지지합니다. 이는 주주 민주주의를 실질화하고 글로벌 표준에 맞춰 자본시장의 할인 요인을 줄이는 핵심 인프라 개편이기 때문입니다. 물론 동시 접속 장애, 본인인증 오류에 따른 결의 무효 분쟁, 중소 상장사의 비용 부담, 디지털 소외 계층의 접근성 문제 등 해결할 과제도 분명합니다. 이를 위해서는 개별 기업에 맡기기보다 한국예탁결제원이 이중화·고보안 표준 플랫폼을 제공하고, 온라인과 오프라인을 함께 여는 병행형 주총을 정착시켜야 합니다.", "questions": [{"q": "전자주총 도중 시스템 장애가 발생하면 법적 분쟁을 어떻게 예방하나요?", "a": "키워드: 시스템 이중화·사전 부하테스트, 장애 시 의사 진행·재접속 매뉴얼 정관 반영, 로그 기록의 위변조 방지 보관."}, {"q": "‘선 배당액 확정, 후 배당기준일’이 주가 변동성에 미치는 영향은?", "a": "키워드: 연말 배당락 충격이 분기별로 분산되고, 배당수익률 기반 합리적 매수·매도가 가능해져 장기 배당투자 매력 상승."}, {"q": "고령층 등 디지털 소외 주주의 권리 보호 방안은?", "a": "키워드: 완전 온라인 단독형보다 현장·온라인 ‘병행형’ 권장, 전자위임장·ARS 등 대체 수단 제공."}, {"q": "해외 기관투자자의 의결권 행사 효율을 높이려면?", "a": "키워드: 영문 소집공고·의안 제공 조기화, 글로벌 의결권 플랫폼(STP)과 예탁결제원 시스템 연계 고도화."}, {"q": "소액주주 플랫폼의 전자위임장 결집이 과열될 때의 균형점은?", "a": "키워드: 투명한 위임장 권유 공시·본인확인 강화로 불공정 대리행사 차단, 이사회와의 상시 IR 소통 활성화."}], "concepts": [{"term": "전자주주총회", "def": "주주가 물리적 장소에 가지 않고 온라인으로 출석·질의·투표할 수 있는 주주총회 방식."}, {"term": "선 배당·후 기준일", "def": "배당액을 주총/이사회에서 먼저 확정한 뒤 배당받을 주주 명부를 닫아 예측 가능성을 높이는 절차."}, {"term": "의결권 행사율", "def": "전체 의결권 주식 중 실제로 주주총회 투표에 참여한 비율로 지배구조 활성도의 지표."}, {"term": "STP (단일 처리 절차)", "def": "주문·체결·결제·의결권 정보가 수작업 없이 전자적으로 자동 연계되는 금융 인프라."}]}, {"id": "kdb-strategic-fund", "agency": "KDB산업은행", "relatedAgencies": ["금융위원회", "IBK기업은행"], "category": "정책·구조", "dateLabel": "2026-12-26 발표", "isNew": true, "sourceRef": "KDB산업은행 생산적 금융 440조 확대·국민성장펀드(2026.12)", "title": "산은 생산적 금융 440조 원·국민성장펀드 확대와 구축효과 논란", "summary": ["KDB산업은행은 부동산 등에 쏠린 자금을 AI·반도체·에너지 등 첨단산업과 지역 기업으로 돌리기 위해 자체 생산적 금융 프로그램을 250조 원에서 440조 원으로 확대하기로 했습니다.", "산은이 운용하는 국민성장펀드도 2030년까지 150조 원에서 200조 원으로 커지며, 2026년 승인액은 연간 목표(30조 원)를 초과 달성했습니다.", "평택 5라인 AI 반도체 생산기지 등 초대형 프로젝트에 첨단전략산업기금과 시중은행 공동 지원이 결합되고 있습니다.", "국가 전략산업 경쟁력 확보의 필수 수단이라는 찬성과, 민간금융 구축효과·자본여력·부실 시 재정부담 우려가 맞섭니다."], "stats": [{"label": "산은 자체 생산적 금융", "value": "250조 원 → 440조 원 확대 (2026.12.26)", "type": "verified"}, {"label": "국민성장펀드 2030 목표", "value": "150조 원 → 200조 원 (2026 승인 34.7조 원)", "type": "verified"}, {"label": "2026년 11월 누적 공급", "value": "88조 4,000억 원 (비수도권 29개 사업·11.7조 원)", "type": "verified"}, {"label": "첨단전략산업기금(초기 신설)", "value": "50조 원 규모 (2025.03 발표, 저리·지분투자)", "type": "verified"}], "proLabel": "첨단산업 모험자본·대규모 정책금융 적극 확대", "pro": ["AI·반도체·바이오 등 초장기·초대형 투자는 회수 불확실성이 높아 민간 시중은행만으로 감당하기 어려운 전형적 시장 실패 영역입니다.", "부동산 담보로 쏠린 국내 금융자금을 생산적 산업으로 전환하면 잠재성장률 반등과 글로벌 기술패권 경쟁력 확보에 직결됩니다.", "정책금융이 선도·후순위로 위험을 일부 흡수하면 시중은행과 연기금이 공동 투자자로 참여하는 마중물 효과가 큽니다."], "conLabel": "민간 구축효과·BIS 비율 및 재정부담 경계", "con": ["산은의 대규모 저리 자금이 우량 대기업·기존 사업까지 흘러가면 민간금융 시장을 잠식하는 구축효과(crowding out)가 발생합니다.", "특정 전략산업(반도체·AI 등)으로 포트폴리오가 과도하게 쏠릴 경우 경기 하강 시 산은의 BIS 비율과 국가 재정 부담이 동시에 흔들립니다.", "정량적 공급 목표(440조·200조)에 치우치면 수익성과 투자 회수율 검증이 느슨해지는 관치·부실 위험이 커집니다."], "rebuttal": "규모가 커질수록 ‘얼마나 풀었는가’보다 ‘민간이 못 하는 곳에 얼마나 정교하게 마중물 역할을 했는가’가 중요합니다. 직접 저리 대출은 최소화하고 후순위·지분투자 기반의 혼합금융(Blended Finance)으로 민간 자본을 끌어들이며, 성장 단계 도달 시 민간·자본시장으로 이관하는 졸업 기준을 명확히 세워야 합니다.", "script1m": "저는 KDB산업은행의 생산적 금융 확대가 부동산에 쏠린 자금을 AI·반도체 등 미래 성장동력으로 돌리는 데 꼭 필요한 방향이라고 봅니다. 초장기·고위험 첨단산업은 민간은행만으로 자금을 대기 어려운 전형적 시장 실패 영역이기 때문입니다. 다만 규모가 커질수록 우량 기업 영역까지 침범하는 구축효과와 특정 산업 편중 위험을 경계해야 합니다. 따라서 공급액 달성보다 민간 자본을 끌어들이는 혼합금융 비중을 높이고, 철저한 사업성 검증과 회수·졸업 기준을 함께 작동시켜야 지속 가능합니다.", "script2m": "2026년 12월 산업은행이 자체 생산적 금융 프로그램을 440조 원으로, 국민성장펀드를 200조 원으로 확대하기로 한 것은 한국 금융의 자금 흐름을 부동산에서 첨단산업으로 전환하겠다는 강력한 정책 신호입니다. 실제로 2026년 국민성장펀드 승인액이 연간 목표 30조 원을 웃돌며 빠른 집행 속도를 보였습니다. 저는 이러한 정책금융의 전략적 역할을 긍정적으로 봅니다. AI·반도체·에너지 인프라는 초기 투자비가 막대하고 회수 기간이 길어 민간은행의 단기 예대 구조로는 충분한 자금이 공급되기 어렵기 때문입니다. 그러나 우려도 분명합니다. 정책금융이 지나치게 커지면 민간금융의 영업 기반을 잠식하는 구축효과가 생기고, 공급 실적에 쫓기다 보면 위험 평가가 느슨해져 미래 재정 부담으로 돌아올 수 있습니다. 따라서 해법은 ‘양적 팽창’이 아닌 ‘촉매 역할’입니다. 직접 대출보다 지분투자와 후순위 보증으로 시중은행·연기금의 공동 투자를 유도하고, 특정 산업 쏠림을 방지하는 포트폴리오 한도와 객관적인 성과·졸업 기준을 반드시 병행해야 합니다.", "questions": [{"q": "국민성장펀드 확대가 민간금융의 ‘구축효과’를 부르지 않기 위한 기준은?", "a": "키워드: 추가성(민간 단독 조달 불가능 영역 집중), 시장금리 왜곡 최소화, 민간 공동투자(매칭) 의무화, 성장 후 졸업제."}, {"q": "산은이 자금 공급을 늘릴 때 건전성(BIS 비율) 압박은 어떻게 관리하나요?", "a": "키워드: 직접 대출 비중 조절, 펀드·유동화·모펀드 구조로 위험가중자산(RWA) 부담 분산, 투자 수익 재투자를 통한 자본 선순환."}, {"q": "우량 대기업 반도체 설비투자에도 정책금융을 지원하는 것이 타당한가요?", "a": "키워드: 글로벌 보조금·금리 경쟁(미국·EU·일본) 속 경제안보 차원 지원. 단, 단독 혜택이 아니라 소부장 협력사·지역 생태계 동반 지원 조건 연계."}, {"q": "정책금융 심사에서 AI 에이전트를 활용할 때 유의할 리스크는?", "a": "키워드: 과거 데이터 편향으로 신생 혁신기업 과소평가 가능성, 설명가능성·감사 가능성 확보, 최종 투자 판단은 심사역 책임."}, {"q": "비수도권 투자(29개 사업·11.7조 원)의 지속 가능성을 높이려면?", "a": "키워드: 단순 지역 안배가 아니라 에너지·클러스터·인재 인프라가 뒷받침된 지역 특화 산업 중심 선별 투자."}], "concepts": [{"term": "구축효과 (Crowding Out)", "def": "정부나 정책금융의 자금 공급이 민간금융의 시장과 투자 여력을 오히려 위축시키는 현상."}, {"term": "블렌디드 파이낸스 (혼합금융)", "def": "정책금융이 후순위·보증으로 위험을 먼저 부담해 민간 자본의 대규모 공동 투자를 유도하는 기법."}, {"term": "시장 실패 (Market Failure)", "def": "외부효과·정보 비대칭·장기 고위험 때문에 민간 시장만으로 적정 자원배분이 이뤄지지 않는 상태."}, {"term": "추가성 (Additionality)", "def": "정책금융이 개입하지 않았더라면 민간에서 일어나지 않았을 신규 투자·고용 창출 효과."}]}, {"id": "ibk-sme-aging", "agency": "IBK기업은행", "relatedAgencies": ["KDB산업은행", "금융위원회"], "category": "정책·구조", "dateLabel": "2026 구조변화 대응", "isNew": false, "sourceRef": "한은 금안보고서 중소기업 이자보상배율(-0.1배)·IBK 정책금융 역할", "title": "저출산·고령화 시대 IBK기업은행의 역할과 한계기업 옥석 가리기", "summary": ["생산연령인구 감소와 고령화로 내수 기반이 약화되는 가운데, 2026년 상반기 상장 중소기업 전체의 이자보상배율이 -0.1배(영업적자)를 기록했습니다.", "대기업(18.3배)과의 극심한 양극화 속에서 IBK기업은행은 중소·혁신기업의 자금 공급 안전판이자 생산성 전환(AI·자동화·사업재편) 촉진자로 기대됩니다.", "반면 관행적인 만기연장과 저리 보증 연장이 한계기업(좀비기업)을 연명시켜 경제 전체의 자원배분 효율성을 떨어뜨린다는 비판도 거셉니다.", "고령 CEO 증가에 따른 가업승계·M&A 금융 지원과 선제적 구조조정 간 균형이 핵심 과제입니다."], "stats": [{"label": "상장 중소기업 이자보상배율", "value": "-0.1배 (영업적자, 대기업 18.3배)", "type": "verified"}, {"label": "이자보상배율 1배 미만 비중", "value": "43.7% (2026 상반기 상장사 기준)", "type": "verified"}, {"label": "중소기업 대출 핵심 과제", "value": "AI·자동화 전환 투자 및 가업승계·M&A", "type": "context"}, {"label": "핵심 딜레마", "value": "고용·생태계 방어 vs 좀비기업 구조조정", "type": "context"}], "proLabel": "혁신·전환·승계 지원으로 중소기업 생태계 방어", "pro": ["중소기업은 국내 고용의 대부분을 차지하므로, 고금리·내수 침체기에 일시적 유동성 위기 기업이 연쇄 도산하면 지역·고용 충격이 막대합니다.", "고령화로 인력난이 심화되는 만큼 자동화·AI 도입 자금과 원활한 가업승계·M&A 금융은 국가 생산성 유지를 위한 필수 투자입니다.", "담보는 부족하지만 기술력이 있는 창업·혁신기업에는 기업은행의 관계형 금융과 비금융 컨설팅이 가장 효과적인 사다리입니다."], "conLabel": "한계기업 구조조정 지연·자원배분 왜곡 경계", "con": ["회생 가능성이 낮은 기업에 대한 관행적 만기연장은 금리·보증 재원을 묶어 두고 성장성 높은 신규 기업으로의 자금 흐름을 막습니다.", "국책은행의 낮은 조달금리로 일반 우량 중기 시장까지 확장하면 시중은행의 중기금융 경쟁 유인을 약화시킵니다.", "재무건전성이 취약한 여신이 누적될 경우 향후 경기 침체 국면에서 대손충당금 부담이 급증할 수 있습니다."], "rebuttal": "중소기업을 지키는 일과 한계기업을 정리하는 일은 모순되지 않습니다. 핵심은 ‘일괄 연장’ 대신 ‘정밀한 옥석 가리기’입니다. 기술력과 현금흐름 회복 가능성이 입증된 기업에는 전환금융·승계 M&A를 집중하고, 장기간 영업적자에 빠진 기업에는 질서 있는 사업전환과 출구 프로그램을 연결해 자본이 신성장 기업으로 순환하게 해야 합니다.", "script1m": "저출산·고령화와 내수 부진 속에서 IBK기업은행은 단순한 자금 공급자를 넘어 중소기업의 생산성 전환 파트너가 돼야 합니다. 상장 중소기업 전체의 이자보상배율이 마이너스 0.1배일 정도로 양극화가 큰 상황에서 무조건적인 여신 회수는 고용 충격을 부릅니다. 반대로 관행적 만기연장만 지속하면 좀비기업이 자원을 묶어 둡니다. 따라서 AI·자동화와 가업승계 같은 미래 전환 기업에 자금을 집중하고, 한계기업은 질서 있는 사업재편으로 유도하는 정교한 옥석 가리기가 필요합니다.", "script2m": "고령화와 생산연령인구 감소는 국내 중소기업에 인력난과 내수 축소라는 이중 충격을 주고 있습니다. 2026년 상반기 상장 대기업의 이자보상배율이 18.3배에 달한 반면 중소기업은 마이너스 0.1배를 기록한 지표는 양극화의 심각성을 단적으로 보여줍니다. 이 국면에서 IBK기업은행은 두 가지 함정을 동시에 피해야 합니다. 하나는 경기 둔화를 이유로 우량 중기까지 대출을 죄어 고용 생태계가 무너지는 신용경색이고, 다른 하나는 관행적인 만기연장으로 한계기업을 연명시켜 자본의 효율적 배분을 막는 것입니다. 해법은 담보 중심에서 데이터·기술력 중심의 관계형 금융으로 무게중심을 옮기는 것입니다. 성장 가능성과 기술력이 확인된 중소기업에는 AI·자동화 설비투자와 가업승계 M&A를 적극 지원하는 한편, 회복이 어려운 기업에는 조기 사업재편과 재기 지원 프로그램을 연계해 한정된 정책금융 재원이 미래 성장동력으로 계속 흐르도록 설계해야 합니다.", "questions": [{"q": "일시적 유동성 위기 기업과 구조적 한계기업을 구분하는 기준은?", "a": "키워드: 3년 연속 이자보상배율 1 미만 여부뿐 아니라, 영업현금흐름 추세·수주 잔고·핵심 기술력·산업 성장성·자구노력 의지 종합 평가."}, {"q": "중소기업 CEO 고령화에 대응한 은행의 실질적 금융 상품·역할은?", "a": "키워드: 친족 승계 금융 외에 제3자 M&A 중개·인수금융(LBO), 기업가치 평가, 세무·법률·승계 컨설팅 패키지."}, {"q": "기업은행이 ‘관계형 금융’을 강화해야 하는 이유와 한계는?", "a": "키워드: 재무제표에 드러나지 않는 정보 비대칭 해소. 한계는 장기 거래에 따른 정실 여신·연장 편향 → 객관적 리스크 검증과 분리."}, {"q": "기업은행의 민간 시중은행과의 차별화 전략은?", "a": "키워드: 초기 창업·기술기업·지방 소부장 중심 공급, 비금융 경영 컨설팅·판로·ESG 진단 결합, 경기침체 시 경기안정(counter-cyclical) 역할."}, {"q": "저출산으로 내수가 줄어드는 중소기업에 필요한 글로벌 지원은?", "a": "키워드: 수출환위험 헤지, 해외 진출 현지법인 금융·바이어 매칭, 공급망 다변화 무역금융 지원."}], "concepts": [{"term": "한계기업 (좀비기업)", "def": "3년 연속 영업이익으로 이자비용조차 감당하지 못해 외부 지원 없이는 존속이 어려운 기업."}, {"term": "관계형 금융", "def": "담보·재무제표뿐 아니라 장기 거래로 축적한 정성적 정보·신뢰를 바탕으로 자금을 공급하는 방식."}, {"term": "경기대응적 (Counter-cyclical) 역할", "def": "호황기에는 과열을 자제하고 불황기에 민간이 줄인 신용을 보완해 충격을 완화하는 정책금융 특성."}, {"term": "자원배분 왜곡", "def": "저생산성 기업에 자본이 묶여 고생산성 신성장 기업으로 흘러가지 못하는 비효율 상태."}]}, {"id": "climate-finance", "agency": "KDB산업은행", "relatedAgencies": ["금융위원회", "IBK기업은행"], "category": "정책·구조", "dateLabel": "2026 녹색·전환금융", "isNew": false, "sourceRef": "국내외 기후 공시·탄소중립 녹색전환 금융 논의(2026)", "title": "기후금융·녹색전환 자금공급과 금융권 전환리스크 관리", "summary": ["제조업 비중이 높은 한국 경제는 탄소국경조정제도(CBAM)와 글로벌 공급망 실사 대응을 위해 대규모 탈탄소 전환투자가 필수적입니다.", "국내 금융권은 ‘친환경 녹색분류체계(K-택소노미)’ 기반의 녹색금융을 넘어, 철강·화학·발전 등 고탄소 산업의 감축을 돕는 ‘전환금융(Transition Finance)’을 확대하고 있습니다.", "반면 기후변화로 인한 물리적 리스크와 규제 강화에 따른 좌초자산(Stranded Asset) 손실 가능성이 은행·보험사의 건전성 위험으로 부각됩니다.", "그린워싱 방지·공시 부담과 중소기업의 전환 비용 지원 사이의 균형이 핵심 쟁점입니다."], "stats": [{"label": "주요 대응 산업", "value": "철강·석유화학·시멘트·반도체 전력 인프라", "type": "context"}, {"label": "핵심 프레임워크", "value": "K-택소노미 + 전환금융(감축 경로 기반)", "type": "verified"}, {"label": "주요 금융 리스크", "value": "물리적 리스크(재해) + 전환리스크(좌초자산)", "type": "context"}, {"label": "감독 쟁점", "value": "ESG 기후 공시(Scope 3) 및 그린워싱 방지", "type": "context"}], "proLabel": "전환금융 확대·기후 리스크 선제 내재화", "pro": ["고탄소 산업에서 무작정 여신을 빼면(디베스트먼트) 제조업 생태계가 붕괴하므로, 감축 목표에 연동된 전환금융이 현실적 해법입니다.", "기후리스크를 여신 금리와 스트레스 테스트에 반영해야 좌초자산 부실을 사전에 줄일 수 있습니다.", "정책금융이 초기 기술 위험을 분담하면 수소환원제철·재생에너지·그리드 등 미래 수출 경쟁력을 선점할 수 있습니다."], "conLabel": "그린워싱·데이터 부족·중소기업 부담 우려", "con": ["명확한 감축 이행 검증 없이 전환금융이 확대되면 실제로는 고탄소 자산을 연명시키는 ‘그린워싱’ 논란이 커집니다.", "특히 중소기업은 탄소배출량(Scope 1~3) 측정 인력과 데이터가 부족해 획일적 기후 공시·금리 패널티가 과도한 부담이 됩니다.", "단기 수익성이 낮은 녹색 프로젝트가 늘어나면 금융회사의 자본효율성과 주주수익률이 일시적으로 저하될 수 있습니다."], "rebuttal": "기후금융은 비용이 아니라 한국 수출 제조업의 생존 전략입니다. 그린워싱을 막기 위해 K-택소노미와 객관적 감축 마일스톤(핵심성과지표)에 금리를 연동하는 지속가능연계대출을 활용하고, 데이터가 부족한 중소기업에는 정책금융·은행의 무료 ESG 진단과 표준 측정 도구를 패키지로 지원해야 합니다.", "script1m": "제조업 중심인 한국에서 기후금융은 단순한 친환경 구호가 아니라 산업 경쟁력을 지키기 위한 전환 전략입니다. 고탄소 업종에서 자금을 일괄 회수하면 공급망이 흔들리므로, 객관적 탄소감축 목표에 연동해 자금을 지원하는 전환금융이 현실적입니다. 다만 그린워싱과 중소기업 공시 부담을 경계해야 합니다. 따라서 정책금융이 전환 기술의 초기 위험을 분담하고, 검증된 감축 성과에 금리 인센티브를 부여하며 중소기업에는 탄소 측정 컨설팅을 병행하는 것이 바람직합니다.", "script2m": "기후위기 대응이 글로벌 무역 규범으로 자리 잡으면서 한국 금융권은 두 가지 도전에 직면했습니다. 하나는 철강·화학 같은 주력 제조업이 탈탄소 설비로 옮겨갈 막대한 자금을 공급하는 일이고, 다른 하나는 기후변화와 탄소 규제로 가치가 급락하는 좌초자산 리스크를 관리하는 일입니다. 저는 친환경 사업만 지원하는 좁은 녹색금융을 넘어, 고탄소 기업의 실질적 감축 경로를 돕는 전환금융 확대에 찬성합니다. 무작정 자금을 빼면 국내 공급망과 고용이 무너지고 해외 기업에 시장만 내줄 수 있기 때문입니다. 다만 전환금융이 고탄소 산업을 감싸는 그린워싱으로 변질되지 않으려면 엄격한 감축 목표와 제3자 검증이 필수적입니다. 아울러 데이터 측정 능력이 부족한 중소기업에는 패널티만 부과하기보다 정책금융과 시중은행이 탄소배출 측정과 공정 전환 컨설팅을 함께 제공해야 실질적인 녹색전환이 이뤄질 수 있습니다.", "questions": [{"q": "‘녹색금융’과 ‘전환금융’의 차이를 간단히 설명해 보세요.", "a": "키워드: 녹색금융(이미 친환경인 재생에너지·전기차 등) vs 전환금융(현재는 고탄소지만 검증된 감축 계획을 통해 저탄소로 전환하는 활동)."}, {"q": "그린워싱을 방지하기 위한 금융회사의 구체적 검증 수단은?", "a": "키워드: 지속가능연계대출(SLL) 감축 KPI 미달 시 금리 상향(스텝업), K-택소노미 적합성 확인, 독립 제3자 검증 의무화."}, {"q": "금융기관이 ‘물리적 리스크’와 ‘전환 리스크’에 대비하는 방법은?", "a": "키워드: 물리적 리스크(홍수·폭염 등 담보·보험 손실)와 전환 리스크(탄소세·규제·좌초자산)를 반영한 기후 스트레스 테스트."}, {"q": "중소기업 Scope 3(공급망 배출량) 측정 부담을 어떻게 줄일 수 있나요?", "a": "키워드: 원청 대기업-협력사 데이터 공유 플랫폼 구축, 은행권 공동 탄소회계 가이드라인·업종별 평균 배출계수 활용."}, {"q": "정책금융(산은·기은)과 민간은행의 기후금융 역할 분담은?", "a": "키워드: 산은(초장기 인프라·혁신 탈탄소 기술 투자), 기은(중소기업 공정 전환·에너지효율), 민간은행(지속가능채권·ESG 연계 여신)."}], "concepts": [{"term": "전환리스크 (Transition Risk)", "def": "탈탄소 정책·기술 변화·시장 선호 변화로 고탄소 자산 가치가 하락하는 금융 위험."}, {"term": "좌초자산 (Stranded Asset)", "def": "규제·환경 변화 때문에 기대했던 경제적 수명을 채우지 못하고 가치가 급락·상각되는 자산."}, {"term": "그린워싱 (Greenwashing)", "def": "실질적 환경 개선 없이 친환경 이미지를 과장·왜곡해 투자나 자금을 유치하는 행위."}, {"term": "K-택소노미", "def": "어떤 경제활동이 친환경 녹색 활동인지 판별하는 한국형 녹색분류체계."}]}, {"id": "sme-debt-relief", "agency": "IBK기업은행", "relatedAgencies": ["금융위원회", "금융감독원"], "category": "건전성·리스크", "dateLabel": "2026-03·08 제도개선", "isNew": false, "sourceRef": "금융위 새출발기금 추진사항 점검·제도개선(2026.03, 2026.08)", "title": "소상공인·자영업자 채무조정(새출발기금) 확대 vs 성실상환자 역차별", "summary": ["2025년 말 기준 새출발기금 누적 신청은 약 27.7조 원(17.5만 명), 약정은 약 9.8조 원(11.4만 명)에 달하며 지원 대상은 2025년 6월 사업영위자까지 확대됐습니다.", "저소득·취약차주 원금감면율은 최대 80%에서 90%로 상향됐고, 2026년 3월부터 성실상환·조기상환 인센티브가 신설됐습니다.", "2026년 8월 신용정보법 개정 시행으로 채무자 재산정보의 일괄 확보·사후 검증이 가능해지며 도덕적 해이 차단 장치가 강화됐습니다.", "취약 자영업자 연체율(12.54%) 급등 속 재기 지원 필요성과 성실상환자 역차별·재정 부담 간 논쟁이 지속됩니다."], "stats": [{"label": "새출발기금 누적 실적(2025 말)", "value": "신청 27.7조 원(17.5만 명) / 약정 9.8조 원", "type": "verified"}, {"label": "취약차주 최대 원금감면율", "value": "80% → 최대 90% 확대 (거치 3년·상환 20년)", "type": "verified"}, {"label": "성실상환 인센티브(2026.03~)", "value": "조기상환 5~10% 추가감면·금리 하한 3.25%", "type": "verified"}, {"label": "사후 재산검증 강화(2026.08~)", "value": "신용정보법 개정으로 재산정보 일괄 확인", "type": "verified"}], "proLabel": "신속한 채무조정·재기 지원으로 사회적 비용 최소화", "pro": ["고금리·내수 부진으로 이미 상환 능력을 잃은 차주를 방치하면 복지 비용 증가, 지하경제 유입, 소비 위축으로 사회적 비용이 훨씬 커집니다.", "조기에 채무 부담을 조정하고 취·창업 재기 프로그램과 연계하면 다시 경제활동인구로 복귀해 세수와 내수에 기여합니다.", "2026년 3월 성실상환 인센티브와 8월 재산 일괄 검증 도입으로 기존 도덕적 해이 취약점도 크게 보완됐습니다."], "conLabel": "성실상환자 역차별·고의 연체 및 재정 부담 우려", "con": ["허리띠를 졸라매 원리금을 제때 갚은 성실상환자가 상대적 박탈감을 느끼며 사회 전반의 신용 질서가 흔들릴 수 있습니다.", "최대 90% 감면 기대가 퍼지면 갚을 여력이 있음에도 연체를 선택하는 전략적 불이행(strategic default) 유인이 생깁니다.", "감면액이 누적될수록 기금 손실과 공적 재원 부담이 커져 결국 다른 납세자와 금융권에 비용이 전가됩니다."], "rebuttal": "채무조정은 ‘공짜 탕감’이 아니라 ‘회수 불가능한 부실을 정리해 재기시키는 사회 안전장치’입니다. 역차별 논란을 줄이려면 재산 은닉에 대한 무관용 사후 검증을 강화하고, 이미 도입된 성실·조기상환 인센티브를 확대하며, 감면 이후에는 취업·재창업 교육 이수를 조건으로 연계해야 합니다.", "script1m": "저는 소상공인 채무조정 확대가 취약 자영업자 연체율이 12.5%에 달하는 상황에서 경제적 파산과 소비 위축을 막는 필수 안전망이라고 생각합니다. 다만 성실상환자 역차별과 고의 연체 우려를 외면해서는 지속 가능하지 않습니다. 따라서 신용정보법 개정에 따른 철저한 재산 사후 검증으로 부정 수혜를 원천 차단하고, 성실상환자 금리 인하 인센티브와 취·창업 재기 프로그램 연계를 강화해 사회적 수용성을 높여야 합니다.", "script2m": "코로나19와 고금리를 거치며 자영업자 대출이 1,097조 원에 달하고 취약 자영업자 연체율이 12.54%까지 치솟은 지금, 새출발기금 같은 채무조정은 선택이 아니라 거시적 리스크 관리 수단입니다. 누적 신청이 27.7조 원을 넘었다는 사실은 개별 차주의 도덕적 해이만으로 설명할 수 없는 구조적 상환 부담이 누적됐음을 보여줍니다. 상환 불능 차주를 방치하면 결국 연쇄 폐업과 소비 위축, 복지 지출 확대라는 더 큰 사회적 비용을 치르게 됩니다. 물론 어렵게 빚을 갚아온 성실상환자의 상대적 박탈감과 전략적 연체 우려는 매우 중요하게 다뤄야 합니다. 다행히 2026년 3월부터 성실·조기상환 인센티브가 도입됐고, 8월부터는 재산정보 일괄 확인으로 허위 신청 검증이 대폭 강화됐습니다. 앞으로는 원금 감면에만 초점을 두지 말고, 성실상환자 보상 체계를 더 두텁게 만들며 폐업 소상공인의 취업·재창업 전환과 긴밀히 연계해야 합니다.", "questions": [{"q": "‘전략적 연체’를 막기 위한 가장 실효적인 검증 장치는?", "a": "키워드: 신용정보법 기반 재산정보 일괄 확보·비상장주식 제출 의무화, 은닉 적발 시 약정 해지 및 전액 회수·제재."}, {"q": "성실상환자가 체감할 수 있는 공정한 인센티브 방안은?", "a": "키워드: 성실상환 기간별 금리 단계 인하(하한 3.25%), 조기상환 추가감면, 공공정보 조기 해제 및 우대 금융 연계."}, {"q": "단순 채무조정이 아니라 ‘폐업·취업 연계’가 왜 중요한가요?", "a": "키워드: 과밀 업종 자영업 구조조정 촉진, 재폐업 악순환 차단, 안정적 근로소득 확보를 통한 실제 변제율 제고."}, {"q": "대부업권까지 새출발기금 협약이 확대된 의미는?", "a": "키워드: 고금리 사각지대에 놓인 다중채무자의 실질적 채무부담 경감, 추심 중단 실효성 제고."}, {"q": "정책금융기관이 채무조정과 신규 대출(재창업)을 동시에 다룰 때 유의점은?", "a": "키워드: 재무 회복 가능성과 사업모델 타당성 분리 심사, 무리한 재도전 대출로 인한 2차 부실 방지."}], "concepts": [{"term": "전략적 불이행", "def": "상환 능력이 충분함에도 채무감면 혜택을 기대해 고의로 연체를 선택하는 도덕적 해이."}, {"term": "부실차주 vs 부실우려차주", "def": "3개월 이상 장기 연체 차주(원금감면 대상)와 90일 미만 연체 등 연체 위험 차주(금리·만기 조정)."}, {"term": "사회적 비용 (Social Cost)", "def": "개인 파산으로 인해 발생하는 복지 지출·소비 감소·노동력 상실 등 사회 전체가 부담하는 손실."}, {"term": "매입형 vs 중개형 채무조정", "def": "기금이 부실채권을 직접 사들여 조정(캠코) vs 협약기관 채무 조건을 중개·조정(신복위)."}]}, {"id": "crypto-phase2", "agency": "한국은행", "relatedAgencies": ["금융위원회", "금융감독원"], "category": "디지털·정책", "dateLabel": "2026-12 시장 결산", "isNew": false, "sourceRef": "2026 가상자산 2단계 입법 논의·한국은행 프로젝트 한강 2단계", "title": "가상자산 2단계 입법·원화 스테이블코인과 은행권 예금토큰", "summary": ["미국 GENIUS Act 통과 이후 원화 가치에 1:1 연동되는 원화 스테이블코인의 법적 규율 체계를 담은 디지털자산기본법(2단계 입법) 논의가 활발합니다.", "국회 공청회 이후 법안소위 상정이 불발되며 2026년 연내 통과는 무산됐으나, 법인 계좌·현물 ETF·거래소 지분 규제 등이 핵심 쟁점으로 남아 있습니다.", "한편 한국은행의 ‘프로젝트 한강’ 2단계와 은행권 예금토큰 결제 출시 등 공공·은행 기반 디지털화폐 실험은 실생활 단계로 진입했습니다.", "민간 혁신·통화 주권 보호와 외환 유출·금융안정·준비자산 리스크 사이의 균형이 핵심 쟁점입니다."], "stats": [{"label": "2단계 입법 현황(2026 말)", "value": "공청회 후 법안소위 불발로 연내 통과 무산", "type": "verified"}, {"label": "한은 디지털화폐 실험", "value": "‘프로젝트 한강’ 2단계·은행 예금토큰 결제 출시", "type": "verified"}, {"label": "주요 입법 쟁점", "value": "원화 스테이블코인 규율·법인계좌·대주주 지분", "type": "verified"}, {"label": "과세 일정(참고)", "value": "가상자산 과세 시행 논의·2029년 유예 추진 보도", "type": "context"}], "proLabel": "원화 스테이블코인 허용·글로벌 디지털 금융 선점", "pro": ["달러 스테이블코인 쏠림이 가속화되면 국내 결제·무역에서 통화 주권이 약화되므로 원화 기반 디지털화폐 생태계가 필요합니다.", "24시간 저비용 국경 간 결제·정산과 웹3·실물연계자산(RWA) 산업의 기반 인프라로 활용 가치가 높습니다.", "명확한 2단계 법제가 있어야 전통금융과 핀테크가 법적 불확실성 없이 혁신 서비스를 출시할 수 있습니다."], "conLabel": "통화정책·외환 통제 약화 및 런(Run) 리스크 경계", "con": ["민간 발행 스테이블코인은 준비자산 부실이나 신뢰 하락 시 대규모 상환 요구(디페깅·코인런)로 금융시장에 충격을 줄 수 있습니다.", "달러·원화 스테이블코인이 자본 유출입의 우회 통로가 되면 외환시장 안정과 자금세탁방지(AML) 통제가 어려워집니다.", "중앙은행의 통화량 조절과 은행의 신용창출 기능이 약화될 수 있어 발행 주체와 준비자산 요건을 은행권 수준으로 엄격히 제한해야 합니다."], "rebuttal": "스테이블코인을 무조건 금지하면 오히려 달러 스테이블코인의 역외 침투만 가속됩니다. 핵심은 ‘허용하되 은행급 안전장치를 입히는 것’입니다. 100% 고유동성 준비자산 예치·분리보관, 상환 청구권 보장, 한은과의 통화안정 협의를 법제화하고, 공공 결제망에서는 ‘프로젝트 한강’ 같은 예금토큰과의 상호운용성을 높여야 합니다.", "script1m": "저는 원화 스테이블코인을 포함한 가상자산 2단계 입법이 달러 코인 쏠림에 맞서 통화 주권과 결제 혁신을 지키기 위해 조속히 마련돼야 한다고 봅니다. 다만 준비자산 부실로 디페깅과 코인런이 발생하거나 외환 유출 통로로 악용될 위험은 매우 큽니다. 따라서 무분별한 민간 발행을 허용하기보다 고유동성 준비자산 100% 예치와 은행권 수준의 건전성 규율을 적용하고, 한국은행의 프로젝트 한강 예금토큰과 조화롭게 공존하는 이원적 체계를 설계하는 것이 타당합니다.", "script2m": "2026년 들어 디지털자산 시장은 입법 공백 속에서도 현장의 변화가 훨씬 빠르게 진행됐습니다. 원화 스테이블코인을 규율할 2단계 입법의 연내 통과는 무산됐지만, 한국은행의 프로젝트 한강 2단계와 은행권 예금토큰 결제가 현실화되며 디지털화폐 시대가 본격화됐습니다. 저는 이제 금지냐 허용이냐를 넘어 어떤 규율 아래 혁신을 수용할지 결정해야 할 때라고 봅니다. 글로벌 달러 스테이블코인의 영향력이 커지는 상황에서 원화 기반 대안을 막아두면 결국 국내 결제·무역에서 통화 주권이 흔들릴 수 있습니다. 반면 준비자산이 불투명한 민간 코인이 확산되면 대규모 상환 요구인 코인런과 외환시장 불안, 자금세탁 위험이 커집니다. 따라서 2단계 법안은 100% 고유동성 안전자산 분리보관, 실시간 공시, 이용자 상환권 보장이라는 엄격한 원칙을 세우고, 중앙은행의 통화정책·외환관리 권한과 은행 예금토큰의 안정성을 결합하는 방향으로 설계돼야 합니다.", "questions": [{"q": "중앙은행 디지털화폐(예금토큰)와 민간 스테이블코인의 핵심 차이는?", "a": "키워드: 발행 주체·신뢰 기반(중앙은행·은행 규제 vs 민간 발행사·준비자산), 결제 최종성, 통화정책 파급효과."}, {"q": "달러 스테이블코인 확산이 한국 통화정책·외환시장에 미치는 영향은?", "a": "키워드: 비공식 달러라이제이션(화폐 대체) 위험, 외환 규제 우회 자본유출입, 원화 수요 감소 및 환율 변동성 확대."}, {"q": "스테이블코인 발행사의 ‘디페깅·코인런’을 막기 위한 최소 규제 조건은?", "a": "키워드: 100% 이상 고유동성 안전자산(현금·단기국채) 준비금, 파산절연 분리보관, 정기 외부감사 공시, 이자 지급 금지 논의."}, {"q": "법인·기관투자의 가상자산 계좌 전면 개방에 신중해야 하는 이유는?", "a": "키워드: 기업 재무 건전성 훼손·주가 변동성 전이, 자금세탁방지(AML) 역량 미흡 → 위험감수 능력 있는 기관부터 단계 허용."}, {"q": "가상자산거래소 대주주 지분 제한 논의의 찬반 논리는?", "a": "키워드: 찬성(공공 인프라 성격·이해상충·지배력 남용 방지) vs 반대(민간 창업자 재산권 침해·산업 투자 위축·글로벌 역차별)."}], "concepts": [{"term": "스테이블코인", "def": "법정화폐나 실물자산 가치에 1:1 연동을 목표로 설계돼 가격 변동성을 줄인 가상자산."}, {"term": "디페깅 (De-pegging)", "def": "스테이블코인 시장가격이 연동 목표(1달러·1원 등)에서 크게 이탈하는 현상."}, {"term": "예금토큰 (Deposit Token)", "def": "은행 예금을 분산원장 위에서 디지털 토큰 형태로 발행해 결제 최종성과 안전성을 높인 화폐."}, {"term": "통화 대체 (Dollarization)", "def": "자국 통화 대신 달러 등 외화 자산이 결제·가치저장 수단으로 광범위하게 쓰이는 현상."}]}, {"id": "els-consumer", "agency": "금융감독원", "relatedAgencies": ["금융위원회", "예금보험공사"], "category": "건전성·리스크", "dateLabel": "2026-11-04 확정", "isNew": true, "sourceRef": "금융위원회 홍콩 H지수 ELS 불완전판매 제재 확정(2026.11.04)", "title": "홍콩 ELS 역대 최대 과징금 확정과 금융소비자보호·판매 관행 개편", "summary": ["2026년 11월 4일 금융위는 홍콩 H지수 ELS 불완전판매와 관련해 7개 은행과 6개 증권사에 과징금·과태료 총 약 3,746억 원을 확정했습니다.", "당초 거론되던 조 단위 산정액에서 자율배상 규모와 법리 검토 등을 거쳐 감경됐지만, 금소법 시행 이후 첫 대규모이자 역대 최대 금전 제재입니다.", "가장 큰 과징금을 받은 국민은행(1,723억 원) 등 은행권은 1조 원 이상 자율배상 후에도 부과된 제재에 대해 행정소송 가능성을 검토했습니다.", "금융소비자보호 강화와 고위험 상품 은행 판매 제한, 그리고 제재 예측 가능성·사전 예방 중심 감독 간 균형이 쟁점입니다."], "stats": [{"label": "최종 금전 제재 확정액", "value": "총 3,746억 원 (은행 7곳 약 3,620억·증권 6곳 93억)", "type": "verified"}, {"label": "최다 부과 은행", "value": "KB국민은행 1,723억 원 (은행권의 약 47.6%)", "type": "verified"}, {"label": "당초 대비 감경 흐름", "value": "원안 1.4조 원 등 → 재산정 → 최종 약 3,700억 원대", "type": "verified"}, {"label": "제재 의의", "value": "금융소비자보호법(금소법) 첫 대규모 제재 확정", "type": "verified"}], "proLabel": "강력한 제재·은행권 고위험 상품 판매 규제 강화", "pro": ["원금손실 가능성이 큰 파생결합상품을 예금과 혼동하기 쉬운 은행 창구에서 파는 구조 자체가 불완전판매를 반복적으로 유발했습니다.", "사후 과징금이 실질적 억지력을 가져야 금융회사 경영진의 KPI 설계와 내부통제가 단기 실적보다 소비자 보호로 전환됩니다.", "적합성 원칙·설명의무 위반에 대한 명확한 금전 제재 선례를 세워야 금융소비자 신뢰를 회복할 수 있습니다."], "conLabel": "과도한 일률 금지·제재 기준 불확실성 경계", "con": ["1조 원 넘는 자율배상을 이행하고도 수천억 원대 과징금을 부과하면, 향후 금융사가 자율배상보다 법정 다툼을 택하는 역유인이 생길 수 있습니다.", "은행권 고위험 상품 판매를 전면 금지하면 투자자의 상품 선택권과 자산관리 편의성이 오히려 축소됩니다.", "원안과 최종안 사이의 격차가 너무 커서 금소법 과징금 산정 기준의 예측 가능성과 일관성을 재정비해야 합니다."], "rebuttal": "중요한 것은 ‘무조건 금지’나 ‘과도한 징벌’이 아니라 투명한 규칙과 책임 구조입니다. 고위험 상품은 별도 전문 상담 구역·거점 점포에서만 자격 있는 인력이 판매하도록 분리하고, 자율배상·내부통제 개선 노력에 대한 감경 기준을 사전에 명확히 법제화해야 소비자와 금융사 모두 납득할 수 있습니다.", "script1m": "저는 홍콩 ELS 역대 최대 과징금 확정이 금융권에 ‘불완전판매는 남는 장사가 아니다’라는 분명한 원칙을 세웠다고 봅니다. 은행 창구를 찾은 소비자는 원금 보장을 기대하기 쉬워 고위험 상품 판매에는 각별한 내부통제와 설명책임이 필요합니다. 다만 자율배상 이후의 과징금 감경 기준이 불명확하면 오히려 법정 다툼이 늘어날 수 있습니다. 따라서 고위험 상품은 전문 창구로 분리하고, 사전 내부통제와 사후 자율배상에 대한 명확한 제재 기준을 확립해 예측 가능성을 높여야 합니다.", "script2m": "2026년 11월 확정된 홍콩 H지수 ELS 관련 3,700억 원대 제재는 금융소비자보호법 시행 이후 첫 대규모 금전 제재이자 금융권 판매 관행에 던진 무거운 경고입니다. 저는 이번 사안의 본질이 일부 직원의 일탈이 아니라, 고위험 파생상품을 단기 수수료 KPI와 결합해 예금 중심 창구에서 대량 판매한 구조적 문제에 있다고 봅니다. 따라서 강력한 제재 선례를 통해 경영진의 내부통제 책임을 실질화한 점은 긍정적입니다. 다만 과제도 남았습니다. 자율배상을 1조 원 이상 이행한 뒤에도 거액 과징금이 부과되고 원안과 최종안의 격차가 컸던 점은, 향후 금융사들이 빠른 소비자 구제보다 행정소송을 택하게 만드는 역유인으로 작용할 수 있습니다. 해법은 고위험 상품 판매를 전면 금지하기보다 전문 투자상담 거점 점포로 채널을 분리하고, 과징금 산정·감경 기준을 투명하고 일관되게 정립해 사전 예방과 신속 배상을 유도하는 것입니다.", "questions": [{"q": "은행 창구에서 고위험 투자상품(ELS 등) 판매를 전면 금지해야 할까요?", "a": "키워드: 전면 금지(선택권 축소·증권사 쏠림)보다 분리 판매(전용 거점 점포·숙련 PB·숙려기간 강화·투자성향 평가 엄격화)가 합리적."}, {"q": "자율배상 이행 금융사에 과징금을 감경해 주는 것이 정당한가요?", "a": "키워드: 소비자 피해 신속 회복 유인 확보. 단, 명백한 고의·반복 위반까지 면죄부가 되지 않도록 명확한 상한·기준 사전 명문화."}, {"q": "금소법상 ‘6대 판매 원칙’ 중 ELS 사태에서 가장 핵심적으로 무너진 부분은?", "a": "키워드: 적합성 원칙(고령·안정성향 투자자 부적합 권유) 및 설명의무(최대 원금손실 가능성·과거 손실 시나리오 축소 설명)."}, {"q": "금융회사 내부통제를 바꾸기 위해 KPI(성과평가)를 어떻게 개편해야 하나요?", "a": "키워드: 단기 판매수수료 비중 축소, 고객 수익률·민원·불완전판매 지표 반영, 경영진 보상 이연·환수(클로우백) 강화."}, {"q": "금융소비자보호기구 독립(금소원 분리) 논란의 장단점은?", "a": "키워드: 장점(건전성 감독과 소비자보호 이해상충 해소·전문성 강화) vs 단점(중복 감독 부담·기관 간 정보 단절 우려)."}], "concepts": [{"term": "불완전판매", "def": "금융상품의 핵심 위험·수익 구조를 충분히 설명하지 않거나 부적합한 고객에게 판매하는 위법 행위."}, {"term": "적합성 원칙", "def": "소비자의 연령·재산·투자경험·위험선호도에 맞지 않는 상품의 권유를 금지하는 금소법 원칙."}, {"term": "클로우백 (Clawback)", "def": "사후에 대규모 손실이나 위법 판매가 드러나면 경영진·직원의 기지급 성과급을 환수하는 제도."}, {"term": "책무구조도", "def": "금융회사 임원별 내부통제 책임을 사전에 문서로 배분·명시해 책임 회피를 막는 지배구조 장치."}]}, {"id": "fourth-internet-bank", "agency": "금융위원회", "relatedAgencies": ["금융감독원", "예금보험공사"], "category": "자본시장·지배구조", "dateLabel": "2025-09 불허·2026-07 조정", "isNew": false, "sourceRef": "제4인뱅 예비인가 불허(2025.09)·인뱅 대면업무 범위 조정(2026.07.01)", "title": "은행권 과점 해소·제4인터넷전문은행 무산과 인뱅 대면업무 허용", "summary": ["금융위원회는 2025년 9월 소소뱅크·소호은행·포도뱅크·AMZ뱅크 등 4개 컨소시엄의 제4인터넷전문은행 예비인가 신청을 모두 불허했습니다.", "주된 불허 사유는 은행업의 핵심인 안정적 자금조달 능력과 사업모델의 지속 가능성 미흡이었습니다.", "한편 2026년 7월 1일에는 채무조정·청년미래적금·기업 현장실사 등 불가피한 경우 인터넷전문은행의 대면업무를 합리적으로 허용하기로 의결했습니다.", "5대 시중은행 과점 해소라는 경쟁 촉진 목표와, 자본력 부족 은행 난립에 따른 건전성 위험 방지 간 균형이 핵심 쟁점입니다."], "stats": [{"label": "제4인뱅 예비인가 결과(2025.09)", "value": "신청 4개 컨소시엄 전원 불허", "type": "verified"}, {"label": "핵심 불허 사유", "value": "안정적 자금조달 능력·사업계획 미흡", "type": "verified"}, {"label": "대면업무 범위 조정(2026.07)", "value": "채무조정·현장실사 등 7개 예외 항목 합리화", "type": "verified"}, {"label": "정책 핵심 딜레마", "value": "과점 완화 경쟁 vs 은행 건전성·특화 취지 유지", "type": "context"}], "proLabel": "신규 진입 문턱 완화·특화 은행으로 과점 해소", "pro": ["소상공인·지방 중소기업 특화 은행 등 새로운 플레이어가 진입해야 5대 은행 중심의 과점 구조와 예대마진 경직성을 깰 수 있습니다.", "기존 인터넷은행들이 주담대·대환대출 위주로 성장한 만큼, 차별화된 신용평가(대안신용평가) 기반 포용금융 실험이 필요합니다.", "기업 대출 현장실사와 채무조정 상담 등 예외적 대면업무 허용은 현실적 영업 한계를 풀어 소비자 편익을 높입니다."], "conLabel": "엄격한 자본력 심사 유지·인뱅 정체성 보호", "con": ["자본조달 능력이 취약한 은행에 인가를 내주면 경기 하락 시 대규모 연체와 예금보험 기금 부담으로 돌아올 수 있습니다.", "대면업무 예외가 지나치게 넓어지면 인터넷전문은행의 비대면·비용효율 정체성이 희석되고 기존 시중은행과의 규제 차익 논란이 생깁니다.", "신규 은행 하나를 늘리는 것보다 기존 은행·지방은행·핀테크 간 대환대출 인프라와 공동대출 활성화를 통해 경쟁을 키우는 게 더 효과적입니다."], "rebuttal": "과점 해소가 ‘자격 미달 은행 허용’을 뜻해서는 안 됩니다. 자본력과 리스크 관리 능력을 갖춘 사업자에게만 문호를 여는 원칙은 지키되, 기존 인터넷은행의 지방은행 공동대출·대안신용평가 중저신용 공급 의무를 강화하고 대면업무는 법령에 열거된 불가피한 소비자보호 영역으로 엄격히 한정해야 합니다.", "script1m": "저는 제4인터넷전문은행 예비인가 전원 불허 결정이 은행권 과점 해소보다 금융시스템의 기본인 자본 건전성을 우선한 타당한 판단이라고 봅니다. 자금조달 능력이 부족한 신규 은행이 경기 둔화를 맞으면 소비자 피해와 공적 부담으로 이어지기 때문입니다. 다만 경쟁 촉진을 포기해서는 안 됩니다. 대환대출 플랫폼과 지방은행 공동대출을 활성화해 실질적 금리 경쟁을 유도하고, 인터넷전문은행의 대면업무 허용은 채무조정과 기업 실사 등 소비자 보호에 꼭 필요한 범위로 엄격히 제한해야 합니다.", "script2m": "은행권 과점 해소는 금융당국의 오랜 과제지만, 2025년 9월 제4인터넷전문은행 후보 4곳의 전원 탈락은 ‘경쟁 촉진’만큼 ‘안정적 자본력’이 중요하다는 점을 확인시켰습니다. 은행은 공공적 신뢰를 바탕으로 예금을 받아 자금을 중개하므로, 자금조달 능력이 검증되지 않은 사업자에게 인가를 내주면 오히려 불황기에 시스템 리스크만 키울 수 있습니다. 그렇다고 기존 5대 은행 중심 구도를 그대로 둘 수는 없습니다. 저는 신규 인가의 엄격한 잣대는 유지하되, 대안으로 두 가지 경쟁 촉진책을 강조하고 싶습니다. 첫째, 기존 인터넷전문은행이 주택담보대출에 안주하지 않고 대안신용평가 기반의 중저신용·소상공인 대출과 지방은행 공동대출을 확대하도록 유도해야 합니다. 둘째, 2026년 7월 의결된 인터넷전문은행 대면업무 허용은 채무조정 상담·서류 진위 확인 등 불가피한 소비자 보호 범위로 명확히 제한해 비대면 특화 은행의 정체성과 기존 은행과의 규제 형평성을 함께 지켜야 합니다.", "questions": [{"q": "제4인뱅 무산 이후 은행권 과점 해소를 위한 현실적 대안은?", "a": "키워드: 비대면 대환대출 인프라 확대, 지방은행-인뱅 공동대출 활성화, 빅테크·핀테크 비교 플랫폼 투명화, 은행권 금리·수수료 공시 강화."}, {"q": "인터넷전문은행의 대면업무 허용이 ‘규제 특혜’ 논란을 피하려면?", "a": "키워드: 원칙적 비대면 유지, 예외 7개 항목에 대한 사전보고·정기검사 엄격 집행, 일반 점포 영업 확대 금지."}, {"q": "기존 인터넷전문은행이 중저신용자 대출 취지를 지키지 못한다는 비판에 대한 해법은?", "a": "키워드: 단순 비중 목표보다 대안신용평가(통신·매출·결제 데이터) 고도화로 리스크 선별 능력 제고, 경기 국면별 탄력 목표 설계."}, {"q": "신규 은행 심사에서 ‘자본조달 능력’이 가장 중요한 이유는?", "a": "키워드: 초기 적자·시스템 투자·예상치 못한 연체 급등 시 증자로 손실을 흡수해 뱅크런·예보 부담을 막는 최후 방파제."}, {"q": "지방은행과 인터넷전문은행의 공동대출 모델이 갖는 장점은?", "a": "키워드: 인뱅의 디지털 모객·플랫폼 역량과 지방은행의 지역 밀착 심사·대면 인프라 결합으로 상호 보완 및 지역 자금 공급 확대."}], "concepts": [{"term": "과점 시장 (Oligopoly)", "def": "소수의 대형 은행이 시장을 지배해 가격(금리) 경쟁 유인이 약화되는 시장 구조."}, {"term": "대안신용평가", "def": "기존 금융 이력 외에 통신·커머스·매출·공과금 등 비금융 데이터를 활용해 상환능력을 평가하는 기법."}, {"term": "규제 차익 (Regulatory Arbitrage)", "def": "업권 간 상이한 규제 강도를 이용해 유리한 쪽으로 영업·리스크가 쏠리는 현상."}, {"term": "진입장벽 (Barrier to Entry)", "def": "자본금 요건·인허가·네트워크 효과 등 신규 경쟁자의 시장 진입을 어렵게 만드는 요인."}]}]};
+
+      var SCHEMA_EXAMPLE = {
+        schemaVersion: '2.0.0',
+        updatedAt: '2026-12-30',
+        title: '금융권 토론면접 브리핑 데이터 팩',
+        topics: [
+          {
+            id: 'unique-topic-id',
+            agency: '한국은행',
+            relatedAgencies: ['금융위원회'],
+            category: '통화·거시',
+            dateLabel: '2026-12-30 발표',
+            isNew: true,
+            sourceRef: '기관 보도자료 제목(YYYY.MM.DD)',
+            title: '토론 주제 제목',
+            summary: ['핵심 요약 1', '핵심 요약 2', '핵심 요약 3', '핵심 요약 4'],
+            stats: [{ label: '지표명', value: '수치', type: 'verified' }],
+            proLabel: '찬성 입장 요약',
+            pro: ['논거 1', '논거 2', '논거 3'],
+            conLabel: '신중론 입장 요약',
+            con: ['논거 1', '논거 2', '논거 3'],
+            rebuttal: '반론에 대한 재반박 포인트',
+            script1m: '약 280~320자 1분 스피치 스크립트',
+            script2m: '약 500~600자 2분 심층 스크립트',
+            questions: [{ q: '압박 꼬리질문', a: '모범 답변 핵심 키워드' }],
+            concepts: [{ term: '경제 개념', def: '간결한 1줄 정의' }]
+          }
+        ]
+      };
 
       var GUIDE_STEPS = [
-        {
-          step: 1,
-          title: '두괄식 주장',
-          time: '0~10초',
-          desc: '찬성·반대 또는 조건부 절충 입장을 첫 문장에 명확히 밝히세요. 배경 설명으로 시작하면 핵심이 흐려집니다.'
-        },
-        {
-          step: 2,
-          title: '핵심 근거 2개',
-          time: '10~35초',
-          desc: '거시 지표(물가·연체율·GDP 대비 비율)나 경제 이론(구축효과·비대칭 정보)을 곁들여 짧고 단단한 근거 2가지를 제시하세요.'
-        },
-        {
-          step: 3,
-          title: '반론 선제 대응',
-          time: '35~50초',
-          desc: '“물론 ~라는 우려가 있습니다. 다만…” 구조로 상대 논거를 먼저 인정한 뒤 보완책이나 우선순위로 방어하세요.'
-        },
-        {
-          step: 4,
-          title: '결론 요약·정책 제언',
-          time: '50~60초',
-          desc: '주장을 한 줄로 재확인하고, 지원 기관(한은·산은·기은·금감원·예보)의 역할에 맞는 실행 과제로 마무리하세요.'
-        }
+        { step: 1, title: '두괄식 주장', time: '0~10초', desc: '찬성·신중론 또는 조건부 절충 입장을 첫 문장에 선명하게 선언하세요.' },
+        { step: 2, title: '핵심 근거 2개', time: '10~35초', desc: '확인된 거시 지표·보도자료 수치와 경제 이론을 연결해 근거 2가지를 제시하세요.' },
+        { step: 3, title: '반론 선제 대응', time: '35~50초', desc: '“물론 ~라는 우려가 있습니다. 다만…”으로 상대 논거를 인정한 뒤 보완책으로 재반박하세요.' },
+        { step: 4, title: '결론·기관별 제언', time: '50~60초', desc: '주장을 한 줄로 묶고 지원 기관(한은·산은·기은·예보·KRX·KSD·금감원·금융위)의 실행 과제로 닫으세요.' }
       ];
 
       var PITFALLS = [
-        { title: '배경 설명만 길게 하기', desc: '주장 없이 뉴스 요약으로 30초를 쓰면 평가자가 논지를 파악하기 어렵습니다.' },
-        { title: '양비론·모호한 중립', desc: '“둘 다 중요합니다”로 끝내지 말고, 무엇을 우선하며 어떤 조건에서 균형을 잡는지 분명히 하세요.' },
-        { title: '근거 없는 숫자 단정', desc: '불확실한 수치를 억지로 말하기보다 정확한 지표·추세와 메커니즘 중심으로 설명하세요.' },
-        { title: '상대 의견 감정적 반박', desc: '토론면접은 이기는 싸움이 아니라 협업·논리 검증입니다. 존중 표현으로 논점만 짚으세요.' }
+        { title: '배경 설명으로 전반부 낭비', desc: '뉴스 요약으로 30초를 쓰면 핵심 주장이 묻힙니다. 첫 문장에 반드시 입장을 넣으세요.' },
+        { title: '무기력한 양비론', desc: '“둘 다 중요합니다” 대신 무엇을 우선하고 어떤 조건으로 균형을 잡는지 명시하세요.' },
+        { title: '확인되지 않은 수치 단정', desc: '기억이 불확실한 숫자는 말하지 말고 추세·구조·메커니즘으로 설득하세요.' },
+        { title: '감정적 반박·말 끊기', desc: '토론면접은 상대를 이기는 자리가 아닌 합리적 조율 능력을 보는 자리입니다.' }
       ];
 
       var CHECKLIST_ITEMS = [
-        '지원 기관의 최근 6개월 주요 보도자료·연설 키워드 2개 숙지',
-        '첫 문장에 입장(찬성/신중론)을 두괄식으로 말하기 연습',
-        '60초 타이머 안에 280~320자 분량으로 끊어 말하기 연습',
-        '반대 입장 논거 2개를 미리 떠올리고 “다만”으로 방어 준비',
-        '물가·금리·연체율 등 최신 거시 지표 1~2개 자연스럽게 인용'
+        '지원 기관 최근 보도자료·핵심 수치 2개 이상 확인',
+        '1분(300자) 및 2분(500자) 버전 모두 타이머 연습',
+        '상대 입장 2가지를 먼저 말하고 재반박하는 연습',
+        '경제 개념(구축효과·도덕적 해이·디페깅 등) 1문장 풀이 숙지',
+        '최신 topics.json 업데이트 여부 확인'
       ];
 
-      var CATEGORIES = ['전체', '통화·거시', '건전성·리스크', '디지털·정책', '북마크'];
+      var CATEGORIES = ['전체', '통화·거시', '건전성·리스크', '자본시장·지배구조', '디지털·정책', '정책·구조', '북마크'];
+      var AGENCIES = ['전체', '한국은행', '금융위원회', '금융감독원', '예금보험공사', 'KDB산업은행', 'IBK기업은행', '한국거래소', '한국예탁결제원'];
 
-      function loadState() {
-        var fallback = {
-          completedIds: [],
-          bookmarkedIds: [],
-          memos: {},
-          checklistDone: []
-        };
+      function safeReadJson(key, fallback) {
         try {
-          var raw = localStorage.getItem(STORAGE_KEY);
+          var raw = localStorage.getItem(key);
           if (!raw) return fallback;
-          var parsed = JSON.parse(raw);
-          return {
-            completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
-            bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
-            memos: (parsed.memos && typeof parsed.memos === 'object') ? parsed.memos : {},
-            checklistDone: Array.isArray(parsed.checklistDone) ? parsed.checklistDone : []
-          };
+          return JSON.parse(raw);
         } catch (e) {
           return fallback;
         }
       }
 
-      function saveState() {
+      function safeWriteJson(key, obj) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(key, JSON.stringify(obj));
+          return true;
         } catch (e) {
-          // Storage unavailable in restricted context
+          return false;
         }
       }
 
-      var state = loadState();
+      function loadUserState() {
+        var parsed = safeReadJson(STATE_KEY, {});
+        return {
+          completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
+          bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+          memos: (parsed.memos && typeof parsed.memos === 'object') ? parsed.memos : {},
+          checklistDone: Array.isArray(parsed.checklistDone) ? parsed.checklistDone : []
+        };
+      }
+
+      function validatePack(pack) {
+        if (!pack || typeof pack !== 'object' || !Array.isArray(pack.topics) || pack.topics.length === 0) {
+          return 'topics 배열이 비어 있거나 형식이 올바르지 않습니다.';
+        }
+        for (var i = 0; i < pack.topics.length; i++) {
+          var t = pack.topics[i];
+          if (!t || !t.id || !t.title || !t.agency || !Array.isArray(t.summary)) {
+            return (i + 1) + '번째 주제에 필수 필드(id, title, agency, summary)가 누락되었습니다.';
+          }
+        }
+        return null;
+      }
+
+      function normalizeTopic(t) {
+        return {
+          id: String(t.id),
+          agency: String(t.agency || '기타'),
+          relatedAgencies: Array.isArray(t.relatedAgencies) ? t.relatedAgencies : [],
+          category: String(t.category || '정책·구조'),
+          dateLabel: String(t.dateLabel || ''),
+          isNew: !!t.isNew,
+          sourceRef: String(t.sourceRef || ''),
+          title: String(t.title),
+          summary: Array.isArray(t.summary) ? t.summary : [],
+          stats: Array.isArray(t.stats) ? t.stats : [],
+          proLabel: String(t.proLabel || '찬성 · 추진'),
+          pro: Array.isArray(t.pro) ? t.pro : [],
+          conLabel: String(t.conLabel || '신중론 · 보완'),
+          con: Array.isArray(t.con) ? t.con : [],
+          rebuttal: String(t.rebuttal || ''),
+          script1m: String(t.script1m || t.script || ''),
+          script2m: String(t.script2m || t.script1m || t.script || ''),
+          questions: Array.isArray(t.questions) ? t.questions : [],
+          concepts: Array.isArray(t.concepts) ? t.concepts : []
+        };
+      }
+
+      var customPack = safeReadJson(PACK_KEY, null);
+      var activePack = (customPack && !validatePack(customPack)) ? customPack : SEED_PACK;
+      var packSource = (customPack && !validatePack(customPack)) ? 'custom' : 'seed'; // 'remote' | 'custom' | 'seed'
+      var state = loadUserState();
+
+      function getTopics() {
+        return activePack.topics.map(normalizeTopic);
+      }
+
+      function getTopic(id) {
+        var list = getTopics();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) return list[i];
+        }
+        return list[0];
+      }
+
       var ui = {
         tab: 'briefing',
-        filter: '전체',
+        search: '',
+        categoryFilter: '전체',
+        agencyFilter: '전체',
         selectedTopicId: null,
-        speechTopicId: TOPICS[0].id,
+        scriptMode: '1m', // '1m' | '2m'
+        speechTopicId: getTopics()[0].id,
         showScriptInSpeechTab: true,
-        openQaMap: {}
+        openQaMap: {},
+        lastFetchMsg: ''
       };
 
-      // Timer state (single shared interval, always cleared before restart)
       var timer = {
         duration: 60,
         remaining: 60,
@@ -1456,16 +806,13 @@
       };
 
       var toastTimeout = null;
-
       function showToast(msg) {
         var el = document.getElementById('toast');
         if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
         if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(function () {
-          el.classList.remove('show');
-        }, 1800);
+        toastTimeout = setTimeout(function () { el.classList.remove('show'); }, 2000);
       }
 
       function escapeHtml(str) {
@@ -1477,13 +824,88 @@
           .replace(/'/g, '&#39;');
       }
 
-      function getTopic(id) {
-        for (var i = 0; i < TOPICS.length; i++) {
-          if (TOPICS[i].id === id) return TOPICS[i];
-        }
-        return TOPICS[0];
+      function getCatClass(cat) {
+        if (cat === '건전성·리스크') return 'cat-risk';
+        if (cat === '자본시장·지배구조') return 'cat-cap';
+        if (cat === '디지털·정책') return 'cat-dig';
+        if (cat === '정책·구조') return 'cat-pol';
+        return 'cat';
       }
 
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg || '복사했습니다.');
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg || '복사했습니다.');
+        } catch (e) {
+          showToast('복사에 실패했습니다.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadJsonFile(filename, dataObj) {
+        try {
+          var blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast(filename + ' 다운로드를 시작했습니다.');
+        } catch (e) {
+          showToast('다운로드가 차단된 환경입니다.');
+        }
+      }
+
+      function fetchRemoteTopics(manual) {
+        if (typeof fetch !== 'function') return;
+        if (location.protocol === 'file:' && !manual) return;
+        try {
+          fetch('./topics.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var err = validatePack(data);
+              if (err) throw new Error(err);
+              activePack = data;
+              packSource = 'remote';
+              ui.lastFetchMsg = './topics.json 로드 성공 (' + data.topics.length + '개 주제)';
+              if (manual) showToast('최신 topics.json을 불러왔습니다.');
+              render();
+            })
+            .catch(function (e) {
+              ui.lastFetchMsg = '외부 topics.json 로드 실패 → 내장 데이터 사용';
+              if (manual) showToast('같은 폴더의 topics.json을 찾지 못했습니다.');
+              if (ui.tab === 'data') render();
+            });
+        } catch (e) {
+          if (manual) showToast('네트워크 요청을 실행할 수 없는 환경입니다.');
+        }
+      }
+
+      // Timer logic
       function clearTimerInterval() {
         if (timer.intervalId !== null) {
           clearInterval(timer.intervalId);
@@ -1506,9 +928,7 @@
           updateTimerUI();
           return;
         }
-        if (timer.remaining <= 0) {
-          timer.remaining = timer.duration;
-        }
+        if (timer.remaining <= 0) timer.remaining = timer.duration;
         clearTimerInterval();
         timer.running = true;
         updateTimerUI();
@@ -1517,7 +937,7 @@
           if (timer.remaining === 0) {
             clearTimerInterval();
             timer.running = false;
-            showToast(timer.duration + '초 연습 종료! 잘하셨습니다.');
+            showToast(timer.duration + '초 연습 종료!');
           }
           updateTimerUI();
         }, 1000);
@@ -1536,30 +956,25 @@
         var statusEl = document.getElementById('timerStatus');
         var subEl = document.getElementById('timerSub');
         var startBtn = document.getElementById('timerStartBtn');
-        var p60 = document.getElementById('preset60');
         var p30 = document.getElementById('preset30');
-
+        var p60 = document.getElementById('preset60');
+        var p120 = document.getElementById('preset120');
         if (!numEl || !progEl) return;
 
-        var circ = 2 * Math.PI * 28;
+        var circ = 2 * Math.PI * 27;
         var ratio = timer.duration > 0 ? timer.remaining / timer.duration : 0;
         var offset = circ * (1 - ratio);
 
         numEl.textContent = String(timer.remaining);
         numEl.className = 'timer-num';
-        var strokeColor = '#1B4989';
-
-        if (timer.remaining === 0) {
-          numEl.classList.add('danger');
-          strokeColor = '#DC2626';
-        } else if (timer.remaining <= 5) {
+        var strokeColor = '#163E76';
+        if (timer.remaining === 0 || timer.remaining <= 5) {
           numEl.classList.add('danger');
           strokeColor = '#DC2626';
         } else if (timer.remaining <= 10) {
           numEl.classList.add('warn');
           strokeColor = '#D97706';
         }
-
         progEl.setAttribute('stroke-dasharray', circ.toFixed(2));
         progEl.setAttribute('stroke-dashoffset', offset.toFixed(2));
         progEl.setAttribute('stroke', strokeColor);
@@ -1567,45 +982,36 @@
         if (statusEl && subEl) {
           if (timer.remaining === 0) {
             statusEl.textContent = '연습 완료';
-            subEl.textContent = '리셋 후 다시 말해보세요';
+            subEl.textContent = '리셋 후 다시 연습해보세요';
           } else if (timer.running) {
             statusEl.textContent = '스피치 진행 중';
-            subEl.textContent = timer.remaining <= 10 ? '마무리 결론을 정리하세요' : '또박또박 속도를 유지하세요';
+            subEl.textContent = timer.remaining <= 10 ? '결론을 한 줄로 마무리하세요' : '또박또박 속도를 유지하세요';
           } else if (timer.remaining < timer.duration) {
             statusEl.textContent = '일시정지';
-            subEl.textContent = '계속하거나 리셋할 수 있어요';
+            subEl.textContent = '계속하거나 리셋할 수 있습니다';
           } else {
             statusEl.textContent = timer.duration + '초 연습 타이머';
             subEl.textContent = '두괄식 주장부터 시작하세요';
           }
         }
-
         if (startBtn) {
-          if (timer.running) {
-            startBtn.textContent = '일시정지';
-          } else if (timer.remaining === 0) {
-            startBtn.textContent = '다시 시작';
-          } else if (timer.remaining < timer.duration) {
-            startBtn.textContent = '계속하기';
-          } else {
-            startBtn.textContent = '시작';
-          }
+          startBtn.textContent = timer.running ? '일시정지' : (timer.remaining === 0 ? '다시 시작' : (timer.remaining < timer.duration ? '계속하기' : '시작'));
         }
-
-        if (p60) p60.classList.toggle('active', timer.duration === 60);
         if (p30) p30.classList.toggle('active', timer.duration === 30);
+        if (p60) p60.classList.toggle('active', timer.duration === 60);
+        if (p120) p120.classList.toggle('active', timer.duration === 120);
       }
 
-      function renderTimerWidgetHtml() {
-        var circ = (2 * Math.PI * 28).toFixed(2);
+      function renderTimerHtml() {
+        var circ = (2 * Math.PI * 27).toFixed(2);
         return (
           '<div class="timer-widget">' +
             '<div class="timer-top">' +
               '<div class="timer-ring-wrap">' +
                 '<div class="timer-svg-box">' +
-                  '<svg viewBox="0 0 68 68" aria-hidden="true">' +
-                    '<circle cx="34" cy="34" r="28" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>' +
-                    '<circle id="timerProg" cx="34" cy="34" r="28" fill="none" stroke="#1B4989" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="0"></circle>' +
+                  '<svg viewBox="0 0 66 66" aria-hidden="true">' +
+                    '<circle cx="33" cy="33" r="27" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>' +
+                    '<circle id="timerProg" cx="33" cy="33" r="27" fill="none" stroke="#163E76" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="0"></circle>' +
                   '</svg>' +
                   '<div class="timer-num" id="timerNum">' + timer.remaining + '</div>' +
                 '</div>' +
@@ -1614,9 +1020,10 @@
                   '<span class="timer-sub" id="timerSub">두괄식 주장부터 시작하세요</span>' +
                 '</div>' +
               '</div>' +
-              '<div class="preset-group" role="group" aria-label="타이머 시간 선택">' +
-                '<button type="button" class="preset-btn' + (timer.duration === 60 ? ' active' : '') + '" id="preset60" data-sec="60">60초</button>' +
-                '<button type="button" class="preset-btn' + (timer.duration === 30 ? ' active' : '') + '" id="preset30" data-sec="30">30초</button>' +
+              '<div class="preset-group">' +
+                '<button type="button" class="preset-btn' + (timer.duration === 30 ? ' active' : '') + '" id="preset30">30초</button>' +
+                '<button type="button" class="preset-btn' + (timer.duration === 60 ? ' active' : '') + '" id="preset60">60초</button>' +
+                '<button type="button" class="preset-btn' + (timer.duration === 120 ? ' active' : '') + '" id="preset120">120초</button>' +
               '</div>' +
             '</div>' +
             '<div class="timer-controls">' +
@@ -1628,62 +1035,66 @@
       }
 
       function bindTimerEvents() {
-        var p60 = document.getElementById('preset60');
         var p30 = document.getElementById('preset30');
+        var p60 = document.getElementById('preset60');
+        var p120 = document.getElementById('preset120');
         var startBtn = document.getElementById('timerStartBtn');
         var resetBtn = document.getElementById('timerResetBtn');
-
-        if (p60) p60.addEventListener('click', function () { setTimerDuration(60); });
         if (p30) p30.addEventListener('click', function () { setTimerDuration(30); });
+        if (p60) p60.addEventListener('click', function () { setTimerDuration(60); });
+        if (p120) p120.addEventListener('click', function () { setTimerDuration(120); });
         if (startBtn) startBtn.addEventListener('click', toggleTimer);
         if (resetBtn) resetBtn.addEventListener('click', resetTimer);
         updateTimerUI();
       }
 
       function toggleComplete(id) {
-        var idx = state.completedIds.indexOf(id);
-        if (idx >= 0) {
-          state.completedIds.splice(idx, 1);
-          showToast('학습 완료가 해제되었습니다.');
-        } else {
-          state.completedIds.push(id);
-          showToast('학습 완료로 체크했습니다.');
-        }
-        saveState();
+        var i = state.completedIds.indexOf(id);
+        if (i >= 0) { state.completedIds.splice(i, 1); showToast('완료를 해제했습니다.'); }
+        else { state.completedIds.push(id); showToast('학습 완료로 체크했습니다.'); }
+        safeWriteJson(STATE_KEY, state);
         render();
       }
 
       function toggleBookmark(id) {
-        var idx = state.bookmarkedIds.indexOf(id);
-        if (idx >= 0) {
-          state.bookmarkedIds.splice(idx, 1);
-          showToast('북마크에서 제거했습니다.');
-        } else {
-          state.bookmarkedIds.push(id);
-          showToast('북마크에 저장했습니다.');
-        }
-        saveState();
+        var i = state.bookmarkedIds.indexOf(id);
+        if (i >= 0) { state.bookmarkedIds.splice(i, 1); showToast('북마크를 해제했습니다.'); }
+        else { state.bookmarkedIds.push(id); showToast('북마크에 저장했습니다.'); }
+        safeWriteJson(STATE_KEY, state);
         render();
+      }
+
+      function getRangeBadge(len, mode) {
+        if (mode === '2m') {
+          if (len >= 440 && len <= 650) return { text: '2분 적정 (' + len + '자)', cls: 'good' };
+          if (len < 440) return { text: '짧음 (' + len + '자)', cls: 'short' };
+          return { text: '김 (' + len + '자)', cls: 'long' };
+        }
+        if (len >= 240 && len <= 335) return { text: '1분 적정 (' + len + '자)', cls: 'good' };
+        if (len < 240) return { text: '짧음 (' + len + '자)', cls: 'short' };
+        return { text: '김 (' + len + '자)', cls: 'long' };
       }
 
       function renderHeader() {
         var topBar = document.getElementById('topBar');
+        var topics = getTopics();
         if (ui.tab === 'briefing' && ui.selectedTopicId) {
           var t = getTopic(ui.selectedTopicId);
           topBar.innerHTML =
             '<div class="top-bar-inner">' +
               '<button type="button" class="back-btn" id="backToListBtn">' +
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+                '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
                 '목록' +
               '</button>' +
-              '<span class="badge ' + t.catClass + '">' + escapeHtml(t.category) + '</span>' +
+              '<div class="badge-row">' +
+                '<span class="badge agency">' + escapeHtml(t.agency) + '</span>' +
+                '<span class="badge ' + getCatClass(t.category) + '">' + escapeHtml(t.category) + '</span>' +
+              '</div>' +
             '</div>';
-          var backBtn = document.getElementById('backToListBtn');
-          if (backBtn) {
-            backBtn.addEventListener('click', function () {
-              clearTimerInterval();
-              timer.running = false;
-              timer.remaining = timer.duration;
+          var back = document.getElementById('backToListBtn');
+          if (back) {
+            back.addEventListener('click', function () {
+              clearTimerInterval(); timer.running = false; timer.remaining = timer.duration;
               ui.selectedTopicId = null;
               render();
               window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1691,438 +1102,546 @@
           }
           return;
         }
-
-        var subtitleMap = {
-          briefing: '금융공기업·은행권 경제직렬 출근길 대비',
-          speech: '60초·30초 타이머와 나만의 스피치 메모',
-          guide: '4단계 답변 프레임워크와 체크리스트'
+        var subs = {
+          briefing: '8개 기관 최신 보도자료·심층 ' + topics.length + '선',
+          speech: '1분·2분 스크립트 및 30·60·120초 타이머',
+          guide: '4단계 토론면접 프레임워크·체크리스트',
+          data: 'topics.json 자동 연동·백업·업데이트'
         };
-
+        var doneInPack = topics.filter(function (x) { return state.completedIds.indexOf(x.id) >= 0; }).length;
         topBar.innerHTML =
           '<div class="top-bar-inner">' +
             '<div class="brand">' +
               '<h1 class="brand-title">금융권 토론면접 브리핑</h1>' +
-              '<span class="brand-sub">' + subtitleMap[ui.tab] + '</span>' +
+              '<span class="brand-sub">' + subs[ui.tab] + '</span>' +
             '</div>' +
-            '<span class="header-pill">' + state.completedIds.length + ' / ' + TOPICS.length + ' 완료</span>' +
+            '<span class="header-pill">' + doneInPack + ' / ' + topics.length + '</span>' +
           '</div>';
       }
 
       function renderBriefingList(main) {
-        var doneCount = state.completedIds.length;
-        var pct = Math.round((doneCount / TOPICS.length) * 100);
+        var topics = getTopics();
+        var doneCount = topics.filter(function (x) { return state.completedIds.indexOf(x.id) >= 0; }).length;
+        var pct = topics.length ? Math.round((doneCount / topics.length) * 100) : 0;
 
-        var filtered = TOPICS.filter(function (t) {
-          if (ui.filter === '전체') return true;
-          if (ui.filter === '북마크') return state.bookmarkedIds.indexOf(t.id) >= 0;
-          return t.category === ui.filter;
+        var q = ui.search.trim().toLowerCase();
+        var filtered = topics.filter(function (t) {
+          if (ui.categoryFilter === '북마크' && state.bookmarkedIds.indexOf(t.id) < 0) return false;
+          if (ui.categoryFilter !== '전체' && ui.categoryFilter !== '북마크' && t.category !== ui.categoryFilter) return false;
+          if (ui.agencyFilter !== '전체') {
+            var matchAgency = (t.agency === ui.agencyFilter) || (t.relatedAgencies.indexOf(ui.agencyFilter) >= 0);
+            if (!matchAgency) return false;
+          }
+          if (q) {
+            var hay = (t.title + ' ' + t.agency + ' ' + t.category + ' ' + t.summary.join(' ') + ' ' + t.concepts.map(function (c) { return c.term; }).join(' ')).toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
         });
 
-        var chipsHtml = CATEGORIES.map(function (cat) {
-          var label = cat === '북마크' ? '★ 북마크' : cat;
-          var activeCls = ui.filter === cat ? ' active' : '';
-          return '<button type="button" class="chip' + activeCls + '" data-filter="' + escapeHtml(cat) + '">' + escapeHtml(label) + '</button>';
+        var catChips = CATEGORIES.map(function (c) {
+          var lbl = c === '북마크' ? '★ 북마크' : c;
+          return '<button type="button" class="chip' + (ui.categoryFilter === c ? ' active' : '') + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(lbl) + '</button>';
         }).join('');
 
-        var cardsHtml = '';
-        if (filtered.length === 0) {
-          cardsHtml = '<div class="empty-state">저장된 북마크 주제가 없습니다.<br/>중요한 주제 카드에서 별표를 눌러 저장해보세요.</div>';
-        } else {
-          cardsHtml = '<div class="topic-list">' + filtered.map(function (t) {
-            var isDone = state.completedIds.indexOf(t.id) >= 0;
-            var isBm = state.bookmarkedIds.indexOf(t.id) >= 0;
-            return (
-              '<article class="topic-card' + (isDone ? ' is-done' : '') + '">' +
-                '<div class="topic-card-head">' +
-                  '<div class="badge-row">' +
-                    '<span class="badge ' + t.catClass + '">' + escapeHtml(t.category) + '</span>' +
-                    (t.isNew ? '<span class="badge-new">최신</span>' : '') +
-                    '<span class="badge-date">' + escapeHtml(t.dateLabel) + '</span>' +
+        var agencyChips = AGENCIES.map(function (a) {
+          return '<button type="button" class="chip agency-chip' + (ui.agencyFilter === a ? ' active' : '') + '" data-ag="' + escapeHtml(a) + '">' + escapeHtml(a) + '</button>';
+        }).join('');
+
+        var cardsHtml = filtered.length === 0
+          ? '<div class="empty-state">조건에 맞는 주제가 없습니다.<br/>검색어나 필터를 초기화해 보세요.</div>'
+          : '<div class="topic-list">' + filtered.map(function (t) {
+              var isDone = state.completedIds.indexOf(t.id) >= 0;
+              var isBm = state.bookmarkedIds.indexOf(t.id) >= 0;
+              return (
+                '<article class="topic-card' + (isDone ? ' is-done' : '') + '">' +
+                  '<div class="topic-card-head">' +
+                    '<div class="badge-row">' +
+                      '<span class="badge agency">' + escapeHtml(t.agency) + '</span>' +
+                      '<span class="badge ' + getCatClass(t.category) + '">' + escapeHtml(t.category) + '</span>' +
+                      (t.isNew ? '<span class="badge-new">최신</span>' : '') +
+                      '<span class="badge-date">' + escapeHtml(t.dateLabel) + '</span>' +
+                    '</div>' +
                   '</div>' +
-                '</div>' +
-                '<button type="button" class="topic-open-btn" data-open-id="' + t.id + '">' +
-                  '<h2 class="topic-title">' + escapeHtml(t.title) + '</h2>' +
-                  '<p class="topic-preview">' + escapeHtml(t.summary[0]) + '</p>' +
-                '</button>' +
-                '<div class="topic-card-foot">' +
-                  '<div class="card-actions">' +
-                    '<button type="button" class="icon-action' + (isDone ? ' active-done' : '') + '" data-done-id="' + t.id + '" aria-label="완료 표시 토글">' +
-                      (isDone ? '✓ 완료' : '○ 완료') +
-                    '</button>' +
-                    '<button type="button" class="icon-action' + (isBm ? ' active-bm' : '') + '" data-bm-id="' + t.id + '" aria-label="북마크 토글">' +
-                      (isBm ? '★ 저장됨' : '☆ 북마크') +
-                    '</button>' +
-                  '</div>' +
-                  '<button type="button" class="enter-hint" data-open-id="' + t.id + '">' +
-                    '학습하기 ›' +
+                  '<button type="button" class="topic-open-btn" data-open-id="' + escapeHtml(t.id) + '">' +
+                    '<h2 class="topic-title">' + escapeHtml(t.title) + '</h2>' +
+                    '<p class="topic-preview">' + escapeHtml(t.summary[0] || '') + '</p>' +
                   '</button>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join('') + '</div>';
-        }
+                  '<div class="topic-card-foot">' +
+                    '<div class="card-actions">' +
+                      '<button type="button" class="icon-action' + (isDone ? ' active-done' : '') + '" data-done-id="' + escapeHtml(t.id) + '">' + (isDone ? '✓ 완료' : '○ 완료') + '</button>' +
+                      '<button type="button" class="icon-action' + (isBm ? ' active-bm' : '') + '" data-bm-id="' + escapeHtml(t.id) + '">' + (isBm ? '★ 저장' : '☆ 저장') + '</button>' +
+                    '</div>' +
+                    '<button type="button" class="enter-hint" data-open-id="' + escapeHtml(t.id) + '">심층 보기 ›</button>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') + '</div>';
+
+        var srcLabel = packSource === 'remote' ? './topics.json 연동됨' : (packSource === 'custom' ? '사용자 JSON 팩' : '내장 시드 데이터');
 
         main.innerHTML =
-          '<section class="progress-card" aria-label="학습 진도">' +
+          '<section class="progress-card">' +
             '<div class="progress-top">' +
-              '<span class="progress-label">오늘의 브리핑 진도</span>' +
-              '<span class="progress-stat">' + doneCount + ' / ' + TOPICS.length + ' (' + pct + '%)</span>' +
+              '<span class="progress-label">학습 진도 (' + escapeHtml(activePack.updatedAt || '최신') + ')</span>' +
+              '<span class="progress-stat">' + doneCount + ' / ' + topics.length + ' (' + pct + '%)</span>' +
             '</div>' +
             '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
             '<div class="progress-meta">' +
-              '<span>북마크 ' + state.bookmarkedIds.length + '개</span>' +
-              '<span>산은·기은·거래소·금감원·예보</span>' +
+              '<span>북마크 ' + state.bookmarkedIds.length + '건 · 메모 ' + Object.keys(state.memos).filter(function (k) { return state.memos[k]; }).length + '건</span>' +
+              '<span>' + srcLabel + '</span>' +
             '</div>' +
           '</section>' +
-          '<div class="chips-scroll" role="tablist" aria-label="카테고리 필터">' + chipsHtml + '</div>' +
-          cardsHtml +
-          '<p class="source-note">※ 2026년 12월 말 기준 공개된 한국은행·금융위원회 발표 자료를 바탕으로 구성한 오프라인 학습용 브리핑입니다.</p>';
 
-        main.querySelectorAll('[data-filter]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            ui.filter = btn.getAttribute('data-filter');
+          '<div class="search-wrap">' +
+            '<svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+            '<input type="search" id="searchInput" class="search-input" placeholder="주제·기관·키워드 검색 (예: DSR, NSDS, STO)" value="' + escapeHtml(ui.search) + '" />' +
+            (ui.search ? '<button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기">✕</button>' : '') +
+          '</div>' +
+
+          '<div class="filter-label">카테고리</div>' +
+          '<div class="chips-scroll">' + catChips + '</div>' +
+          '<div class="filter-label">기관 필터 (주관·연관 기관 포함)</div>' +
+          '<div class="chips-scroll">' + agencyChips + '</div>' +
+
+          '<div class="list-meta-bar">' +
+            '<span>표시 중: <strong>' + filtered.length + '</strong>개 / 전체 ' + topics.length + '개</span>' +
+            ((ui.search || ui.categoryFilter !== '전체' || ui.agencyFilter !== '전체')
+              ? '<button type="button" class="reset-filter-btn" id="resetFilterBtn">필터 초기화</button>' : '') +
+          '</div>' +
+          cardsHtml;
+
+        var searchEl = document.getElementById('searchInput');
+        if (searchEl) {
+          searchEl.addEventListener('input', function () {
+            ui.search = searchEl.value;
+            var pos = searchEl.selectionStart;
             render();
+            var nextEl = document.getElementById('searchInput');
+            if (nextEl) { nextEl.focus(); try { nextEl.setSelectionRange(pos, pos); } catch (e) {} }
           });
-        });
+        }
+        var clearBtn = document.getElementById('searchClearBtn');
+        if (clearBtn) clearBtn.addEventListener('click', function () { ui.search = ''; render(); });
 
-        main.querySelectorAll('[data-open-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            clearTimerInterval();
-            timer.running = false;
-            timer.remaining = timer.duration;
-            ui.selectedTopicId = btn.getAttribute('data-open-id');
+        var resetF = document.getElementById('resetFilterBtn');
+        if (resetF) resetF.addEventListener('click', function () { ui.search = ''; ui.categoryFilter = '전체'; ui.agencyFilter = '전체'; render(); });
+
+        main.querySelectorAll('[data-cat]').forEach(function (b) {
+          b.addEventListener('click', function () { ui.categoryFilter = b.getAttribute('data-cat'); render(); });
+        });
+        main.querySelectorAll('[data-ag]').forEach(function (b) {
+          b.addEventListener('click', function () { ui.agencyFilter = b.getAttribute('data-ag'); render(); });
+        });
+        main.querySelectorAll('[data-open-id]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            clearTimerInterval(); timer.running = false; timer.remaining = timer.duration;
+            ui.selectedTopicId = b.getAttribute('data-open-id');
             ui.speechTopicId = ui.selectedTopicId;
             render();
             window.scrollTo({ top: 0, behavior: 'auto' });
           });
         });
-
-        main.querySelectorAll('[data-done-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            toggleComplete(btn.getAttribute('data-done-id'));
-          });
+        main.querySelectorAll('[data-done-id]').forEach(function (b) {
+          b.addEventListener('click', function () { toggleComplete(b.getAttribute('data-done-id')); });
         });
-
-        main.querySelectorAll('[data-bm-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            toggleBookmark(btn.getAttribute('data-bm-id'));
-          });
+        main.querySelectorAll('[data-bm-id]').forEach(function (b) {
+          b.addEventListener('click', function () { toggleBookmark(b.getAttribute('data-bm-id')); });
         });
       }
 
-      function renderBriefingDetail(main, topic) {
-        var isDone = state.completedIds.indexOf(topic.id) >= 0;
-        var isBm = state.bookmarkedIds.indexOf(topic.id) >= 0;
-        var scriptLen = topic.script.length;
+      function renderBriefingDetail(main, t) {
+        var isDone = state.completedIds.indexOf(t.id) >= 0;
+        var isBm = state.bookmarkedIds.indexOf(t.id) >= 0;
+        var activeScript = ui.scriptMode === '2m' ? t.script2m : t.script1m;
+        var memoText = state.memos[t.id] || '';
+        var memoBadge = getRangeBadge(memoText.length, ui.scriptMode);
 
-        var summaryHtml = topic.summary.map(function (line, i) {
+        var summaryHtml = t.summary.map(function (line, i) {
           return '<li class="summary-item"><span class="summary-num">' + (i + 1) + '</span><span>' + escapeHtml(line) + '</span></li>';
         }).join('');
 
-        var proHtml = topic.pro.map(function (p) { return '<li>' + escapeHtml(p) + '</li>'; }).join('');
-        var conHtml = topic.con.map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('');
+        var statsHtml = t.stats.map(function (s) {
+          var stCls = s.type === 'verified' ? 'verified' : 'context';
+          var stLbl = s.type === 'verified' ? '확인 사실' : '일반 맥락';
+          return (
+            '<div class="stat-card">' +
+              '<div class="stat-head">' +
+                '<span class="stat-label">' + escapeHtml(s.label) + '</span>' +
+                '<span class="stat-type ' + stCls + '">' + stLbl + '</span>' +
+              '</div>' +
+              '<div class="stat-value">' + escapeHtml(s.value) + '</div>' +
+            '</div>'
+          );
+        }).join('');
 
-        var qaHtml = topic.questions.map(function (item, i) {
-          var key = topic.id + '-' + i;
+        var qaHtml = t.questions.map(function (item, i) {
+          var key = t.id + '-' + i;
           var isOpen = !!ui.openQaMap[key];
           return (
             '<div class="qa-item' + (isOpen ? ' open' : '') + '">' +
               '<button type="button" class="qa-toggle" data-qa-key="' + key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
                 '<span class="qa-q-text"><span class="qa-q-badge">Q' + (i + 1) + '</span><span>' + escapeHtml(item.q) + '</span></span>' +
-                '<svg class="qa-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+                '<svg class="qa-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
               '</button>' +
               '<div class="qa-answer">' + escapeHtml(item.a) + '</div>' +
             '</div>'
           );
         }).join('');
 
-        var conceptsHtml = topic.concepts.map(function (c) {
-          return (
-            '<div class="concept-card">' +
-              '<span class="concept-tag">' + escapeHtml(c.term) + '</span>' +
-              '<p class="concept-def">' + escapeHtml(c.def) + '</p>' +
-            '</div>'
-          );
+        var conceptsHtml = t.concepts.map(function (c) {
+          return '<div class="concept-card"><span class="concept-tag">' + escapeHtml(c.term) + '</span><p class="concept-def">' + escapeHtml(c.def) + '</p></div>';
         }).join('');
 
         main.innerHTML =
           '<section class="section-card">' +
-            '<div class="badge-row" style="margin-bottom:8px;">' +
-              '<span class="badge ' + topic.catClass + '">' + escapeHtml(topic.category) + '</span>' +
-              (topic.isNew ? '<span class="badge-new">최신</span>' : '') +
-              '<span class="badge-date">' + escapeHtml(topic.dateLabel) + '</span>' +
+            '<div class="badge-row" style="margin-bottom:7px;">' +
+              '<span class="badge agency">' + escapeHtml(t.agency) + '</span>' +
+              '<span class="badge ' + getCatClass(t.category) + '">' + escapeHtml(t.category) + '</span>' +
+              (t.isNew ? '<span class="badge-new">최신</span>' : '') +
+              '<span class="badge-date">' + escapeHtml(t.dateLabel) + '</span>' +
             '</div>' +
-            '<h2 style="font-size:19px;font-weight:800;line-height:1.35;margin:0 0 12px;letter-spacing:-0.02em;">' + escapeHtml(topic.title) + '</h2>' +
+            '<h2 style="font-size:18.5px;font-weight:800;line-height:1.35;margin:0 0 9px;letter-spacing:-0.02em;">' + escapeHtml(t.title) + '</h2>' +
+            (t.sourceRef ? '<div class="source-line">출처·맥락: ' + escapeHtml(t.sourceRef) + '</div>' : '') +
             '<ul class="summary-list">' + summaryHtml + '</ul>' +
           '</section>' +
 
           '<section class="section-card">' +
-            '<h3 class="section-title"><span class="section-title-left">찬성 vs 반대(신중론) 논거 비교</span></h3>' +
+            '<h3 class="section-title"><span>핵심 통계·수치 체크포인트</span><span class="badge-date">허위 수치 배제</span></h3>' +
+            '<div class="stats-grid">' + statsHtml + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span>찬성 vs 신중론 논거 · 재반박</span></h3>' +
             '<div class="debate-grid">' +
-              '<div class="debate-box pro">' +
-                '<h4 class="debate-label">▲ ' + escapeHtml(topic.proLabel) + '</h4>' +
-                '<ul class="debate-points">' + proHtml + '</ul>' +
-              '</div>' +
-              '<div class="debate-box con">' +
-                '<h4 class="debate-label">▼ ' + escapeHtml(topic.conLabel) + '</h4>' +
-                '<ul class="debate-points">' + conHtml + '</ul>' +
-              '</div>' +
+              '<div class="debate-box pro"><h4 class="debate-label">▲ ' + escapeHtml(t.proLabel) + '</h4><ul class="debate-points">' + t.pro.map(function (p) { return '<li>' + escapeHtml(p) + '</li>'; }).join('') + '</ul></div>' +
+              '<div class="debate-box con"><h4 class="debate-label">▼ ' + escapeHtml(t.conLabel) + '</h4><ul class="debate-points">' + t.con.map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('') + '</ul></div>' +
+              (t.rebuttal ? '<div class="debate-box reb"><h4 class="debate-label">↺ 반론 재반박 포인트</h4><p class="debate-text">' + escapeHtml(t.rebuttal) + '</p></div>' : '') +
             '</div>' +
           '</section>' +
 
           '<section class="section-card">' +
             '<h3 class="section-title">' +
-              '<span class="section-title-left">1분 스피치 스크립트</span>' +
-              '<span class="char-pill">공백 포함 ' + scriptLen + '자</span>' +
+              '<div class="seg-toggle">' +
+                '<button type="button" class="seg-btn' + (ui.scriptMode === '1m' ? ' active' : '') + '" id="mode1mBtn">1분 스크립트</button>' +
+                '<button type="button" class="seg-btn' + (ui.scriptMode === '2m' ? ' active' : '') + '" id="mode2mBtn">2분 심층</button>' +
+              '</div>' +
+              '<span class="char-pill">' + activeScript.length + '자</span>' +
             '</h3>' +
-            '<div class="script-box">' + escapeHtml(topic.script) + '</div>' +
-            renderTimerWidgetHtml() +
+            '<div class="script-box">' + escapeHtml(activeScript) + '</div>' +
+            renderTimerHtml() +
           '</section>' +
 
           '<section class="section-card">' +
-            '<h3 class="section-title"><span class="section-title-left">압박 꼬리질문 3선</span><span class="badge-date">탭하여 포인트 확인</span></h3>' +
+            '<h3 class="section-title"><span>압박 꼬리질문 ' + t.questions.length + '선</span><span class="badge-date">탭하여 키워드 확인</span></h3>' +
             '<div class="qa-list">' + qaHtml + '</div>' +
           '</section>' +
 
           '<section class="section-card">' +
-            '<h3 class="section-title"><span class="section-title-left">관련 경제 개념·이론</span></h3>' +
+            '<h3 class="section-title"><span>연계 경제 이론·개념</span></h3>' +
             '<div class="concept-grid">' + conceptsHtml + '</div>' +
           '</section>' +
 
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span>나만의 답변 메모 (자동 저장)</span><span class="range-badge ' + memoBadge.cls + '" id="detailMemoBadge">' + memoBadge.text + '</span></h3>' +
+            '<textarea id="detailMemoInput" class="memo-area" placeholder="이 주제의 나만의 핵심 결론과 인용 지표를 적어두세요.">' + escapeHtml(memoText) + '</textarea>' +
+          '</section>' +
+
           '<div class="detail-actions">' +
-            '<button type="button" class="' + (isDone ? 'btn-secondary' : 'btn-primary') + '" id="detailDoneBtn">' +
-              (isDone ? '✓ 학습 완료됨' : '학습 완료 체크') +
-            '</button>' +
-            '<button type="button" class="btn-secondary" id="detailBmBtn">' +
-              (isBm ? '★ 북마크 해제' : '☆ 북마크 저장') +
-            '</button>' +
+            '<button type="button" class="' + (isDone ? 'btn-secondary' : 'btn-primary') + '" id="detailDoneBtn">' + (isDone ? '✓ 학습 완료됨' : '학습 완료 체크') + '</button>' +
+            '<button type="button" class="btn-secondary" id="detailBmBtn">' + (isBm ? '★ 북마크 해제' : '☆ 북마크 저장') + '</button>' +
           '</div>';
 
         bindTimerEvents();
 
-        main.querySelectorAll('[data-qa-key]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var key = btn.getAttribute('data-qa-key');
+        var m1 = document.getElementById('mode1mBtn');
+        var m2 = document.getElementById('mode2mBtn');
+        if (m1) m1.addEventListener('click', function () { ui.scriptMode = '1m'; setTimerDuration(60); render(); });
+        if (m2) m2.addEventListener('click', function () { ui.scriptMode = '2m'; setTimerDuration(120); render(); });
+
+        main.querySelectorAll('[data-qa-key]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var key = b.getAttribute('data-qa-key');
             ui.openQaMap[key] = !ui.openQaMap[key];
-            var parent = btn.parentElement;
-            if (parent) parent.classList.toggle('open', ui.openQaMap[key]);
-            btn.setAttribute('aria-expanded', ui.openQaMap[key] ? 'true' : 'false');
+            b.parentElement.classList.toggle('open', ui.openQaMap[key]);
+            b.setAttribute('aria-expanded', ui.openQaMap[key] ? 'true' : 'false');
           });
         });
 
-        var doneBtn = document.getElementById('detailDoneBtn');
-        var bmBtn = document.getElementById('detailBmBtn');
-        if (doneBtn) doneBtn.addEventListener('click', function () { toggleComplete(topic.id); });
-        if (bmBtn) bmBtn.addEventListener('click', function () { toggleBookmark(topic.id); });
-      }
+        var memoEl = document.getElementById('detailMemoInput');
+        var badgeEl = document.getElementById('detailMemoBadge');
+        if (memoEl) {
+          memoEl.addEventListener('input', function () {
+            state.memos[t.id] = memoEl.value;
+            safeWriteJson(STATE_KEY, state);
+            var info = getRangeBadge(memoEl.value.length, ui.scriptMode);
+            if (badgeEl) { badgeEl.textContent = info.text; badgeEl.className = 'range-badge ' + info.cls; }
+          });
+        }
 
-      function getRangeBadge(len) {
-        if (len >= 270 && len <= 330) return { text: '1분 적정 (' + len + '자)', cls: 'good' };
-        if (len < 270) return { text: '다소 짧음 (' + len + '자)', cls: 'short' };
-        return { text: '다소 김 (' + len + '자)', cls: 'long' };
+        document.getElementById('detailDoneBtn').addEventListener('click', function () { toggleComplete(t.id); });
+        document.getElementById('detailBmBtn').addEventListener('click', function () { toggleBookmark(t.id); });
       }
 
       function renderSpeechTab(main) {
-        var topic = getTopic(ui.speechTopicId);
-        var memoText = state.memos[topic.id] || '';
-        var memoLen = memoText.length;
-        var badge = getRangeBadge(memoLen);
+        var topics = getTopics();
+        var t = getTopic(ui.speechTopicId);
+        var activeScript = ui.scriptMode === '2m' ? t.script2m : t.script1m;
+        var memoText = state.memos[t.id] || '';
+        var info = getRangeBadge(memoText.length, ui.scriptMode);
 
-        var optionsHtml = TOPICS.map(function (t, i) {
-          var sel = t.id === topic.id ? ' selected' : '';
-          return '<option value="' + t.id + '"' + sel + '>' + (i + 1) + '. ' + escapeHtml(t.title) + '</option>';
+        var opts = topics.map(function (item, idx) {
+          return '<option value="' + escapeHtml(item.id) + '"' + (item.id === t.id ? ' selected' : '') + '>' + (idx + 1) + '. [' + escapeHtml(item.agency) + '] ' + escapeHtml(item.title) + '</option>';
         }).join('');
 
         main.innerHTML =
           '<section class="section-card">' +
-            '<label class="picker-label" for="speechTopicSelect">연습할 주제 선택</label>' +
-            '<select id="speechTopicSelect" class="topic-select">' + optionsHtml + '</select>' +
-            renderTimerWidgetHtml() +
+            '<select id="speechTopicSelect" class="topic-select" aria-label="연습 주제 선택">' + opts + '</select>' +
+            renderTimerHtml() +
           '</section>' +
 
           '<section class="section-card">' +
             '<h3 class="section-title">' +
-              '<span class="section-title-left">참고 모범 스크립트 (' + topic.script.length + '자)</span>' +
-              '<button type="button" class="chip" id="toggleScriptBtn" style="min-height:36px;padding:0 10px;font-size:12px;">' +
-                (ui.showScriptInSpeechTab ? '숨기기' : '보기') +
-              '</button>' +
+              '<div class="seg-toggle">' +
+                '<button type="button" class="seg-btn' + (ui.scriptMode === '1m' ? ' active' : '') + '" id="spMode1m">1분 (' + t.script1m.length + '자)</button>' +
+                '<button type="button" class="seg-btn' + (ui.scriptMode === '2m' ? ' active' : '') + '" id="spMode2m">2분 (' + t.script2m.length + '자)</button>' +
+              '</div>' +
+              '<button type="button" class="chip" id="toggleScriptBtn" style="min-height:36px;padding:0 11px;">' + (ui.showScriptInSpeechTab ? '숨기기' : '보기') + '</button>' +
             '</h3>' +
             (ui.showScriptInSpeechTab
-              ? '<div class="script-box" style="margin-bottom:0;">' + escapeHtml(topic.script) + '</div>'
-              : '<p style="margin:0;font-size:13px;color:var(--text-muted);">모범 스크립트를 가린 채 타이머를 켜고 실전처럼 말해보세요.</p>') +
+              ? '<div class="script-box" style="margin-bottom:0;">' + escapeHtml(activeScript) + '</div>'
+              : '<p style="margin:0;font-size:13px;color:var(--text-muted);">모범안을 가리고 타이머에 맞춰 실전처럼 말해보세요.</p>') +
           '</section>' +
 
           '<section class="section-card">' +
-            '<h3 class="section-title">' +
-              '<span class="section-title-left">나만의 1분 스피치 메모</span>' +
-              '<span class="range-badge ' + badge.cls + '" id="memoRangeBadge">' + badge.text + '</span>' +
-            '</h3>' +
-            '<textarea id="memoTextarea" class="memo-area" placeholder="이 주제에 대한 나만의 두괄식 주장·근거·마무리를 적어보세요. (자동 저장됩니다)">' + escapeHtml(memoText) + '</textarea>' +
-            '<div class="memo-meta">' +
-              '<span>권장 분량: 공백 포함 280~320자</span>' +
-              '<span id="memoSavedHint">기기 자동 저장</span>' +
-            '</div>' +
-            '<div class="memo-toolbar">' +
-              '<button type="button" class="btn-secondary" id="loadSampleMemoBtn" style="flex:1;">모범안 불러오기</button>' +
-              '<button type="button" class="btn-secondary" id="clearMemoBtn" style="flex:1;">비우기</button>' +
+            '<h3 class="section-title"><span>나만의 답변 메모</span><span class="range-badge ' + info.cls + '" id="spMemoBadge">' + info.text + '</span></h3>' +
+            '<textarea id="spMemoInput" class="memo-area" placeholder="나만의 두괄식 주장과 핵심 수치를 작성하세요. (자동 저장)">' + escapeHtml(memoText) + '</textarea>' +
+            '<div class="btn-row-3">' +
+              '<button type="button" class="btn-secondary" id="load1mBtn">1분안 복사</button>' +
+              '<button type="button" class="btn-secondary" id="load2mBtn">2분안 복사</button>' +
+              '<button type="button" class="btn-secondary" id="clearMemoBtn">비우기</button>' +
             '</div>' +
           '</section>';
 
         bindTimerEvents();
+        document.getElementById('speechTopicSelect').addEventListener('change', function (e) {
+          ui.speechTopicId = e.target.value; resetTimer(); render();
+        });
+        document.getElementById('spMode1m').addEventListener('click', function () { ui.scriptMode = '1m'; setTimerDuration(60); render(); });
+        document.getElementById('spMode2m').addEventListener('click', function () { ui.scriptMode = '2m'; setTimerDuration(120); render(); });
+        document.getElementById('toggleScriptBtn').addEventListener('click', function () { ui.showScriptInSpeechTab = !ui.showScriptInSpeechTab; render(); });
 
-        var selEl = document.getElementById('speechTopicSelect');
-        if (selEl) {
-          selEl.addEventListener('change', function () {
-            ui.speechTopicId = selEl.value;
-            resetTimer();
-            render();
-          });
-        }
-
-        var toggleScriptBtn = document.getElementById('toggleScriptBtn');
-        if (toggleScriptBtn) {
-          toggleScriptBtn.addEventListener('click', function () {
-            ui.showScriptInSpeechTab = !ui.showScriptInSpeechTab;
-            render();
-          });
-        }
-
-        var memoEl = document.getElementById('memoTextarea');
-        var badgeEl = document.getElementById('memoRangeBadge');
-        var hintEl = document.getElementById('memoSavedHint');
-        if (memoEl) {
-          memoEl.addEventListener('input', function () {
-            var val = memoEl.value;
-            state.memos[topic.id] = val;
-            saveState();
-            var info = getRangeBadge(val.length);
-            if (badgeEl) {
-              badgeEl.textContent = info.text;
-              badgeEl.className = 'range-badge ' + info.cls;
-            }
-            if (hintEl) hintEl.textContent = '저장됨';
-          });
-        }
-
-        var loadBtn = document.getElementById('loadSampleMemoBtn');
-        if (loadBtn) {
-          loadBtn.addEventListener('click', function () {
-            state.memos[topic.id] = topic.script;
-            saveState();
-            showToast('모범 스크립트를 메모에 불러왔습니다.');
-            render();
-          });
-        }
-
-        var clearBtn = document.getElementById('clearMemoBtn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', function () {
-            state.memos[topic.id] = '';
-            saveState();
-            showToast('메모를 비웠습니다.');
-            render();
-          });
-        }
+        var memoEl = document.getElementById('spMemoInput');
+        var badgeEl = document.getElementById('spMemoBadge');
+        memoEl.addEventListener('input', function () {
+          state.memos[t.id] = memoEl.value;
+          safeWriteJson(STATE_KEY, state);
+          var r = getRangeBadge(memoEl.value.length, ui.scriptMode);
+          badgeEl.textContent = r.text; badgeEl.className = 'range-badge ' + r.cls;
+        });
+        document.getElementById('load1mBtn').addEventListener('click', function () { state.memos[t.id] = t.script1m; safeWriteJson(STATE_KEY, state); showToast('1분 스크립트를 불러왔습니다.'); render(); });
+        document.getElementById('load2mBtn').addEventListener('click', function () { state.memos[t.id] = t.script2m; safeWriteJson(STATE_KEY, state); showToast('2분 스크립트를 불러왔습니다.'); render(); });
+        document.getElementById('clearMemoBtn').addEventListener('click', function () { state.memos[t.id] = ''; safeWriteJson(STATE_KEY, state); showToast('메모를 비웠습니다.'); render(); });
       }
 
       function renderGuideTab(main) {
-        var stepsHtml = GUIDE_STEPS.map(function (s) {
-          return (
-            '<div class="step-card">' +
-              '<span class="step-num">' + s.step + '</span>' +
-              '<div class="step-body">' +
-                '<h4>' + escapeHtml(s.title) + '<span class="step-time">' + escapeHtml(s.time) + '</span></h4>' +
-                '<p>' + escapeHtml(s.desc) + '</p>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        var pitfallsHtml = PITFALLS.map(function (p) {
-          return '<li class="pitfall-item"><strong>✕ ' + escapeHtml(p.title) + '</strong>' + escapeHtml(p.desc) + '</li>';
-        }).join('');
-
-        var checkHtml = CHECKLIST_ITEMS.map(function (item, idx) {
-          var isDone = state.checklistDone.indexOf(idx) >= 0;
-          return (
-            '<button type="button" class="check-btn' + (isDone ? ' done' : '') + '" data-check-idx="' + idx + '">' +
-              '<span class="check-box">' + (isDone ? '✓' : '') + '</span>' +
-              '<span>' + escapeHtml(item) + '</span>' +
-            '</button>'
-          );
-        }).join('');
-
         main.innerHTML =
           '<section class="section-card">' +
-            '<h2 class="section-title"><span class="section-title-left">60초 토론면접 4단계 구조</span></h2>' +
-            '<div class="step-list">' + stepsHtml + '</div>' +
+            '<h2 class="section-title"><span>60초 토론면접 4단계 구조</span></h2>' +
+            '<div class="step-list">' + GUIDE_STEPS.map(function (s) {
+              return '<div class="step-card"><span class="step-num">' + s.step + '</span><div class="step-body"><h4>' + escapeHtml(s.title) + '<span class="step-time">' + escapeHtml(s.time) + '</span></h4><p>' + escapeHtml(s.desc) + '</p></div></div>';
+            }).join('') + '</div>' +
           '</section>' +
-
           '<section class="section-card">' +
-            '<h3 class="section-title"><span class="section-title-left">면접장 흔한 실수 TOP 4</span></h3>' +
-            '<ul class="pitfall-list">' + pitfallsHtml + '</ul>' +
+            '<h3 class="section-title"><span>면접장 흔한 실수 TOP 4</span></h3>' +
+            '<ul class="pitfall-list">' + PITFALLS.map(function (p) {
+              return '<li class="pitfall-item"><strong>✕ ' + escapeHtml(p.title) + '</strong>' + escapeHtml(p.desc) + '</li>';
+            }).join('') + '</ul>' +
           '</section>' +
-
           '<section class="section-card">' +
-            '<h3 class="section-title">' +
-              '<span class="section-title-left">실전 직전 셀프 체크</span>' +
-              '<span class="char-pill">' + state.checklistDone.length + ' / ' + CHECKLIST_ITEMS.length + '</span>' +
-            '</h3>' +
-            '<div class="check-list">' + checkHtml + '</div>' +
+            '<h3 class="section-title"><span>실전 직전 체크리스트</span><span class="char-pill">' + state.checklistDone.length + ' / ' + CHECKLIST_ITEMS.length + '</span></h3>' +
+            '<div class="check-list">' + CHECKLIST_ITEMS.map(function (txt, idx) {
+              var done = state.checklistDone.indexOf(idx) >= 0;
+              return '<button type="button" class="check-btn' + (done ? ' done' : '') + '" data-chk="' + idx + '"><span class="check-box">' + (done ? '✓' : '') + '</span><span>' + escapeHtml(txt) + '</span></button>';
+            }).join('') + '</div>' +
           '</section>';
 
-        main.querySelectorAll('[data-check-idx]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var idx = Number(btn.getAttribute('data-check-idx'));
-            var pos = state.checklistDone.indexOf(idx);
-            if (pos >= 0) state.checklistDone.splice(pos, 1);
-            else state.checklistDone.push(idx);
-            saveState();
+        main.querySelectorAll('[data-chk]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = Number(b.getAttribute('data-chk'));
+            var p = state.checklistDone.indexOf(idx);
+            if (p >= 0) state.checklistDone.splice(p, 1); else state.checklistDone.push(idx);
+            safeWriteJson(STATE_KEY, state);
             render();
           });
         });
       }
 
-      function updateNavUI() {
-        document.querySelectorAll('.nav-btn').forEach(function (btn) {
-          var isActive = btn.getAttribute('data-tab') === ui.tab;
-          btn.classList.toggle('active', isActive);
+      function renderDataTab(main) {
+        var topics = getTopics();
+        var srcClass = packSource === 'remote' ? 'ok' : (packSource === 'custom' ? 'custom' : 'seed');
+        var srcText = packSource === 'remote'
+          ? '같은 폴더의 ./topics.json 자동 연동 중'
+          : (packSource === 'custom' ? '사용자가 가져온 커스텀 JSON 팩 사용 중' : '내장 시드 데이터 사용 중 (오프라인 안전 모드)');
+
+        main.innerHTML =
+          '<section class="section-card">' +
+            '<h2 class="section-title"><span>데이터 팩 상태</span></h2>' +
+            '<div class="status-banner ' + srcClass + '">' + srcText + '</div>' +
+            '<div class="kv-list">' +
+              '<div class="kv-row"><span class="kv-k">스키마 버전</span><span class="kv-v">' + escapeHtml(activePack.schemaVersion || '2.0.0') + '</span></div>' +
+              '<div class="kv-row"><span class="kv-k">업데이트 기준일</span><span class="kv-v">' + escapeHtml(activePack.updatedAt || '-') + '</span></div>' +
+              '<div class="kv-row"><span class="kv-k">수록 주제 수</span><span class="kv-v">' + topics.length + '개 (8개 기관 커버)</span></div>' +
+              '<div class="kv-row"><span class="kv-k">완료 / 북마크 / 메모</span><span class="kv-v">' + state.completedIds.length + ' / ' + state.bookmarkedIds.length + ' / ' + Object.keys(state.memos).filter(function (k) { return state.memos[k]; }).length + '</span></div>' +
+            '</div>' +
+            (ui.lastFetchMsg ? '<p style="font-size:12px;color:var(--text-muted);margin:8px 0 0;">최근 시도: ' + escapeHtml(ui.lastFetchMsg) + '</p>' : '') +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn-primary" id="refreshRemoteBtn">./topics.json 새로고침</button>' +
+              '<button type="button" class="btn-secondary" id="exportPackBtn">topics.json 내보내기</button>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span>주제 팩(topics.json) 가져오기</span></h3>' +
+            '<p style="margin:0 0 10px;font-size:13px;color:var(--text-secondary);">새 보도자료 주제 파일(<code>.json</code>)을 선택하거나 아래에 직접 붙여넣어 즉시 반영할 수 있습니다.</p>' +
+            '<input type="file" id="packFileInput" accept=".json,application/json" class="file-input-hidden" />' +
+            '<div class="btn-row" style="margin-bottom:9px;">' +
+              '<button type="button" class="btn-secondary" id="pickPackFileBtn">JSON 파일 선택</button>' +
+              '<button type="button" class="btn-danger-outline" id="resetPackBtn">기본 시드로 복귀</button>' +
+            '</div>' +
+            '<textarea id="packPasteInput" class="memo-area" style="min-height:95px;font-family:ui-monospace,monospace;font-size:12px;" placeholder="여기에 topics.json 내용을 붙여넣고 아래 버튼을 누르세요."></textarea>' +
+            '<button type="button" class="btn-primary" id="applyPasteBtn" style="width:100%;margin-top:8px;">붙여넣은 JSON 팩 적용</button>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span>학습 기록·메모 백업 및 복원</span></h3>' +
+            '<input type="file" id="backupFileInput" accept=".json,application/json" class="file-input-hidden" />' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn-secondary" id="exportBackupBtn">기록 백업 저장</button>' +
+              '<button type="button" class="btn-secondary" id="importBackupBtn">기록 백업 복원</button>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<h3 class="section-title"><span>JSON 스키마 예시</span><button type="button" class="chip" id="copySchemaBtn" style="min-height:36px;padding:0 11px;">예시 복사</button></h3>' +
+            '<pre class="code-preview">' + escapeHtml(JSON.stringify(SCHEMA_EXAMPLE, null, 2)) + '</pre>' +
+          '</section>';
+
+        document.getElementById('refreshRemoteBtn').addEventListener('click', function () { fetchRemoteTopics(true); });
+        document.getElementById('exportPackBtn').addEventListener('click', function () { downloadJsonFile('topics.json', activePack); });
+
+        var packFileInput = document.getElementById('packFileInput');
+        document.getElementById('pickPackFileBtn').addEventListener('click', function () { packFileInput.click(); });
+        packFileInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result));
+              var err = validatePack(parsed);
+              if (err) { showToast('오류: ' + err); return; }
+              activePack = parsed; packSource = 'custom';
+              safeWriteJson(PACK_KEY, parsed);
+              ui.selectedTopicId = null;
+              ui.speechTopicId = getTopics()[0].id;
+              showToast('총 ' + parsed.topics.length + '개 주제를 가져왔습니다.');
+              render();
+            } catch (err2) {
+              showToast('JSON 파싱에 실패했습니다.');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+
+        document.getElementById('applyPasteBtn').addEventListener('click', function () {
+          var txt = document.getElementById('packPasteInput').value.trim();
+          if (!txt) { showToast('JSON 내용을 먼저 붙여넣어 주세요.'); return; }
+          try {
+            var parsed = JSON.parse(txt);
+            var err = validatePack(parsed);
+            if (err) { showToast('오류: ' + err); return; }
+            activePack = parsed; packSource = 'custom';
+            safeWriteJson(PACK_KEY, parsed);
+            ui.selectedTopicId = null;
+            ui.speechTopicId = getTopics()[0].id;
+            showToast('총 ' + parsed.topics.length + '개 주제를 적용했습니다.');
+            render();
+          } catch (e) {
+            showToast('JSON 형식이 올바르지 않습니다.');
+          }
+        });
+
+        document.getElementById('resetPackBtn').addEventListener('click', function () {
+          try { localStorage.removeItem(PACK_KEY); } catch (e) {}
+          activePack = SEED_PACK; packSource = 'seed';
+          ui.selectedTopicId = null;
+          ui.speechTopicId = getTopics()[0].id;
+          showToast('내장 기본 데이터(18개)로 복귀했습니다.');
+          render();
+        });
+
+        document.getElementById('exportBackupBtn').addEventListener('click', function () {
+          downloadJsonFile('debate_backup_' + (activePack.updatedAt || 'user') + '.json', state);
+        });
+
+        var backupInput = document.getElementById('backupFileInput');
+        document.getElementById('importBackupBtn').addEventListener('click', function () { backupInput.click(); });
+        backupInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var p = JSON.parse(String(reader.result));
+              state = {
+                completedIds: Array.isArray(p.completedIds) ? p.completedIds : [],
+                bookmarkedIds: Array.isArray(p.bookmarkedIds) ? p.bookmarkedIds : [],
+                memos: (p.memos && typeof p.memos === 'object') ? p.memos : {},
+                checklistDone: Array.isArray(p.checklistDone) ? p.checklistDone : []
+              };
+              safeWriteJson(STATE_KEY, state);
+              showToast('학습 기록과 메모를 복원했습니다.');
+              render();
+            } catch (e2) {
+              showToast('백업 파일 형식이 올바르지 않습니다.');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+
+        document.getElementById('copySchemaBtn').addEventListener('click', function () {
+          copyText(JSON.stringify(SCHEMA_EXAMPLE, null, 2), 'JSON 스키마 예시를 복사했습니다.');
         });
       }
 
       function render() {
         renderHeader();
-        updateNavUI();
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === ui.tab);
+        });
         var main = document.getElementById('mainView');
         if (!main) return;
-
         if (ui.tab === 'briefing') {
-          if (ui.selectedTopicId) {
-            renderBriefingDetail(main, getTopic(ui.selectedTopicId));
-          } else {
-            renderBriefingList(main);
-          }
+          if (ui.selectedTopicId) renderBriefingDetail(main, getTopic(ui.selectedTopicId));
+          else renderBriefingList(main);
         } else if (ui.tab === 'speech') {
           renderSpeechTab(main);
-        } else {
+        } else if (ui.tab === 'guide') {
           renderGuideTab(main);
+        } else {
+          renderDataTab(main);
         }
       }
 
-      // Bind bottom nav
-      document.querySelectorAll('.nav-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var nextTab = btn.getAttribute('data-tab');
-          if (nextTab === ui.tab && nextTab === 'briefing' && ui.selectedTopicId) {
-            clearTimerInterval();
-            timer.running = false;
-            timer.remaining = timer.duration;
+      document.querySelectorAll('.nav-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var next = b.getAttribute('data-tab');
+          clearTimerInterval(); timer.running = false; timer.remaining = timer.duration;
+          if (next === 'briefing' && ui.tab === 'briefing' && ui.selectedTopicId) {
             ui.selectedTopicId = null;
-          } else if (nextTab !== ui.tab) {
-            clearTimerInterval();
-            timer.running = false;
-            timer.remaining = timer.duration;
-            ui.tab = nextTab;
+          } else {
+            ui.tab = next;
           }
           render();
           window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2130,6 +1649,8 @@
       });
 
       render();
+      // Auto-load ./topics.json when hosted over HTTP(S) (e.g., GitHub Pages)
+      fetchRemoteTopics(false);
     })();
   </script>
 </body>
